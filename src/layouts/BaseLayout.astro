@@ -1,12 +1,17 @@
 ---
 // Document shell shared by every page: language, early theme, SEO head, PWA manifest/icons, skip link and service worker.
 import '@fontsource-variable/bricolage-grotesque';
+import silkscreen400Url from '@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff2?url';
+import silkscreen700Url from '@fontsource/silkscreen/files/silkscreen-latin-700-normal.woff2?url';
 import '../styles/style.css';
 import '../styles/landing.css';
 import '../styles/break.css';
+import '../styles/pixel-fonts.css';
+import '../styles/pixel-assets.css';
+import '../styles/pixel-themes.css';
 import SeoHead from '../components/SeoHead.astro';
 import { t } from '../lib/i18n.ts';
-import { STORAGE_KEY } from '../lib/keys.ts';
+import { PIXEL_KEY, STORAGE_KEY } from '../lib/keys.ts';
 import { BASE } from '../lib/routes.ts';
 import type { Lang } from '../lib/types.ts';
 
@@ -29,7 +34,7 @@ const swScope = `${BASE}/`;
 const registerSw = import.meta.env.PROD;
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-pixel="on">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -48,11 +53,29 @@ const registerSw = import.meta.env.PROD;
         }
       } catch {}
     </script>
+    <script is:inline data-pixel-key={PIXEL_KEY}>
+      try {
+        const pk = document.querySelector("script[data-pixel-key]")?.getAttribute("data-pixel-key") || "";
+        const q = new URLSearchParams(location.search).get("pixel");
+        const norm = q ? q.trim().toLowerCase() : "";
+        if (norm === "off" || norm === "default" || norm === "none") {
+          if (pk) localStorage.setItem(pk, "off");
+          delete document.documentElement.dataset.pixel;
+        } else if (norm === "on" || norm === "v1") {
+          if (pk) localStorage.setItem(pk, "on");
+          document.documentElement.dataset.pixel = "on";
+        } else if (pk && localStorage.getItem(pk) === "off") {
+          delete document.documentElement.dataset.pixel;
+        }
+      } catch {}
+    </script>
     {legacyBridge && (
       <script is:inline>
         if (location.hash === "#/" || /^#\/[^/]/.test(location.hash)) document.documentElement.setAttribute("data-legacy-redirect", "");
       </script>
     )}
+    <link rel="preload" as="font" type="font/woff2" href={silkscreen400Url} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={silkscreen700Url} crossorigin />
     <link rel="icon" type="image/svg+xml" href={`${BASE}/favicon.svg`} />
     <link rel="icon" href={`${BASE}/favicon.ico`} sizes="32x32" />
     <link rel="apple-touch-icon" href={`${BASE}/icons/icon-192.png`} />
@@ -63,6 +86,11 @@ const registerSw = import.meta.env.PROD;
   <body class={bodyClass}>
     <a class="skip" href="#view">{t('Skip to content', lang)}</a>
     <slot />
+    <script>
+      if (document.documentElement.dataset.pixel === 'on') {
+        void import('../lib/pixel-runtime.ts').then((m) => m.initPixelRuntime());
+      }
+    </script>
     {registerSw && (
       <script is:inline data-sw-url={swUrl} data-sw-scope={swScope}>
         (() => {

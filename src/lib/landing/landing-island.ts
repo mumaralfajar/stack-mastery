@@ -1,17 +1,14 @@
-// Landing page hydration entrypoint: legacy hash bridge, theme/language switchers, smooth scroll,
-// collapsible toy dock, opt-in Packet Reactor audio, and canvas engine with clean pagehide teardown.
+// Landing page hydration: legacy hash bridge, theme/language switchers, smooth scroll,
+// track category filter, and lightweight localStorage progress indicators.
 // Kept tiny on purpose: zero curriculum data, state store, or full i18n dictionary imports.
 import '../../scripts/legacy-bridge.ts';
-import { LANG_KEY } from '../keys.ts';
+import { LANG_KEY, STORAGE_KEY } from '../keys.ts';
 import { alternateUrl, isLang } from '../routes.ts';
 import { toggleStoredTheme } from '../theme.ts';
 import type { Lang } from '../types.ts';
-import { createLandingAudio } from './audio.ts';
-import { type LandingTrackSummary, type ReactorEngineController, createReactorEngine } from './reactor-engine.ts';
 
 interface LandingPayload {
   lang?: string;
-  tracks?: Record<string, LandingTrackSummary>;
   i18n?: Record<string, string>;
 }
 
@@ -27,15 +24,11 @@ export function hydrateLanding(root: HTMLElement): () => void {
   const data = readLandingData();
   const lang: Lang = isLang(data.lang) ? data.lang : 'en';
   const dict = data.i18n || {};
-  const tracks = data.tracks || {};
   const T = (key: string, vars?: Record<string, string | number>): string => {
     const s = dict[key] ?? key;
     return vars ? s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : s;
   };
   const $ = <E extends Element>(sel: string): E | null => root.querySelector<E>(sel);
-
-  const audio = createLandingAudio();
-  let engine: ReactorEngineController | null = null;
 
   for (const btn of root.querySelectorAll<HTMLElement>('[data-scroll-to]')) {
     btn.addEventListener('click', () => {
@@ -48,7 +41,6 @@ export function hydrateLanding(root: HTMLElement): () => void {
 
   $('[data-theme-toggle]')?.addEventListener('click', () => {
     toggleStoredTheme();
-    requestAnimationFrame(() => engine?.refreshTheme());
   });
 
   const langLink = $<HTMLAnchorElement>('a[data-set-lang]');
@@ -64,132 +56,87 @@ export function hydrateLanding(root: HTMLElement): () => void {
     });
   }
 
-  const stage = $<HTMLElement>('.lp-stage');
-  const canvas = $<HTMLCanvasElement>('canvas.lp-canvas');
-  const reactorSpace = $<HTMLElement>('.lp-reactor-space');
-  const inspDot = $<HTMLElement>('.lp-insp-dot');
-  const inspText = $<HTMLElement>('[data-inspector-text]');
-  const pulseDot = $<HTMLElement>('.lp-pulse-dot');
-  const rpsValue = $<HTMLElement>('.lp-rps-pill b');
-  const statusTag = $<HTMLElement>('[data-cache-status]');
-  const colorProbe = $<HTMLElement>('[data-color-probe]');
-
-  if (!stage || !canvas || !reactorSpace || !inspDot || !inspText || !pulseDot || !rpsValue || !statusTag || !colorProbe) {
-    return () => audio.destroy();
-  }
-
-  const reducedMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let gravityOn = false;
-  let slowMo = false;
-  let paused = reducedMotion;
-
-  const toy = (name: string): HTMLButtonElement | null => $<HTMLButtonElement>(`.lp-dock [data-toy="${name}"]`);
-  const cacheBtn = toy('cache');
-  const gravBtn = toy('gravity');
-  const slowBtn = toy('slow');
-  const soundBtn = toy('sound');
-  const pauseBtn = toy('pause');
-
-  toy('spike')?.addEventListener('click', () => engine?.fireSpike());
-  cacheBtn?.addEventListener('click', () => {
-    if (!engine) return;
-    const killed = engine.toggleCacheKill();
-    cacheBtn.classList.toggle('active', killed);
-    cacheBtn.textContent = killed ? T('Restore Cache') : T('Kill Cache');
-  });
-  gravBtn?.addEventListener('click', () => {
-    gravityOn = !gravityOn;
-    gravBtn.setAttribute('aria-pressed', String(gravityOn));
-    engine?.setGravity(gravityOn);
-  });
-  slowBtn?.addEventListener('click', () => {
-    slowMo = !slowMo;
-    slowBtn.setAttribute('aria-pressed', String(slowMo));
-    engine?.setSlowMo(slowMo);
-  });
-  soundBtn?.addEventListener('click', () => {
-    const next = !audio.isSoundOn();
-    audio.setSound(next);
-    soundBtn.classList.toggle('active', next);
-    soundBtn.textContent = next ? T('Sound: ON') : T('Sound: OFF');
-  });
-  if (pauseBtn) {
-    pauseBtn.textContent = paused ? T('Play') : T('Pause');
-    pauseBtn.addEventListener('click', () => {
-      paused = !paused;
-      pauseBtn.textContent = paused ? T('Play') : T('Pause');
-      engine?.setPaused(paused);
+  // Track category filter inside the hero picker card.
+  const filterBtns = root.querySelectorAll<HTMLButtonElement>('.lp-filters button[data-filter]');
+  const cards = root.querySelectorAll<HTMLAnchorElement>('.lp-track-card[data-track-id]');
+  for (const btn of filterBtns) {
+    btn.addEventListener('click', () => {
+      const active = btn.dataset.filter || 'all';
+      for (const b of filterBtns) b.setAttribute('aria-pressed', String(b === btn));
+      for (const card of cards) {
+        card.hidden = active !== 'all' && card.dataset.cat !== active;
+      }
     });
   }
 
-  const dock = $<HTMLElement>('.lp-dock');
-  const dockItems = dock?.querySelector<HTMLElement>('.lp-dock-items');
-  const dockToggle = dock?.querySelector<HTMLButtonElement>('.lp-dock-toggle');
-  if (dock && dockItems && dockToggle) {
-    let collapsed = true;
-    const toggleLabel = dockToggle.querySelectorAll(':scope > span')[1];
-    dockToggle.addEventListener('click', () => {
-      collapsed = !collapsed;
-      dock.setAttribute('data-collapsed', String(collapsed));
-      dockItems.inert = collapsed;
-      dockToggle.setAttribute('aria-expanded', String(!collapsed));
-      const lbl = collapsed ? T('Show controls') : T('Hide controls');
-      dockToggle.setAttribute('aria-label', lbl);
-      dockToggle.setAttribute('title', lbl);
-      if (toggleLabel) toggleLabel.textContent = collapsed ? T('Show') : T('Hide');
-    });
-  }
-
-  let mountRaf = 0;
-
-  const stopEngine = (): void => {
-    if (mountRaf) {
-      cancelAnimationFrame(mountRaf);
-      mountRaf = 0;
+  // Lightweight localStorage progress updater per track card + overall indicator.
+  const overallEl = $<HTMLElement>('[data-overall-progress]');
+  const syncProgress = (): void => {
+    const totals: Record<string, number> = {};
+    let totalPts = 0;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as {
+          lessons?: Record<string, { read?: boolean; quiz?: boolean; teach?: boolean }>;
+        };
+        if (parsed.lessons && typeof parsed.lessons === 'object') {
+          for (const [k, lp] of Object.entries(parsed.lessons)) {
+            if (!lp || typeof lp !== 'object') continue;
+            const slash = k.indexOf('/');
+            if (slash <= 0) continue;
+            const tid = k.slice(0, slash);
+            const pts = (lp.read ? 1 : 0) + (lp.quiz ? 1 : 0) + (lp.teach ? 1 : 0);
+            totals[tid] = (totals[tid] || 0) + pts;
+            totalPts += pts;
+          }
+        }
+      }
+    } catch {
+      /* ignore private mode or malformed storage */
     }
-    engine?.destroy();
-    engine = null;
-    audio.destroy();
+
+    let allLessonsCount = 0;
+    for (const card of cards) {
+      const tid = card.dataset.trackId || '';
+      const count = Number(card.dataset.lessonCount || 0);
+      allLessonsCount += count;
+      const pts = totals[tid] || 0;
+      const pct = count > 0 ? Math.min(100, Math.round((pts / (count * 3)) * 100)) : 0;
+
+      const pctEl = card.querySelector<HTMLElement>('[data-track-pct]');
+      if (pctEl) {
+        pctEl.textContent = `${pct}%`;
+        pctEl.hidden = pct === 0;
+      }
+      const barFill = card.querySelector<HTMLElement>('.lp-track-bar > i');
+      if (barFill) barFill.style.width = `${pct}%`;
+      card.dataset.hasProgress = String(pct > 0);
+      card.dataset.mastered = String(pct >= 100);
+    }
+
+    if (overallEl) {
+      const overallPct = allLessonsCount > 0 ? Math.min(100, Math.round((totalPts / (allLessonsCount * 3)) * 100)) : 0;
+      overallEl.textContent = T('{pct}% complete', { pct: overallPct });
+      overallEl.hidden = overallPct === 0;
+    }
   };
 
-  const startEngine = (): void => {
-    if (mountRaf || engine) return;
-    mountRaf = requestAnimationFrame(() => {
-      mountRaf = 0;
-      if (engine) return;
-      engine = createReactorEngine({
-        stage,
-        canvas,
-        reactorSpace,
-        inspDot,
-        inspText,
-        pulseDot,
-        rpsValue,
-        statusTag,
-        colorProbe,
-        tracks,
-        lang,
-        translate: T,
-        audio,
-        reducedMotion,
-      });
-      engine.setPaused(paused);
-    });
+  const onStorage = (ev: StorageEvent): void => {
+    if (!ev.key || ev.key === STORAGE_KEY) syncProgress();
   };
-
-  const onPageHide = (): void => stopEngine();
   const onPageShow = (e: PageTransitionEvent): void => {
-    if (e.persisted) startEngine();
+    if (e.persisted) syncProgress();
   };
 
-  startEngine();
-  addEventListener('pagehide', onPageHide);
+  syncProgress();
+  void lang;
+  window.addEventListener('storage', onStorage);
   addEventListener('pageshow', onPageShow);
 
   return () => {
-    removeEventListener('pagehide', onPageHide);
+    window.removeEventListener('storage', onStorage);
     removeEventListener('pageshow', onPageShow);
-    stopEngine();
   };
 }
 

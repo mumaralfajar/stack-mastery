@@ -4,6 +4,7 @@ import uiApp from './ui-app.js';
 import uiFlutter from './ui-flutter.js';
 import uiInterview from './ui-interview.js';
 import uiLanding from './ui-landing.js';
+import uiPixel from './ui-pixel.js';
 import uiPlay from './ui-play.js';
 import uiViz from './ui-viz.js';
 import uiViz2 from './ui-viz2.js';
@@ -16,6 +17,7 @@ export const ID_UI_DICTS: readonly [string, Record<string, string>][] = [
   ['ui-landing.js', uiLanding],
   ['ui-interview.js', uiInterview],
   ['ui-play.js', uiPlay],
+  ['ui-pixel.js', uiPixel],
   ['ui-viz.js', uiViz],
   ['ui-viz2.js', uiViz2],
   ['ui-vizplus.js', uiVizplus],

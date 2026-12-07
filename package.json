@@ -15,6 +15,7 @@
     "test": "bun test",
     "typecheck": "astro check && tsc --noEmit",
     "sync:manifest": "node tools/sync-manifest.mjs",
+    "gen:pixel": "python tools/pixel-gen/generate.py",
     "check:i18n": "node tools/check-i18n.mjs",
     "verify:cs": "node tools/verify.mjs",
     "verify:aspnet": "node tools/verify-aspnet.mjs",
@@ -30,6 +31,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource/silkscreen": "^5.3.1",
     "astro": "^7.4.0"
   },
   "devDependencies": {
