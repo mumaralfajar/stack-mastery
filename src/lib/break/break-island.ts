@@ -111,7 +111,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
   const topBar = h(
     'header',
     { class: 'lp-bar br-bar' },
-    h('a', { href: routePath(LANG, '/'), class: 'brand' }, h('span', { class: 'logo', html: LOGO_SVG }), 'Stack Mastery'),
+    h('a', { href: routePath(LANG, '/'), class: 'brand' }, h('span', { class: 'logo', 'data-pixel-logo': '', html: LOGO_SVG }), 'Stack Mastery'),
     h('div', { class: 'br-realms', role: 'group', 'aria-label': T('Sanctuary realm') }, ...makeRealmButtons('br-realm-btn', realmBtns)),
     h(
       'div',
@@ -131,6 +131,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
       h('button', {
         type: 'button',
         class: 'icon-btn',
+        'data-pixel-ui': 'theme',
         'aria-label': T('Toggle theme'),
         title: T('Toggle theme'),
         onclick: toggleTheme,

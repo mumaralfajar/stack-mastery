@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 2,
+  "id": "cyber-blueprint",
+  "name": "Cyber-Blueprint Terminal RPG",
+  "subtitle": "Obsidian & blueprint grids, neon track circuits, chamfered terminal plates",
+  "fontDisplay": "\"Silkscreen\", ui-monospace, monospace",
+  "companionName": "Packet-Bot Drone",
+  "companionDesc": "Hovering diagnostic drone with cyan HUD visor and thruster sparks",
+  "trackIds": [
+    "csharp",
+    "aspnet",
+    "go",
+    "sql",
+    "css",
+    "react",
+    "angular",
+    "flutter",
+    "cs",
+    "sysdesign"
+  ],
+  "iconIds": [
+    "csharp",
+    "aspnet",
+    "go",
+    "sql",
+    "css",
+    "react",
+    "angular",
+    "flutter",
+    "cs",
+    "sysdesign",
+    "interview",
+    "break"
+  ],
+  "uiIconIds": [
+    "search",
+    "sun",
+    "moon",
+    "menu",
+    "close",
+    "controls",
+    "chevron"
+  ],
+  "medalIds": [
+    "learn",
+    "check",
+    "teach",
+    "mastered",
+    "streak",
+    "focus"
+  ],
+  "companionStates": [
+    "idle",
+    "hover",
+    "celebrate",
+    "correct",
+    "wrong"
+  ],
+  "assets": {
+    "brand/logo": {
+      "png": "brand/logo.png",
+      "svg": "brand/logo.svg",
+      "width": 32,
+      "height": 32,
+      "frames": 1
+    },
+    "icons/csharp": {
+      "png": "icons/csharp.png",
+      "svg": "icons/csharp.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "icons/aspnet": {
+      "png": "icons/aspnet.png",
+      "svg": "icons/aspnet.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "icons/go": {
+      "png": "icons/go.png",
+      "svg": "icons/go.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "icons/sql": {
+      "png": "icons/sql.png",
+      "svg": "icons/sql.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "icons/css": {
+      "png": "icons/css.png",
+      "svg": "icons/css.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "icons/react": {
+      "png": "icons/react.png",
+      "svg": "icons/react.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "icons/angular": {
+      "png": "icons/angular.png",
+      "svg": "icons/angular.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "icons/flutter": {
+      "png": "icons/flutter.png",
+      "svg": "icons/flutter.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "icons/cs": {
+      "png": "icons/cs.png",
+      "svg": "icons/cs.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "icons/sysdesign": {
+      "png": "icons/sysdesign.png",
+      "svg": "icons/sysdesign.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "icons/interview": {
+      "png": "icons/interview.png",
+      "svg": "icons/interview.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "icons/break": {
+      "png": "icons/break.png",
+      "svg": "icons/break.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "ui-icons/search": {
+      "png": "ui-icons/search.png",
+      "svg": "ui-icons/search.svg",
+      "width": 16,
+      "height": 16,
+      "frames": 1
+    },
+    "ui-icons/sun": {
+      "png": "ui-icons/sun.png",
+      "svg": "ui-icons/sun.svg",
+      "width": 16,
+      "height": 16,
+      "frames": 1
+    },
+    "ui-icons/moon": {
+      "png": "ui-icons/moon.png",
+      "svg": "ui-icons/moon.svg",
+      "width": 16,
+      "height": 16,
+      "frames": 1
+    },
+    "ui-icons/menu": {
+      "png": "ui-icons/menu.png",
+      "svg": "ui-icons/menu.svg",
+      "width": 16,
+      "height": 16,
+      "frames": 1
+    },
+    "ui-icons/close": {
+      "png": "ui-icons/close.png",
+      "svg": "ui-icons/close.svg",
+      "width": 16,
+      "height": 16,
+      "frames": 1
+    },
+    "ui-icons/controls": {
+      "png": "ui-icons/controls.png",
+      "svg": "ui-icons/controls.svg",
+      "width": 16,
+      "height": 16,
+      "frames": 1
+    },
+    "ui-icons/chevron": {
+      "png": "ui-icons/chevron.png",
+      "svg": "ui-icons/chevron.svg",
+      "width": 16,
+      "height": 16,
+      "frames": 1
+    },
+    "medals/learn": {
+      "png": "medals/learn.png",
+      "svg": "medals/learn.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "medals/check": {
+      "png": "medals/check.png",
+      "svg": "medals/check.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "medals/teach": {
+      "png": "medals/teach.png",
+      "svg": "medals/teach.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "medals/mastered": {
+      "png": "medals/mastered.png",
+      "svg": "medals/mastered.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "medals/streak": {
+      "png": "medals/streak.png",
+      "svg": "medals/streak.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "medals/focus": {
+      "png": "medals/focus.png",
+      "svg": "medals/focus.svg",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "chrome/panel-dark": {
+      "png": "chrome/panel-dark.png",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "chrome/sunken-dark": {
+      "png": "chrome/sunken-dark.png",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "chrome/btn-dark": {
+      "png": "chrome/btn-dark.png",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "chrome/btn-hover-dark": {
+      "png": "chrome/btn-hover-dark.png",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "chrome/bar-frame-dark": {
+      "png": "chrome/bar-frame-dark.png",
+      "width": 24,
+      "height": 12,
+      "frames": 1
+    },
+    "chrome/divider-dark": {
+      "png": "chrome/divider-dark.png",
+      "width": 64,
+      "height": 8,
+      "frames": 1
+    },
+    "patterns/bg-dark": {
+      "png": "patterns/bg-dark.png",
+      "width": 32,
+      "height": 32,
+      "frames": 1
+    },
+    "banners/hero-dark": {
+      "png": "banners/hero-dark.png",
+      "width": 240,
+      "height": 48,
+      "frames": 1
+    },
+    "chrome/panel-light": {
+      "png": "chrome/panel-light.png",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "chrome/sunken-light": {
+      "png": "chrome/sunken-light.png",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "chrome/btn-light": {
+      "png": "chrome/btn-light.png",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "chrome/btn-hover-light": {
+      "png": "chrome/btn-hover-light.png",
+      "width": 24,
+      "height": 24,
+      "frames": 1
+    },
+    "chrome/bar-frame-light": {
+      "png": "chrome/bar-frame-light.png",
+      "width": 24,
+      "height": 12,
+      "frames": 1
+    },
+    "chrome/divider-light": {
+      "png": "chrome/divider-light.png",
+      "width": 64,
+      "height": 8,
+      "frames": 1
+    },
+    "patterns/bg-light": {
+      "png": "patterns/bg-light.png",
+      "width": 32,
+      "height": 32,
+      "frames": 1
+    },
+    "banners/hero-light": {
+      "png": "banners/hero-light.png",
+      "width": 240,
+      "height": 48,
+      "frames": 1
+    },
+    "props/prop-a-sheet": {
+      "png": "props/prop-a-sheet.png",
+      "width": 64,
+      "height": 16,
+      "frames": 4
+    },
+    "props/prop-b-sheet": {
+      "png": "props/prop-b-sheet.png",
+      "width": 64,
+      "height": 16,
+      "frames": 4
+    },
+    "companion/idle-sheet": {
+      "png": "companion/idle-sheet.png",
+      "width": 128,
+      "height": 32,
+      "frames": 4
+    },
+    "companion/preview": {
+      "png": "companion/preview.png",
+      "width": 32,
+      "height": 32,
+      "frames": 1
+    },
+    "companion/hover-sheet": {
+      "png": "companion/hover-sheet.png",
+      "width": 128,
+      "height": 32,
+      "frames": 4
+    },
+    "companion/celebrate-sheet": {
+      "png": "companion/celebrate-sheet.png",
+      "width": 128,
+      "height": 32,
+      "frames": 4
+    },
+    "companion/correct-sheet": {
+      "png": "companion/correct-sheet.png",
+      "width": 128,
+      "height": 32,
+      "frames": 4
+    },
+    "companion/wrong-sheet": {
+      "png": "companion/wrong-sheet.png",
+      "width": 128,
+      "height": 32,
+      "frames": 4
+    }
+  }
+}

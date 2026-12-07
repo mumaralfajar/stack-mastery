@@ -53,10 +53,14 @@ if (root && data) {
     }
   };
   const set = (f: 'read' | 'quiz' | 'teach', v: boolean): void => {
+    const prev = !!peek(k)[f];
     st(k)[f] = v;
     touch();
     drawTracker();
     notifyStateChange('study');
+    if (v && !prev) {
+      window.dispatchEvent(new CustomEvent('stackmastery:companion-mood', { detail: { mood: 'celebrate' } }));
+    }
   };
 
   // Learn
@@ -194,6 +198,9 @@ if (root && data) {
           pfb.className = 'fb ' + (oi === p.answer ? 'good' : 'bad');
           pfb.innerHTML = '<strong>' + T(oi === p.answer ? 'Correct.' : 'Not quite.') + '</strong> ' + md(p.explain);
         }
+        window.dispatchEvent(
+          new CustomEvent('stackmastery:companion-mood', { detail: { mood: oi === p.answer ? 'correct' : 'wrong' } }),
+        );
         reveal();
       });
     }

@@ -508,13 +508,15 @@ export function createMeadowEngine(opts: MeadowEngineOptions): MeadowEngineContr
     }
   };
 
+  const isPixelMode = (): boolean => document.documentElement.dataset.pixel === 'on';
+
   const updateLayout = (): void => {
     const rect = stage.getBoundingClientRect();
     W = Math.max(1, rect.width);
     H = Math.max(1, rect.height);
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
+    dpr = isPixelMode() ? 1 / 3 : Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.max(1, Math.round(W * dpr));
+    canvas.height = Math.max(1, Math.round(H * dpr));
     for (const g of grass) {
       g.x = g.nx * W;
       const minY = hillY(1, g.x) + 6;
@@ -1191,6 +1193,7 @@ export function createMeadowEngine(opts: MeadowEngineOptions): MeadowEngineContr
   const drawFrame = (): void => {
     ctx.save();
     ctx.scale(dpr, dpr);
+    ctx.imageSmoothingEnabled = !isPixelMode();
     ctx.clearRect(0, 0, W, H);
 
     const glowMult = glowPreset === 'radiant' ? 1.15 : 0.55;
@@ -1664,11 +1667,23 @@ export function createMeadowEngine(opts: MeadowEngineOptions): MeadowEngineContr
   }
   if (typeof ResizeObserver !== 'undefined') {
     roStage = new ResizeObserver(() => {
-      updateLayout();
+      const onPixelChange = (): void => {
+    updateLayout();
+    drawFrame();
+  };
+  window.addEventListener('stackmastery:pixel-change', onPixelChange);
+
+  updateLayout();
       drawFrame();
     });
     roStage.observe(stage);
   }
+
+  const onPixelChange = (): void => {
+    updateLayout();
+    drawFrame();
+  };
+  window.addEventListener('stackmastery:pixel-change', onPixelChange);
 
   updateLayout();
   for (let i = 0; i < 32; i++) {
@@ -1788,6 +1803,7 @@ export function createMeadowEngine(opts: MeadowEngineOptions): MeadowEngineContr
       canvas.removeEventListener('pointercancel', onCancel);
       window.removeEventListener('blur', onCancel);
       document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('stackmastery:pixel-change', onPixelChange);
       ioStage?.disconnect();
       roStage?.disconnect();
     },

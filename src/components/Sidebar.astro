@@ -120,9 +120,9 @@ const CLOSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 
 ---
 <aside id="nav" data-lang={lang}>
   <div class="nav-top">
-    <a href={href('/')} class="brand"><span class="logo" set:html={LOGO_SVG} />Stack Mastery</a>
+    <a href={href('/')} class="brand"><span class="logo" data-pixel-logo set:html={LOGO_SVG} />Stack Mastery</a>
     <div class="nav-actions">
-      <a href={href('/search/')} class="icon-btn mob-only" aria-label={T('Search')} title={T('Search')} set:html={SEARCH_SVG} />
+      <a href={href('/search/')} class="icon-btn mob-only" data-pixel-ui="search" aria-label={T('Search')} title={T('Search')} set:html={SEARCH_SVG} />
       <a
         href={altHref}
         class="icon-btn"
@@ -131,9 +131,9 @@ const CLOSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 
         data-set-lang={nextLang}
         aria-label={`${nextLang.toUpperCase()}: ${nextLangName}`}
         title={nextLangName}>{nextLang.toUpperCase()}</a>
-      <button type="button" class="icon-btn" data-theme-toggle aria-label={T('Toggle theme')} title={T('Toggle theme')} set:html={THEME_SVG} />
+      <button type="button" class="icon-btn" data-theme-toggle data-pixel-ui="theme" aria-label={T('Toggle theme')} title={T('Toggle theme')} set:html={THEME_SVG} />
       <button type="button" class="nav-toggle" aria-label={T('Menu')} aria-expanded="false" aria-controls="nav-drawer">
-        <span set:html={MENU_SVG} />
+        <span class="nav-toggle-ico" data-pixel-ui="menu" set:html={MENU_SVG} />
         <small class="badge" data-due-badge hidden></small>
       </button>
     </div>
@@ -141,13 +141,14 @@ const CLOSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 
   <div class="nav-backdrop"></div>
   <div class="nav-drawer" id="nav-drawer">
     <div class="drawer-head">
-      <a href={href('/')} class="brand"><span class="logo" set:html={LOGO_SVG} />Stack Mastery</a>
-      <button type="button" class="icon-btn" data-nav-close aria-label={T('Close menu')} title={T('Close menu')} set:html={CLOSE_SVG} />
+      <a href={href('/')} class="brand"><span class="logo" data-pixel-logo set:html={LOGO_SVG} />Stack Mastery</a>
+      <button type="button" class="icon-btn" data-nav-close data-pixel-ui="close" aria-label={T('Close menu')} title={T('Close menu')} set:html={CLOSE_SVG} />
     </div>
     <section class="pomo-pill" data-pomo-root data-phase="idle" aria-label={T('Study timer')}>
       <div class="pomo-head">
         <span class="pomo-badge" data-pomo-phase>{T('Ready')}</span>
         <span class="pomo-cycles" data-pomo-cycles>{T('{n} cycles today', { n: 0 })}</span>
+        <span class="px-prop px-prop-a" aria-hidden="true"></span>
       </div>
       <div class="pomo-main">
         <span class="pomo-clock" data-pomo-clock>25:00</span>
@@ -174,7 +175,7 @@ const CLOSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 
             <a href={href(it.path)} class={'nav-link' + (it.on ? ' on' : '')} aria-current={it.on ? 'page' : undefined}>
               {it.icon ? (
                 <span class="nav-track" style={`--tc: var(--${it.tc})`}>
-                  <span class="nav-ico" set:html={ICONS[it.icon]} />
+                  <span class="nav-ico" data-pixel-icon={it.icon} set:html={ICONS[it.icon]} />
                   {it.label}
                 </span>
               ) : (

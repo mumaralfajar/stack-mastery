@@ -94,8 +94,10 @@ export function quizItem(
           b.classList.add('right');
           fb.className = 'fb good';
           fb.innerHTML = '<strong>' + t('Correct.') + '</strong> ' + md(q.why);
+          window.dispatchEvent(new CustomEvent('stackmastery:companion-mood', { detail: { mood: 'correct' } }));
         } else {
           b.classList.add('wrong');
+          window.dispatchEvent(new CustomEvent('stackmastery:companion-mood', { detail: { mood: 'wrong' } }));
           if (first && onMiss) onMiss();
           if (once) {
             done = true;

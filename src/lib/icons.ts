@@ -19,5 +19,5 @@ export const ICONS: Record<string, string> = {
 };
 
 export function ico(id: string, cls = 'nav-ico'): HTMLSpanElement | null {
-  return ICONS[id] ? h('span', { class: cls, html: ICONS[id] }) : null;
+  return ICONS[id] ? h('span', { class: cls, 'data-pixel-icon': id, html: ICONS[id] }) : null;
 }

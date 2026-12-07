@@ -26,7 +26,7 @@ const lede = T('Every tough concept in this stack has a mental picture. Explore 
     <div class="grid">
       {labs.map((v) => (
         <a class="card go" href={href(`/lab/${v.id}/`)} data-viz-id={v.id} style={`--tc: var(--${v.lab.track})`}>
-          <span class="card-ico" set:html={ICONS[v.lab.track]} />
+          <span class="card-ico" data-pixel-icon={v.lab.track} set:html={ICONS[v.lab.track]} />
           <span class="card-k">{v.lab.trackName}</span>
           <strong>{v.title}</strong>
           <p>{v.desc}</p>
