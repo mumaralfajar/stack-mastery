@@ -117,7 +117,7 @@ html[data-pixel="on"] [data-pixel-ui] svg {
 }
 
 html[data-pixel="on"] [data-pixel-logo],
-html[data-pixel="on"] [data-pixel-icon],
+html[data-pixel="on"] [data-pixel-icon]:not(.card-ico),
 html[data-pixel="on"] .nav-toggle-ico[data-pixel-ui],
 html[data-pixel="on"] [data-pixel-ui="controls"],
 html[data-pixel="on"] [data-pixel-ui="chevron"] {
@@ -129,7 +129,6 @@ html[data-pixel="on"] [data-pixel-ui="chevron"] {
 html[data-pixel="on"] [data-pixel-logo],
 html[data-pixel="on"] [data-pixel-icon],
 html[data-pixel="on"] [data-pixel-ui] {
-  position: relative;
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
