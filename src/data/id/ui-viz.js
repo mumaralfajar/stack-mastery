@@ -121,7 +121,7 @@ const dict = {
 
   // journey
   'One click through the whole stack': 'Satu klik melewati seluruh stack',
-  'Follow “Add product” from the button in React to a row in SQL and back. Every lesson in this program lives at one of these hops.': 'Ikuti alur "Add product" dari tombol di React ke satu baris SQL sampai balik lagi. Tiap pelajaran di program ini membahas salah satu titiknya.',
+  'Follow “Add product” from the button in React to a row in SQL and back. Each hop shows how a request crosses a React, ASP.NET Core, EF Core, and SQL stack.': 'Ikuti alur "Add product" dari tombol di React ke satu baris SQL sampai balik lagi. Tiap langkah memperlihatkan cara request melintasi stack React, ASP.NET Core, EF Core, dan SQL.',
   'The user clicks Add. The onClick handler runs and calls the mutation with { name, price }.': 'User mengklik Add. Handler onClick berjalan dan memanggil mutation dengan { name, price }.',
   'fetch() sends POST /api/products with a JSON body and the auth cookie or token in the headers.': 'fetch() mengirim POST /api/products dengan body JSON serta cookie atau token auth di header.',
   'The web server accepts the connection, parses the HTTP request and creates an HttpContext.': 'Web server menerima koneksi, mem-parsing HTTP request, dan membuat HttpContext.',

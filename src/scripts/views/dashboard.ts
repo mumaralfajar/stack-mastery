@@ -149,7 +149,7 @@ export function dashboard(catalog: TrackCatalog): HTMLDivElement {
           h(
             'p',
             { class: 'lede' },
-            'Nine stack tracks and CS fundamentals cover C#, ASP.NET Core, Go, SQL, CSS with Tailwind, TypeScript with React, Angular, Dart with Flutter, and System Design. You finish a lesson once you can teach it.',
+            'Ten self-paced tracks cover C#, ASP.NET Core, Go, SQL, CSS with Tailwind, TypeScript with React, Angular, Dart with Flutter, System Design, and CS fundamentals. A lesson counts as finished once you can teach it.',
           ),
           overall === 0
             ? h(
@@ -217,7 +217,7 @@ export function dashboard(catalog: TrackCatalog): HTMLDivElement {
       ),
       section(
         'Suggested order',
-        h('p', {}, 'Work level by level across tracks instead of finishing one first. The stack clicks best when learned together.'),
+        h('p', {}, 'Pick one backend track and one frontend track (or follow your chosen goal above) and advance level by level instead of trying to learn all ten at once.'),
         h(
           'ol',
           { class: 'steps' },
@@ -225,13 +225,13 @@ export function dashboard(catalog: TrackCatalog): HTMLDivElement {
             'li',
             {},
             h('b', {}, 'Beginner: '),
-            'C# → CS Fundamentals → SQL → ASP.NET Core → Go → CSS → React → Angular → Flutter, then build Capstone 1.',
+            'CS Fundamentals + SQL alongside your chosen backend (C# + ASP.NET Core, or Go) and frontend (CSS + React, Angular, or Flutter), then build Capstone 1.',
           ),
           h(
             'li',
             {},
             h('b', {}, 'Intermediate: '),
-            'same order plus System Design, then build Capstone 2 as your first full-stack app.',
+            'continue your main tracks plus System Design, then build Capstone 2 as a connected full-stack app.',
           ),
           h(
             'li',

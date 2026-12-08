@@ -28,9 +28,9 @@ const dict = {
   'Word 1 · dynamic type': 'Word 1 · dynamic type',
   'Word 2 · data pointer': 'Word 2 · data pointer',
   'Caller check': 'Pengecekan pemanggil',
-  'Go wraps err into an `error` interface box: the type word becomes *ValidationError and the data word is nil.': 'Go membungkus err ke interface `error`: word type diisi *ValidationError dan word data bernilai nil.',
+  'Go wraps err into an error interface box: the type word becomes *ValidationError and the data word is nil.': 'Go membungkus err ke interface error: word type diisi *ValidationError dan word data bernilai nil.',
   'An interface equals nil only when both words are nil. Here type != nil, so err != nil is true and err.Error() panics on the nil pointer.': 'Interface sama dengan nil hanya jika kedua word bernilai nil. Di sini type != nil, jadi err != nil bernilai true dan err.Error() akan panic pada nil pointer.',
-  'Returning untyped `nil` leaves both words empty: type = nil and data = nil.': 'Mengembalikan `nil` tanpa tipe membuat kedua word kosong: type = nil dan data = nil.',
+  'Returning untyped nil leaves both words empty: type = nil and data = nil.': 'Mengembalikan nil tanpa tipe membuat kedua word kosong: type = nil dan data = nil.',
   'Because both words of the interface are nil, err != nil evaluates to false.': 'Karena kedua word interface bernilai nil, err != nil mengevaluasi ke false.',
 
   // VIZ.goroutine

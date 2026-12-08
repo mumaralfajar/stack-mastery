@@ -135,7 +135,7 @@ import { VIZ } from './registry.ts';
           db.B--; // DB has not received the asynchronous flush yet
           if (idx >= 0) {
             slots[idx].ver++; slots[idx].freq++; slots[idx].lastUsed = tick; slots[idx].dirty = true;
-            lastMsg = T('Write-Back B=v{v}: updated cache only in 1 ms and marked slot dirty.', { v: slots[idx].ver });
+            lastMsg = T('Write-Back B=v{v}: updated cache only and marked slot dirty.', { v: slots[idx].ver });
           } else {
             evictOne();
             const v = db.B + 1;
@@ -375,7 +375,7 @@ import { VIZ } from './registry.ts';
             h('p', { class: 'muted', style: { margin: 0, fontSize: '.82rem' } },
               poolMode === 'direct'
                 ? (saturated ? T('Saturated! Context switches spike tail latency.') : T('Direct connections held open per pod.'))
-                : T('Multiplexed over transaction pool (`max = 60`).'))),
+                : T('Multiplexed over transaction pool (max = 60).'))),
           h('div', { class: 'sd-card' },
             h('h4', {}, T('Primary CPU / Replica Lag'), h('span', { class: 'sd-badge ' + (lagMs > 100 ? 'bad' : 'ok') }, `${cpuPct}% / ${lagMs} ms`)),
             h('p', { class: 'muted', style: { margin: 0, fontSize: '.82rem' } },
@@ -430,7 +430,7 @@ import { VIZ } from './registry.ts';
   VIZ.syshash = {
     ...meta,
     title: 'Consistent hashing ring and bounded-load lab',
-    desc: 'Compare key churn when scaling from 4 to 5 cache nodes, inspect how virtual nodes eliminate hot spots, and enable 1.25× bounded-load overflow.',
+    desc: 'Compare key churn when scaling from 4 to 5 cache nodes, inspect how virtual nodes even out key distribution, and enable 1.25× bounded-load overflow.',
     mount(el) {
       const N_KEYS = 40;
       let hasNodeE = false, vnodesPerNode = 10, bounded = false;
@@ -855,7 +855,9 @@ import { VIZ } from './registry.ts';
             ? T('Circuit OPEN after {n} failures! Notice retries clumping at 830–1000ms without jitter.', { n: THRESH })
             : T('Circuit OPEN after {n} failures (sparing downstream), while Full Jitter spread retries smoothly. Advance Cooldown to probe Half-Open.', { n: THRESH });
         } else {
-          lastMsg = T('Completed batch under {h} downstream ({b} backoff).', { h: health, b: jitter === 'full' ? 'Full Jitter' : 'No Jitter' });
+          const healthLabel = health === 'healthy' ? T('Healthy (0% fail)') : health === 'degraded' ? T('Degraded (60% fail)') : T('Outage (100% fail)');
+          const jitterLabel = jitter === 'full' ? T('Full Jitter (spread)') : T('No Jitter (synchronized)');
+          lastMsg = T('Completed batch under {h} downstream ({b} backoff).', { h: healthLabel, b: jitterLabel });
         }
         render();
       };
@@ -876,16 +878,26 @@ import { VIZ } from './registry.ts';
         render();
       };
 
+      const HEALTH_LABELS: Record<HealthMode, string> = {
+        healthy: 'Healthy (0% fail)',
+        degraded: 'Degraded (60% fail)',
+        outage: 'Outage (100% fail)',
+      };
+      const JITTER_LABELS: Record<JitterMode, string> = {
+        unjittered: 'No Jitter (synchronized)',
+        full: 'Full Jitter (spread)',
+      };
+
       const hCtl = pills<HealthMode>([
         ['healthy', 'Healthy (0% fail)'],
         ['degraded', 'Degraded (60% fail)'],
         ['outage', 'Outage (100% fail)']
-      ], health, m => { health = m; lastMsg = T('Downstream health set to {h}.', { h: m }); render(); }, T('Downstream health'));
+      ], health, m => { health = m; lastMsg = T('Downstream health set to {h}.', { h: T(HEALTH_LABELS[m]) }); render(); }, T('Downstream health'));
 
       const jCtl = pills<JitterMode>([
         ['unjittered', 'No Jitter (synchronized)'],
         ['full', 'Full Jitter (spread)']
-      ], jitter, m => { jitter = m; buckets = [0, 0, 0, 0, 0, 0]; lastMsg = T('Switched backoff mode to {m}.', { m }); render(); }, T('Backoff jitter mode'));
+      ], jitter, m => { jitter = m; buckets = [0, 0, 0, 0, 0, 0]; lastMsg = T('Switched backoff mode to {m}.', { m: T(JITTER_LABELS[m]) }); render(); }, T('Backoff jitter mode'));
 
       const acts = h('div', { class: 'viz-ctl' },
         (() => { const b = h('button', { type: 'button', class: 'btn' }, T('Send request')); b.onclick = () => runBurst(1); return b; })(),

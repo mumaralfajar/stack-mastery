@@ -216,7 +216,7 @@ Console.WriteLine(s.EnumerateRunes().Count());                 // 6: Unicode cod
       id: 'structures', title: 'Arrays, hash tables, stacks, queues and linked lists', level: 1, mins: 40,
       terms: [
         ['Array vs Linked List', 'Arrays sit side by side in RAM (fast CPU cache + `O(1)` index), while linked lists chase scattered pointers (`O(n)` scan) and rarely win.'],
-        ['Hash table (`Dictionary` / `Map`)', 'Hashes keys to array buckets for `O(1)` average lookup, powering roughly 80% of coding interview speedups.'],
+        ['Hash table (`Dictionary` / `Map`)', 'Hashes keys to array buckets for `O(1)` average lookup, powering many common coding interview speedups.'],
         ['Stack (LIFO) vs Queue (FIFO)', 'Stacks handle undo history and DFS recursion, while Queues preserve arrival order for BFS and task workers.']
       ],
       why: "Picking the right data structure is often half the solution. Think `Dictionary` behind a cache, a queue behind background jobs, and a stack behind undo: the same few pieces keep showing up.",

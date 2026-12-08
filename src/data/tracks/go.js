@@ -305,7 +305,7 @@ func main() {
 	fmt.Println("broken err != nil:", err1 != nil, "| fixed err != nil:", err2 != nil)
 }
 `,
-      practice: "Step through `VIZ.goiface`, then inspect `err1` in `main.go` with `%T` and `%v` (`fmt.Printf(\"%T %v\\n\", err1, err1)`). Notice how `err1` prints `<nil>` while its dynamic type is still `*main.FieldError`, and confirm returning `nil` directly clears both.",
+      practice: "Step through the **nil interface lab** above, then inspect `err1` in `main.go` with `%T` and `%v` (`fmt.Printf(\"%T %v\\n\", err1, err1)`). Notice how `err1` prints `<nil>` while its dynamic type is still `*main.FieldError`, and confirm returning `nil` directly clears both.",
       teach: "Explain why Go defines small interfaces in the consuming package instead of the implementing package, and demonstrate on paper what the two words inside an interface box hold when a typed-nil slips in.",
       analogy: "Think of an interface as a clear folder with a label on the tab (`*FieldError`) and a sheet inside (`nil`). Go considers the folder empty only when both the tab label and the sheet are missing. A folder with a label on its tab still counts as non-nil even when there's no sheet inside.",
       pitfalls: [
@@ -526,7 +526,7 @@ func main() {
 `,
       practice: "Create a module with this code, run it, and test `GET /products/1`, `DELETE /products/1` (which returns `405`), and `POST /products` sending an unknown field `{\"name\":\"Lamp\",\"price\":200,\"admin\":true}` (rejected by `json.RejectUnknownMembers(true)`). Add a file-download endpoint guarded by `os.OpenRoot(\"./public\")`.",
       teach: "Walk through how `newHandler` wraps `http.ServeMux` inside middleware without reflection or DI containers, and explain why `ReadHeaderTimeout` and `MaxBytesReader` matter on public servers.",
-      analogy: "Go middleware wraps `http.Handler` in nested layers. Requests pass through logging and CSRF checks, hit the matched route in `ServeMux`, and walk back out along the same chain.",
+      analogy: "Go middleware wraps `http.Handler` like airport security checkpoints surrounding a boarding gate. Every passenger walks inward through ticket and bag screening to reach the gate (`ServeMux`), then exits past the same stations on the way back out.",
       pitfalls: [
         "Calling `http.ListenAndServe(\":8080\", mux)` in production. It uses a default `http.Server` with zero read or write timeouts.",
         "Checking user file paths with `filepath.Clean` and `strings.HasPrefix` instead of `os.OpenRoot`. String prefix checks are easy to bypass through symlinks or OS path quirks.",
@@ -851,7 +851,7 @@ func main() {
 	fmt.Println("race check:", fetchWithTimeout(ctx))
 }
 `,
-      practice: "Open `VIZ.goroutine` and trace unbuffered vs buffered vs `select` modes. Then modify `fetchWithTimeout` temporarily to `make(chan string)` (unbuffered!) and observe why the background goroutine would remain stuck in memory forever after timeout.",
+      practice: "Open the **goroutine lifecycle lab** above and trace unbuffered vs buffered vs `select` modes. Then modify `fetchWithTimeout` temporarily to `make(chan string)` (unbuffered!) and observe why the background goroutine would remain stuck in memory forever after timeout.",
       teach: "Explain why 'only the sender closes a channel', why `close(ch)` wakes up all blocked readers, and why buffer size 1 prevents a timeout leak in `select`.",
       analogy: "An unbuffered channel is like handing a baton in a relay race: the first runner can't leave until the next runner grabs it. A buffered channel is a counter with `N` trays where you can drop `N` orders without waiting until the counter fills.",
       pitfalls: [
@@ -925,7 +925,7 @@ func main() {
 	writeAudit(reqCtx)
 }
 `,
-      practice: "Step through `VIZ.gocontext` contrasting propagated vs detached `context.Background()`, then experiment with `context.WithCancelCause` + `context.Cause(ctx)` in `main.go` to attach a custom cancellation reason error.",
+      practice: "Step through the **context cancellation lab** above contrasting propagated vs detached `context.Background()`, then experiment with `context.WithCancelCause` + `context.Cause(ctx)` in `main.go` to attach a custom cancellation reason error.",
       teach: "Explain why storing `ctx` on a `Service` struct breaks concurrent HTTP requests, and why an audit log triggered right as an HTTP handler returns uses `context.WithoutCancel` instead of `context.Background()`.",
       analogy: "Think of `context.Context` as an emergency shut-off cord wired from the front door (`r.Context`) to every power tool downstream (`worker`, `db.QueryContext`). Pulling the cord stops every tool wired onto it, unless one worker plugged itself into a separate outlet (`context.Background`).",
       pitfalls: [

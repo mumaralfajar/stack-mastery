@@ -14,7 +14,7 @@ await loadSiteData();
 const { lang } = Astro.props;
 const { T, href } = pageStrings(lang);
 const labs = vizEntries(lang);
-const lede = T('Every tough concept in this stack has a mental picture. Explore each visual model yourself, then use it when teaching others.');
+const lede = T('Interactive models for tricky concepts across the curriculum. Try each one yourself, then reuse it when teaching.');
 ---
 <WorkspaceLayout lang={lang} path="/lab/" title={`${T('Visual lab')} — Stack Mastery`} description={lede}>
   <div class="page">

@@ -125,7 +125,7 @@ export const trackId = {
       ],
       explain: "Thread A membaca `100` sebelum Thread B menulis `120`, lalu menulis Redis belakangan. Race klasik Cache-Aside ini menyisakan data basi hingga TTL habis, sebab itulah kunci butuh TTL terbatas plus versioning atau invalidasi CDC."
     },
-    practice: "Jalankan contoh Go dengan `go run .` lalu buka `VIZ.syscache`. Ubah eviksi dari `LRU` ke `LFU`, baca kunci `A` tiga kali serta `B`/`C`/`D` sekali, lalu cek kunci mana yang bertahan.",
+    practice: "Jalankan contoh Go dengan `go run .` lalu buka **lab strategi caching** di atas. Ubah policy dari `LRU` ke `LFU`, baca kunci `A` tiga kali serta `B`/`C`/`D` sekali, lalu cek kunci mana yang bertahan.",
     teach: "Bandingkan Cache-Aside, Write-Through, dan Write-Behind memakai contoh harga produk atau penghitung tayang. Jelaskan dampak saat Redis restart pada masing-masing pola.",
     analogy: "Cache menaruh barang laris di meja depan (`LRU` atau `LFU`) sehingga pegawai tidak perlu berjalan ke gudang tiap pesanan. `TTL` memaksa pemeriksaan rak secara berkala.",
     pitfalls: [
@@ -207,7 +207,7 @@ export const trackId = {
       ],
       explain: "Fixed Window mereset penghitungnya pada `12:01:00`, sehingga klien bisa mengirim `2×` batas melewati sambungan menit. Sliding Window Counter, Token Bucket, atau GCRA menutup celah ini."
     },
-    practice: "Buka `VIZ.sysratelimit` dan uji lonjakan tepi `:09` (`Lompat ke :09` -> `Burst ×4` -> `Maju +2d` -> `Burst ×4`). Amati Fixed Window meloloskan batas `2×`, sementara Sliding Window Counter, Token Bucket, dan Leaky Bucket menolaknya.",
+    practice: "Buka **lab rate limiting** di atas dan uji lonjakan tepi `:09` (`Lompat ke :09` -> `Burst ×4` -> `Maju +2d` -> `Burst ×4`). Amati Fixed Window meloloskan batas `2×`, sementara Sliding Window Counter, Token Bucket, dan Leaky Bucket menolaknya.",
     teach: "Jelaskan mengapa rate limiter terdistribusi mengeksekusi cek-dan-kurangi dalam satu skrip Lua Redis atau perintah atomik. Bandingkan Token Bucket dengan Leaky Bucket.",
     analogy: "Token Bucket itu kartu kereta berisi hingga `b` tiket yang diisi tiap jam agar rombongan kecil bisa masuk bersama. Leaky Bucket itu palang mekanis yang berputar pada satu ketukan tetap.",
     pitfalls: [
@@ -311,7 +311,7 @@ export const trackId = {
       ],
       explain: "PostgreSQL membuang CPU untuk context switch dan rebutan snapshot lock ketika ribuan koneksi terbuka serentak. Transaction pooling memultipleks 10.000 socket aplikasi lewat ~100 backend, memberi ruang skala besar sebelum sharding diperlukan."
     },
-    practice: "Buka `VIZ.sysdbscale`, naikkan tulis vs baca untuk memantau pertumbuhan lag replika, lalu bandingkan Transaction Pooling vs Koneksi Langsung. Di bagian 3, jelaskan mengapa `tenant_id` diletakkan pertama di `(tenant_id, order_id)`.",
+    practice: "Buka **lab scaling database** di atas, naikkan tulis vs baca untuk memantau pertumbuhan lag replika, lalu bandingkan Transaction Pooling vs Koneksi Langsung. Di bagian 3, jelaskan mengapa `tenant_id` diletakkan pertama di `(tenant_id, order_id)`.",
     teach: "Uraikan empat tahap scaling sebelum men-shard Postgres: indeks, PgBouncer transaction mode, replika baca dengan cek LSN, dan partisi. Sebutkan kapan sharding menjadi keharusan.",
     analogy: "Koneksi langsung memberi satu koki pribadi per tamu meski tamu baru membaca menu. Transaction pooling membuat 500 tamu berbagi 20 koki yang memasak satu hidangan lalu mundur kembali ke pool.",
     pitfalls: [
@@ -353,9 +353,9 @@ export const trackId = {
       ],
       explain: "Mengganti pembagi dari `4` ke `5` mengubah hasil `h % 4` vs `h % 5` untuk 16 dari 20 angka (`80%`). Cincin consistent hash hanya memindahkan ~`1/5` (`20%`)."
     },
-    practice: "Buka `VIZ.syshash`, geser `vnodes/server` dari `1` ke `150`, dan amati sebaran key merata ke semua server. Klik `+ Tambah Node E` (`4 -> 5`) lalu bandingkan angka `Perpindahan Cincin Konsisten` terhadap Modulo Naif.",
+    practice: "Buka **lab consistent hashing** di atas, klik `150 vnode`, dan amati sebaran key merata ke semua server. Klik `+ Tambah Node E (4 -> 5)` lalu bandingkan angka `Consistent Ring Churn` dengan Modulo Naif.",
     teach: "Jelaskan mengapa menambah virtual nodes memperbaiki pemerataan kunci di kondisi normal sekaligus pemulihan saat satu server cache jatuh.",
-    analogy: "Menaruh 4 orang satu kali di keliling jam menyisakan potongan yang timpang. Memberi tiap orang 150 kursi acak membuat semua orang menangkap sekitar 25% lemparan dart.",
+    analogy: "Jika 4 server masing-masing hanya punya satu titik pada ring, hasil hash acak bisa menyisakan celah besar sehingga satu server menanggung porsi key terlalu banyak. Memberi tiap server 150 titik acak memecah ring menjadi segmen kecil agar distribusi key ke 4 server jauh lebih merata.",
     pitfalls: [
       "Lupa membungkus wrap-around binary search (`idx == len(vnodes) -> 0`), membuat lookup di atas vnode terakhir panic atau gagal.",
       "Memilih `1` atau `2` vnode pada cluster kecil hingga satu host memegang 60% key sementara host lain kosong.",
@@ -385,7 +385,7 @@ export const trackId = {
       "Lindungi worker hilir dari penumpukan memakai batas prefetch, topik retry backoff, dan Dead-Letter Queue (DLQ) berbatas `max_attempts`.",
       "Kirim payload JSON rusak ke DLQ sesudah batas retry agar satu pesan cacat tidak menghentikan satu partisi Kafka penuh."
     ],
-    practice: "Buka `VIZ.sysqueue`, pindah ke mode `Dual-Write (rapuh)`, lalu picu gangguan broker supaya DB dan Antrean terpisah. Setelah itu, ganti ke `Transactional Outbox (atomik)` dan pulihkan, lalu kirim pesan beracun hingga masuk ke `DLQ`.",
+    practice: "Buka **lab transactional outbox** di atas, pindah ke mode `Dual-Write (rapuh)`, lalu picu gangguan broker supaya DB dan Antrean terpisah. Setelah itu, ganti ke `Transactional Outbox (atomik)` dan pulihkan, lalu kirim pesan rusak hingga masuk ke `DLQ`.",
     teach: "Jelaskan mengapa `FOR UPDATE SKIP LOCKED` membiarkan beberapa worker outbox polling bersamaan tanpa saling mengunci. Bandingkan Outbox Poller dengan Debezium WAL CDC saat trafik tulis padat.",
     analogy: "Outbox menulis salinan surat keluar di dalam buku akuntansi tersegel sebelum menutup halaman. Kurir membaca buku itu begitu kantor pos buka kembali sehingga tak ada surat hilang ketika mobil pos mogok.",
     pitfalls: [
@@ -427,7 +427,7 @@ export const trackId = {
       ],
       explain: "Backoff deterministik menyatukan ribuan pemanggil ke detik bangun yang sama persis dan melipatgandakan beban (`5×`). Full Jitter, anggaran retry, dan circuit breaker memutus gelombang serentak."
     },
-    practice: "Buka `VIZ.sysresilience`, setel kesehatan downstream ke `Putus Total (100% gagal)`, lalu klik `Burst ×6` untuk memicu `OPEN`. Klik `Majukan Cooldown (+5d)` dua kali menuju `HALF_OPEN` dan bandingkan sebaran `Tanpa Jitter` vs `Full Jitter`.",
+    practice: "Buka **lab circuit breaker** di atas, setel kesehatan downstream ke `Putus Total (100% gagal)`, lalu klik `Burst ×6` untuk memicu `OPEN`. Klik `Majukan Cooldown (+5d)` dua kali menuju `HALF_OPEN` dan bandingkan sebaran `Tanpa Jitter` vs `Full Jitter`.",
     teach: "Jelaskan mengapa mengulang tiap hop RPC pada pohon panggilan 4 lapis (`A -> B -> C -> D`, masing-masing retry `3×`) mengubah gangguan kecil menjadi trafik `81×`. Sebutkan di mana kebijakan retry harus dipasang.",
     analogy: "Kapal selam memisahkan kompartemen lambung dengan sekat kedap air agar kebocoran di satu ruang tidak menenggelamkan kapal. Circuit breaker memutus arus sebelum kabel panas membakar seisi gedung.",
     pitfalls: [

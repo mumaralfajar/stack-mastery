@@ -15,7 +15,7 @@ const dict = {
 
   // box model
   'Box model': 'Box model',
-  'The dashed frame is a 320px-wide parent. Adjust the element and watch what `width` really means under each box-sizing.': 'Bingkai putus-putus adalah parent selebar 320px. Atur element-nya dan perhatikan apa arti `width` yang sebenarnya di tiap box-sizing.',
+  'The dashed frame is a 320px-wide parent. Adjust the element and watch what width really means under each box-sizing.': 'Bingkai putus-putus adalah parent selebar 320px. Atur element-nya dan perhatikan apa arti width yang sebenarnya di tiap box-sizing.',
   'border-box: rendered width = width = {w}px (padding and border fit inside).': 'border-box: lebar yang tampil = width = {w}px (padding dan border masuk di dalamnya).',
   'content-box: rendered width = {w} + 2×{p} padding + 2×{b} border = {r}px.': 'content-box: lebar yang tampil = {w} + 2×{p} padding + 2×{b} border = {r}px.',
   ' With margins it takes {total}px': ' Ditambah margin, lebarnya menjadi {total}px',

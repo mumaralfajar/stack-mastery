@@ -60,7 +60,7 @@ import { VIZ } from './registry.ts';
   // ---------- box model ----------
   VIZ.boxmodel = {
     ...meta, title: 'Box model',
-    desc: 'The dashed frame is a 320px-wide parent. Adjust the element and watch what `width` really means under each box-sizing.',
+    desc: 'The dashed frame is a 320px-wide parent. Adjust the element and watch what width really means under each box-sizing.',
     mount(el) {
       const draw = () => {
         const w = +wR.value, p = +pR.value, b = +bR.value, m = +mR.value, bb = bbC.checked;

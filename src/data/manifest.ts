@@ -21,8 +21,8 @@ export const TRACK_META: readonly TrackMeta[] = [
     "id": "csharp",
     "name": "C#",
     "lang": "cs",
-    "tagline": "The language: from types and classes to async, memory, and performance.",
-    "taglineId": "Bahasanya: mulai dari tipe data dan class sampai async, memori, dan performa.",
+    "tagline": "Core C# from types and classes to async, memory, and performance.",
+    "taglineId": "Dasar C# mulai dari tipe data dan class sampai async, memori, dan performa.",
     "verifiedAgainst": ".NET 10 / C# 14",
     "verifiedDate": "2026-11-26",
     "lessonCount": 14
@@ -51,8 +51,8 @@ export const TRACK_META: readonly TrackMeta[] = [
     "id": "aspnet",
     "name": "ASP.NET Core",
     "lang": "cs",
-    "tagline": "The backend: HTTP, APIs, dependency injection, EF Core, security, and production.",
-    "taglineId": "Backend-nya: HTTP, API, dependency injection, EF Core, security, dan production.",
+    "tagline": "Backend services in ASP.NET Core: HTTP, APIs, dependency injection, EF Core, security, and production.",
+    "taglineId": "Layanan backend ASP.NET Core: HTTP, API, dependency injection, EF Core, security, dan production.",
     "verifiedAgainst": "ASP.NET Core 10",
     "verifiedDate": "2026-11-26",
     "lessonCount": 14
@@ -61,8 +61,8 @@ export const TRACK_META: readonly TrackMeta[] = [
     "id": "css",
     "name": "CSS + Tailwind",
     "lang": "css",
-    "tagline": "Visual styling: the cascade, layout systems, responsive design, and Tailwind CSS.",
-    "taglineId": "Tampilannya: cascade, layout, desain responsif, dan Tailwind CSS.",
+    "tagline": "Styling and layout: the cascade, Flexbox, Grid, responsive design, and Tailwind CSS.",
+    "taglineId": "Styling dan layout: cascade, Flexbox, Grid, desain responsif, dan Tailwind CSS.",
     "verifiedAgainst": "CSS Baseline 2026 / Tailwind CSS 4.3",
     "verifiedDate": "2026-11-26",
     "lessonCount": 13
@@ -71,8 +71,8 @@ export const TRACK_META: readonly TrackMeta[] = [
     "id": "react",
     "name": "TypeScript + React",
     "lang": "tsx",
-    "tagline": "The frontend: modern JavaScript, the type system, components, state and architecture.",
-    "taglineId": "Bagian frontend: JavaScript modern, type system, komponen, state, dan arsitektur.",
+    "tagline": "Frontend apps with modern JavaScript, TypeScript, components, state, and architecture.",
+    "taglineId": "Frontend modern dengan JavaScript, type system TypeScript, komponen, state, dan arsitektur.",
     "verifiedAgainst": "TypeScript 6 / React 19.1",
     "verifiedDate": "2026-11-26",
     "lessonCount": 14

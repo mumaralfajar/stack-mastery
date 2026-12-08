@@ -2,7 +2,7 @@
 // Bahasa Indonesia — track TypeScript + React. Contoh kode tetap memakai versi aslinya.
 export const trackId = {
   id: 'react',
-  tagline: 'Bagian frontend: JavaScript modern, type system, komponen, state, dan arsitektur.',
+  tagline: 'Frontend modern dengan JavaScript, type system TypeScript, komponen, state, dan arsitektur.',
   lessons: {
   js: {
     terms: [

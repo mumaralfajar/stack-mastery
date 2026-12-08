@@ -139,7 +139,7 @@ export const trackId = {
       ],
       explain: "`fe` berawal sebagai pointer `nil` bertype `*FieldError(nil)`. Saat `validateBroken` mengembalikan `fe` sebagai `error`, Go mengisi word tipe dinamis milik interface dengan `*FieldError`, jadi `err1 != nil` bernilai `true` meski pointer datanya `nil`. Mengembalikan `nil` langsung memperbaikinya."
     },
-    practice: "Telusuri `VIZ.goiface`, lalu periksa `err1` di `main.go` pakai `%T` dan `%v` (`fmt.Printf(\"%T %v\\n\", err1, err1)`). Meski nilai `err1` tercetak `<nil>`, dynamic type-nya masih `*main.FieldError`, dan keduanya baru kosong jika kamu mengembalikan `nil` langsung.",
+    practice: "Telusuri **lab nil interface** di atas, lalu periksa `err1` di `main.go` pakai `%T` dan `%v` (`fmt.Printf(\"%T %v\\n\", err1, err1)`). Meski nilai `err1` tercetak `<nil>`, dynamic type-nya masih `*main.FieldError`, dan keduanya baru kosong jika kamu mengembalikan `nil` langsung.",
     teach: "Jelaskan mengapa Go mendefinisikan interface kecil di package pemanggil bukan di package implementasi, lalu gambarkan isi dua word di dalam interface saat typed-nil masuk.",
     analogy: "Interface itu seperti map plastik bening berlabel di tab-nya (`*FieldError`) dan berisi selembar kertas di dalam (`nil`). Map baru dianggap kosong kalau label tab maupun kertas di dalamnya sama-sama tidak ada. Map yang masih berlabel dihitung tidak kosong meski isinya kosong.",
     pitfalls: [
@@ -207,7 +207,7 @@ export const trackId = {
     ],
     practice: "Buat module dengan kode ini, jalankan, dan uji `GET /products/1`, `DELETE /products/1` (membalas `405`), serta `POST /products` yang mengirim field tambahan `{\"name\":\"Lamp\",\"price\":200,\"admin\":true}` (ditolak oleh `json.RejectUnknownMembers(true)`). Tambahkan juga endpoint download file yang dibatasi `os.OpenRoot(\"./public\")`.",
     teach: "Jelaskan bagaimana `newHandler` membungkus `http.ServeMux` di dalam middleware tanpa reflection atau DI container, lalu jelaskan mengapa `ReadHeaderTimeout` dan `MaxBytesReader` wajib pada server publik.",
-    analogy: "Middleware Go bekerja seperti lapisan pembungkus di luar `http.Handler`. Request masuk melewati lapisan logging dan pengecekan CSRF, menuju route yang cocok di `ServeMux`, lalu kembali keluar lewat jalur yang sama.",
+    analogy: "Middleware `http.Handler` di Go bekerja seperti pos pemeriksaan keamanan bandara yang mengitari pintu keberangkatan. Setiap penumpang melewati cek tiket dan pemeriksaan tas satu per satu sebelum mencapai gate (`ServeMux`), lalu melewati pos yang sama saat keluar kembali.",
     pitfalls: [
       "Memanggil `http.ListenAndServe(\":8080\", mux)` di produksi, karena server default-nya tidak punya batas timeout baca atau tulis.",
       "Memeriksa path input user cukup dengan `filepath.Clean` dan `strings.HasPrefix`, bukan `os.OpenRoot`. Pengecekan teks sangat mudah dilewati lewat symlink atau perbedaan aturan OS.",
@@ -303,7 +303,7 @@ export const trackId = {
       ],
       explain: "`select` menjalankan cabang pertama yang siap (`<-ctx.Done()` pada 30 ms). Membuat `ch := make(chan string, 1)` ber-buffer memungkinkan `slowJob` meletakkan hasilnya nanti lalu keluar, alih-alih tersangkut selamanya pada `ch <-` tanpa buffer."
     },
-    practice: "Buka lab `VIZ.goroutine` untuk membandingkan mode unbuffered, buffered, dan `select`. Lalu ubah `fetchWithTimeout` sementara ke `make(chan string)` (unbuffered!) dan lihat kenapa goroutine latar belakang itu akan tersangkut di memori setelah timeout terjadi.",
+    practice: "Buka **lab siklus hidup goroutine** di atas untuk membandingkan mode unbuffered, buffered, dan `select`. Lalu ubah `fetchWithTimeout` sementara ke `make(chan string)` (unbuffered!) dan lihat kenapa goroutine latar belakang itu akan tersangkut di memori setelah timeout terjadi.",
     teach: "Jelaskan kenapa 'hanya pengirim yang menutup channel', kenapa `close(ch)` membangunkan semua pembaca yang menunggu, dan bagaimana ukuran buffer 1 mencegah kebocoran pada `select` dengan timeout.",
     analogy: "Unbuffered channel itu seperti oper tongkat lari estafet: pelari pertama belum boleh lepas sampai pelari kedua memegang tongkatnya. Buffered channel itu meja konter berisi `N` nampan tempat kamu bisa meletakkan `N` pesanan tanpa menunggu, baru berhenti saat meja penuh.",
     pitfalls: [
@@ -338,7 +338,7 @@ export const trackId = {
       "Jika pekerjaan seperti log audit harus tuntas setelah respons HTTP selesai, bungkus `r.Context()` memakai `context.WithoutCancel(ctx)` dan `WithTimeout` singkat supaya correlation ID tetap terbawa tanpa ikut terhenti saat handler return.",
       "Simpan hanya metadata lingkup request di `context.WithValue` memakai custom key type tidak diekspor (`type ctxKey struct{}`) agar tidak bentrok antar-package. Oper dependency seperti database atau logger lewat argumen biasa."
     ],
-    practice: "Telusuri `VIZ.gocontext` yang membandingkan propagasi penuh vs `context.Background()` yang terputus, lalu coba `context.WithCancelCause` + `context.Cause(ctx)` di `main.go` untuk menyertakan alasan pembatalan kustom.",
+    practice: "Telusuri **lab pohon pembatalan context** di atas yang membandingkan propagasi penuh vs `context.Background()` yang terputus, lalu coba `context.WithCancelCause` + `context.Cause(ctx)` di `main.go` untuk menyertakan alasan pembatalan kustom.",
     teach: "Jelaskan mengapa menyimpan `ctx` di dalam field struct `Service` merusak request HTTP yang konkuren, dan mengapa log audit yang dipicu saat HTTP handler selesai harus memakai `context.WithoutCancel`, bukan `context.Background()`.",
     analogy: "Anggap `context.Context` seperti kabel sakelar darurat dari pintu depan (`r.Context`) ke tiap alat di bengkel (`worker`, `db.QueryContext`). Menarik kabel depan langsung mematikan semua alat yang tersambung, kecuali ada satu alat yang dicolok ke stopkontak lain (`context.Background`).",
     pitfalls: [

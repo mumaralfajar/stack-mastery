@@ -2,7 +2,7 @@
 // Bahasa Indonesia — track C#. Contoh kode tetap memakai versi aslinya.
 export const trackId = {
   id: 'csharp',
-  tagline: 'Bahasanya: mulai dari tipe data dan class sampai async, memori, dan performa.',
+  tagline: 'Dasar C# mulai dari tipe data dan class sampai async, memori, dan performa.',
   lessons: {
   types: {
     terms: [

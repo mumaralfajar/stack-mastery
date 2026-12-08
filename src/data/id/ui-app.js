@@ -51,7 +51,7 @@ const dict = {
   // dashboard
   'Beginner → Expert → Teacher': 'Pemula → Expert → Pengajar',
   'Learn it. Prove it. Teach it.': 'Pelajari. Buktikan. Ajarkan.',
-  'Nine stack tracks and CS fundamentals cover C#, ASP.NET Core, Go, SQL, CSS with Tailwind, TypeScript with React, Angular, Dart with Flutter, and System Design. You finish a lesson once you can teach it.': 'Sepuluh track mencakup C#, ASP.NET Core, Go, SQL, CSS + Tailwind, TypeScript + React, Angular, Dart + Flutter, System Design, dan CS fundamentals. Satu materi baru tuntas kalau kamu sudah bisa mengajarkannya.',
+  'Ten self-paced tracks cover C#, ASP.NET Core, Go, SQL, CSS with Tailwind, TypeScript with React, Angular, Dart with Flutter, System Design, and CS fundamentals. A lesson counts as finished once you can teach it.': 'Sepuluh track mencakup C#, ASP.NET Core, Go, SQL, CSS + Tailwind, TypeScript + React, Angular, Dart + Flutter, System Design, dan CS fundamentals. Satu materi baru tuntas kalau kamu sudah bisa mengajarkannya.',
   'New here? Set up your machine first →': 'Baru mulai? Siapkan dulu komputermu →',
   'day streak': 'hari beruntun',
   'cards due': 'kartu jatuh tempo',
@@ -67,11 +67,11 @@ const dict = {
   ': answer the quiz questions. Missed ones enter flashcard review immediately, and marking a lesson learned adds the rest.': ': jawab kuisnya. Soal yang salah langsung masuk review flashcard, dan menandai materi selesai akan memasukkan sisanya.',
   ": write how you'd explain this to a beginner, then score yourself with the rubric.": ': tulis cara kamu menjelaskannya ke pemula, lalu nilai sendiri pakai rubriknya.',
   'Suggested order': 'Urutan yang disarankan',
-  'Work level by level across tracks instead of finishing one first. The stack clicks best when learned together.': 'Kerjakan level demi level lintas track, bukan menuntaskan satu track dulu. Semuanya terasa lebih nyambung saat dipelajari bareng.',
+  'Pick one backend track and one frontend track (or follow your chosen goal above) and advance level by level instead of trying to learn all ten at once.': 'Pilih satu track backend dan satu track frontend (atau ikuti tujuan belajarmu di atas), lalu kerjakan level demi level daripada mencoba belajar kesepuluh track sekaligus.',
   'Beginner: ': 'Pemula: ',
-  'C# → CS Fundamentals → SQL → ASP.NET Core → Go → CSS → React → Angular → Flutter, then build Capstone 1.': 'C# → CS Fundamentals → SQL → ASP.NET Core → Go → CSS → React → Angular → Flutter, lalu bangun Capstone 1.',
+  'CS Fundamentals + SQL alongside your chosen backend (C# + ASP.NET Core, or Go) and frontend (CSS + React, Angular, or Flutter), then build Capstone 1.': 'CS Fundamentals + SQL bersama pilihan backend (C# + ASP.NET Core, atau Go) dan frontend-mu (CSS + React, Angular, atau Flutter), lalu bangun Capstone 1.',
   'Intermediate: ': 'Menengah: ',
-  'same order plus System Design, then build Capstone 2 as your first full-stack app.': 'urutan sama ditambah System Design, lalu bangun Capstone 2 sebagai app full-stack pertamamu.',
+  'continue your main tracks plus System Design, then build Capstone 2 as a connected full-stack app.': 'lanjutkan track utamamu ditambah System Design, lalu bangun Capstone 2 sebagai aplikasi full-stack yang saling terhubung.',
   'Advanced and Expert: ': 'Mahir dan Expert: ',
   "follow whichever capstone requirement you can't explain yet.": 'ikuti bagian capstone mana pun yang belum bisa kamu jelaskan.',
   'Alongside, from Intermediate on: ': 'Sambil jalan, sejak level Menengah: ',
@@ -162,7 +162,7 @@ const dict = {
 
   // lab
   'See it move': 'Lihat cara kerjanya',
-  'Every tough concept in this stack has a mental picture. Explore each visual model yourself, then use it when teaching others.': 'Setiap konsep rumit di stack ini punya gambaran nyatanya. Coba tiap model visual untuk dirimu sendiri, lalu pakai saat mengajar orang lain.',
+  'Interactive models for tricky concepts across the curriculum. Try each one yourself, then reuse it when teaching.': 'Model interaktif untuk konsep-konsep yang menantang di kurikulum ini. Coba tiap model sendiri, lalu pakai ulang saat mengajar.',
   'Used in: ': 'Dipakai di: ',
 
   // capstones
@@ -185,7 +185,7 @@ const dict = {
   '**Ask questions that cannot be answered with yes.** Not “does that make sense?” but “what would this print if I swapped these two lines?”': '**Ajukan pertanyaan yang tidak bisa dijawab “ya”.** Bukan “sudah paham?”, tapi “kalau dua baris ini ditukar, apa yang tercetak?”',
   '**Fight the curse of knowledge.** List every term you used. Any term the student did not have yesterday needs a definition or an analogy.': '**Lawan curse of knowledge.** Daftar semua istilah yang kamu pakai. Istilah apa pun yang kemarin belum dikenal murid butuh definisi atau analogi.',
   'The question ladder': 'Tangga pertanyaan',
-  'Climb it for any topic. If you can answer all four rungs, you can teach it at any level.': 'Naiki tangga ini untuk topik apa pun. Kalau kamu bisa menjawab keempat anak tangganya, kamu bisa mengajarkannya di level mana pun.',
+  'Climb it for any topic. Answering all four rungs shows you can explain the topic clearly.': 'Naiki tangga ini untuk topik apa pun. Mampu menjawab keempat anak tangganya menandakan kamu siap menjelaskannya dengan jelas.',
   'What does it do? ': 'Apa fungsinya? ',
   'Beginner: describe the behavior and show it.': 'Pemula: jelaskan perilakunya dan tunjukkan.',
   'What happens if…? ': 'Apa yang terjadi kalau…? ',
@@ -234,7 +234,7 @@ const dict = {
   // setup guide
   'Before lesson one': 'Sebelum materi pertama',
   'Start here: set up your machine': 'Mulai di sini: siapkan komputermu',
-  'Reading is not learning. Every lesson ends with something to build, and that needs a handful of free tools. This takes about twenty minutes, once.': 'Membaca saja bukan belajar. Setiap materi diakhiri dengan sesuatu untuk dibangun, dan itu butuh beberapa tool gratis. Cukup sekitar dua puluh menit, sekali saja.',
+  'Reading alone is not enough for coding. Every lesson ends with a small exercise to run locally, so install the free tools below for the tracks you plan to follow.': 'Membaca saja tidak cukup untuk belajar coding. Setiap materi diakhiri latihan praktik di lokal, jadi install tool gratis di bawah ini sesuai track yang ingin kamu ikuti.',
   '1. Install the tools': '1. Install tool-nya',
   'Install the **.NET SDK** (current LTS), **Go** (1.27+), **Node.js LTS**, **Git**, and the **Flutter SDK** (which includes Dart). Add **Visual Studio Code** with C# Dev Kit, Go, Angular, and Flutter extensions, then check each command in a terminal:': 'Install **.NET SDK** (versi LTS terbaru), **Go** (1.27+), **Node.js LTS**, **Git**, dan **Flutter SDK** (sudah termasuk Dart). Tambahkan **Visual Studio Code** plus extension C# Dev Kit, Go, Angular, dan Flutter, lalu cek tiap perintah di terminal:',
   '2. Your first C# program': '2. Program C# pertamamu',
@@ -249,7 +249,7 @@ const dict = {
   'The SQL and ASP.NET Core tracks use **SQL Server**. On Windows, install free **SQL Server Express**, where samples connect as `.\\SQLEXPRESS`. On macOS or Linux, run SQL Server in Docker with a `Shop` connection string. The SQL playground uses SQLite in your browser, so early SQL lessons work right away.': 'Track SQL dan ASP.NET Core memakai **SQL Server**. Di Windows, install **SQL Server Express** gratis agar sampel terhubung lewat `.\\SQLEXPRESS`. Di macOS atau Linux, jalankan SQL Server di Docker memakai connection string `Shop`. SQL playground berjalan dengan SQLite di browser sehingga materi awal bisa langsung dicoba.',
   '9. Put everything in Git from day one': '9. Masukkan semuanya ke Git sejak hari pertama',
   'A commit history is both your safety net and, later, your portfolio. The first lesson of the CS Fundamentals track covers the workflow.': 'Riwayat commit adalah jaring pengamanmu sekaligus, nantinya, portofoliomu. Materi pertama di track CS Fundamentals membahas workflow-nya.',
-  '10. A routine that works': '10. Rutinitas yang terbukti efektif',
+  '10. A routine that works': '10. Rutinitas belajar yang bisa kamu ikuti',
   '10 minutes: ': '10 menit: ',
   'flashcard review. Do this first every day so concepts stick.': 'review flashcard. Kerjakan ini paling awal setiap hari supaya materi menempel.',
   '30 minutes: ': '30 menit: ',

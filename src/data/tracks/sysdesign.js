@@ -354,7 +354,7 @@ func main() {
 	fmt.Println(evalHTTPCache(120, 60, 30))
 }
 `,
-      practice: "Run the Go sample with `go run .` and open `VIZ.syscache`. Switch eviction from `LRU` to `LFU`, read key `A` three times and `B`/`C`/`D` once, and check which key survives eviction.",
+      practice: "Run the Go sample with `go run .` and open the **caching strategies lab** above. Switch eviction from `LRU` to `LFU`, read key `A` three times and `B`/`C`/`D` once, and check which key survives eviction.",
       teach: "Compare Cache-Aside, Write-Through, and Write-Behind using a product price or view counter. Explain what happens when Redis restarts under each pattern.",
       analogy: "A cache keeps fast-moving items on a front counter (`LRU` or `LFU`) so staff skip walking to the warehouse on every order. A `TTL` forces periodic shelf checks.",
       pitfalls: [
@@ -649,7 +649,7 @@ func main() {
 	}
 }
 `,
-      practice: "Open `VIZ.sysratelimit` and run the `:09` boundary burst test (`Jump to :09` -> `Burst ×4` -> `Advance +2s` -> `Burst ×4`). Watch Fixed Window admit `2×` the limit while Sliding Window Counter, Token Bucket, and Leaky Bucket reject excess requests.",
+      practice: "Open the **rate limiter lab** above and run the `:09` boundary burst test (`Jump to :09` -> `Burst ×4` -> `Advance +2s` -> `Burst ×4`). Watch Fixed Window admit `2×` the limit while Sliding Window Counter, Token Bucket, and Leaky Bucket reject excess requests.",
       teach: "Explain why distributed rate limiters execute check-and-decrement inside a single Redis Lua script or atomic command. Contrast Token Bucket with Leaky Bucket.",
       analogy: "A Token Bucket is a subway fare card holding up to `b` rides refilled hourly so a small group can swipe through at once. A Leaky Bucket is a mechanical turnstile clicking at one fixed beat.",
       pitfalls: [
@@ -1042,7 +1042,7 @@ FROM orders o
 JOIN order_items i ON i.tenant_id = o.tenant_id AND i.order_id = o.order_id
 WHERE o.tenant_id = 42 AND o.order_id = 900123;
 `,
-      practice: "Open `VIZ.sysdbscale`, raise writes vs reads to watch replica lag grow, and compare Transaction Pooling vs Direct Connections. In section 3, explain why `tenant_id` comes first in `(tenant_id, order_id)`.",
+      practice: "Open the **database scaling lab** above, raise writes vs reads to watch replica lag grow, and compare Transaction Pooling vs Direct Connections. In section 3, explain why `tenant_id` comes first in `(tenant_id, order_id)`.",
       teach: "Walk through the four scaling steps before sharding Postgres: indexes, PgBouncer transaction mode, read replicas with LSN checks, and partitioning. Name when sharding becomes mandatory.",
       analogy: "Direct connections assign one private chef per diner even while reading menus. Transaction pooling lets 500 diners share 20 chefs who cook one dish and step back.",
       pitfalls: [
@@ -1193,9 +1193,9 @@ func main() {
 	fmt.Printf("Hot key primary=%s bounded(cap=100)=%s\\n", primary, r4.LookupBounded("hot:promo", load, 100))
 }
 `,
-      practice: "Open `VIZ.syshash`, drag `vnodes/server` from `1` up to `150`, and watch key distribution balance across servers. Click `+ Add Node` (`4 -> 5`) and compare the `Moved Keys` counter against Modulo Hashing.",
+      practice: "Open the **consistent hashing lab** above, click `150 vnodes`, and watch key distribution balance across servers. Click `+ Add Node E (4 -> 5)` and compare `Consistent Ring Churn` against Modulo Hashing.",
       teach: "Explain why adding virtual nodes improves both normal key balance and crash recovery when one cache server drops.",
-      analogy: "Placing 4 people once around a clock face leaves uneven wedge slices. Giving each person 150 random seats guarantees everyone catches roughly 25% of incoming darts.",
+      analogy: "If 4 servers get just one spot each on the ring, random hashing leaves lopsided gaps so one server gets stuck with a huge slice. Giving each server 150 random points splits the ring into tiny segments so keys land much more evenly across all 4 servers.",
       pitfalls: [
         'Forgetting binary-search wrap-around (`idx == len(vnodes) -> 0`), causing keys hashed past the last vnode to panic or fail.',
         'Picking `1` or `2` virtual nodes in a small cluster so one host owns 60% of the ring while another starves.',
@@ -1305,7 +1305,7 @@ CREATE TABLE dead_letter_events (
     parked_at     TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 `,
-      practice: "Open `VIZ.sysqueue`, switch to `Dual-Write`, and inject a broker outage so DB and Queue diverge. Next, switch to `Transactional Outbox` and recover, then inject a poison pill and step through retries until it lands in `DLQ`.",
+      practice: "Open the **transactional outbox lab** above, switch to `Dual-Write (fragile)`, and inject a broker outage so DB and Queue diverge. Next, switch to `Transactional Outbox (atomic)` and recover, then inject a poison pill and step through retries until it lands in `DLQ`.",
       teach: "Explain why `FOR UPDATE SKIP LOCKED` lets multiple outbox workers poll concurrently without blocking each other. Compare Polling Outbox to Debezium WAL CDC at high write volume.",
       analogy: "The outbox writes outgoing letters inside your sealed accounting ledger before closing the page. A courier reads that ledger whenever the post office reopens, so no envelope disappears when the mail van breaks down.",
       pitfalls: [
@@ -1488,7 +1488,7 @@ func main() {
 	fmt.Printf("after cooldown probe -> err=%v state=%s\\n", call(), cb.state)
 }
 `,
-      practice: "Open `VIZ.sysresilience`, set downstream health to `Outage (100% fail)`, and click `Burst ×6` to trip `OPEN`. Click `Advance Cooldown (+5s)` twice to reach `HALF_OPEN` and compare `No Jitter` vs `Full Jitter` retry dispersion.",
+      practice: "Open the **circuit breaker lab** above, set downstream health to `Outage (100% fail)`, and click `Burst ×6` to trip `OPEN`. Click `Advance Cooldown (+5s)` twice to reach `HALF_OPEN` and compare `No Jitter` vs `Full Jitter` retry dispersion.",
       teach: "Explain why retrying every RPC hop in a 4-layer call tree (`A -> B -> C -> D`, each retrying `3×`) turns one glitch into `81×` traffic. State where retry logic should live.",
       analogy: "A submarine separates compartments with watertight bulkheads so one breached room doesn't sink the ship. A circuit breaker trips before overloaded wires overheat the building.",
       pitfalls: [

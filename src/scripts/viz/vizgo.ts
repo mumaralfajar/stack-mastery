@@ -95,11 +95,11 @@ import { VIZ } from './registry.ts';
       const box = h('div', {}), note = h('p', { class: 'viz-note', 'aria-live': 'polite' });
       const steps: Record<NilMode, NilStep[]> = {
         typednil: [
-          { code: 'var err *ValidationError = nil\nreturn err   // signature returns `error` interface', typeWord: '*ValidationError', valWord: 'nil (0x0)', eqNil: 'false', cls: 'tt-gone', note: 'Go wraps err into an `error` interface box: the type word becomes *ValidationError and the data word is nil.' },
+          { code: 'var err *ValidationError = nil\nreturn err   // signature returns `error` interface', typeWord: '*ValidationError', valWord: 'nil (0x0)', eqNil: 'false', cls: 'tt-gone', note: 'Go wraps err into an error interface box: the type word becomes *ValidationError and the data word is nil.' },
           { code: 'if err := validate(input); err != nil {\n    return err   // BUG: enters even when valid!\n}', typeWord: '*ValidationError', valWord: 'nil (0x0)', eqNil: 'false (!= nil)', cls: 'tt-gone', note: 'An interface equals nil only when both words are nil. Here type != nil, so err != nil is true and err.Error() panics on the nil pointer.' }
         ],
         truenil: [
-          { code: 'var err *ValidationError = nil\nif err == nil {\n    return nil   // return untyped nil directly\n}', typeWord: 'nil', valWord: 'nil (0x0)', eqNil: 'true', cls: 'tt-new', note: 'Returning untyped `nil` leaves both words empty: type = nil and data = nil.' },
+          { code: 'var err *ValidationError = nil\nif err == nil {\n    return nil   // return untyped nil directly\n}', typeWord: 'nil', valWord: 'nil (0x0)', eqNil: 'true', cls: 'tt-new', note: 'Returning untyped nil leaves both words empty: type = nil and data = nil.' },
           { code: 'if err := validate(input); err != nil {\n    return err   // skipped\n}', typeWord: 'nil', valWord: 'nil (0x0)', eqNil: 'true (== nil)', cls: 'tt-new', note: 'Because both words of the interface are nil, err != nil evaluates to false.' }
         ]
       };

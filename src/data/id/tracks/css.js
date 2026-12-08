@@ -2,7 +2,7 @@
 // Bahasa Indonesia — track CSS + Tailwind. Contoh kode tetap memakai versi aslinya.
 export const trackId = {
   id: 'css',
-  tagline: 'Tampilannya: cascade, layout, desain responsif, dan Tailwind CSS.',
+  tagline: 'Styling dan layout: cascade, Flexbox, Grid, desain responsif, dan Tailwind CSS.',
   lessons: {
   html: {
     splits: ["1 · Dokumen & Navigasi","2 · Main & Kartu Produk","3 · Form & Footer"],
