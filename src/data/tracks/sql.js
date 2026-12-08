@@ -461,7 +461,7 @@ SELECT order_date, status FROM orders WHERE customer_id = 2;
       ],
       quiz: [
         { id: 'index-exists-country-city', q: "An index exists on `(country, city)`. Which filter can seek on it?", a: ["`WHERE city = 'Bandung'`", "`WHERE country = 'ID'`", "`WHERE city = 'Bandung' OR country = 'ID'`", "Both of the first two"], c: 1, why: "Composite indexes start matching from the leftmost column, so `city` alone isn't a prefix." },
-        { id: 'cost-adding-index', q: "What is the main cost of adding an index?", a: ["Reads get slower", "Every insert, update and delete must also maintain it, and it takes storage", "The table can no longer be altered", "It locks the table for as long as it exists"], c: 1, why: "Every write has to keep those extra sorted structures in sync, plus they take storage." },
+        { id: 'cost-adding-index', q: "What is the main cost of adding an index?", a: ["Point-lookup reads get slower", "Every insert, update and delete must also maintain it, and it takes storage", "Existing foreign keys stop validating", "All range queries fall back to table scans"], c: 1, why: "Every write has to keep those extra sorted structures in sync, plus they take storage." },
         { id: 'covering-index-means', q: "A 'covering' index means…", a: ["It covers every column in the table", "It includes all the columns a query needs, so the table is not read", "It is the clustered index", "It speeds up every query on that table"], c: 1, why: "SQL Server answers the entire query straight from the index with zero key lookups." }
       ]
     },

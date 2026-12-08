@@ -59,8 +59,8 @@ export const trackId = {
       prompt: "Perhatikan operasi slice pada kode di bawah. Apa yang dicetak `fmt.Println(a, b)`?",
       options: [
         "`[10 20 30 40] [10 20 99]` karena `append` selalu menyalin ke slice baru",
-        "`[10 20 99 40] [10 20 99]` karena `b` masih punya `cap = 4`, sehingga `append` menimpa `a[2]`",
-        "`[10 20 30 99] [10 20 99]` karena `append` menulis ke ujung `a`",
+        "`[10 20 99 40] [10 20 99]` karena `b` berbagi backing array `a` yang masih punya kapasitas",
+        "`[10 20 30 99] [10 20 99]` karena `append` menulis setelah ujung `a`",
         "Panic saat runtime: slice bounds out of range"
       ],
       explain: "`b := a[0:2]` menunjuk ke awal array milik `a` dengan `len = 2` dan `cap = 4`. Karena kapasitasnya masih tersisa, `append(b, 99)` menimpa indeks `2` milik `a`. Batasi kapasitasnya dengan `a[0:2:2]` atau panggil `slices.Clone` agar `b` terpisah."
@@ -463,7 +463,7 @@ export const trackId = {
       "Mengutak-atik alokasi mikro sementara 95% waktu request sebenarnya habis menunggu query SQL yang belum memakai index."
     ],
     quiz: {
-      'go-build-gcflags-show': ["Apa yang ditampilkan oleh perintah `go build -gcflags=-m`?", ["Ukuran binary mobile", "Keputusan escape analysis dan inlining compiler yang menunjukkan variabel mana di stack vs yang pindah ke heap", "Execution plan SQL", "Jumlah goroutine bocor"], "`-gcflags=-m` mencetak analisis penempatan stack vs heap dan keputusan inline saat build."],
+      'go-build-gcflags-show': ["Apa yang ditampilkan oleh perintah `go build -gcflags=-m`?", ["Profil blocking goroutine untuk pprof", "Keputusan escape analysis dan inlining compiler yang menunjukkan variabel mana di stack vs yang pindah ke heap", "Rincian ukuran binary per package", "Siklus deadlock pada mutex yang aktif"], "`-gcflags=-m` mencetak analisis penempatan stack vs heap dan keputusan inline saat build."],
       'call-grow-estimatedbytes-strings': ["Mengapa memanggil `b.Grow(estimatedBytes)` pada `strings.Builder` di jalur panas?", ["Otomatis mengompres string", "Mengalokasikan backing byte slice satu kali di depan sehingga `allocs/op` turun mendekati 1", "Melewati validasi UTF-8", "Memaksa builder tetap di stack secara permanen"], "Satu alokasi berkapasitas tepat menghindari salinan berulang tiap kapasitas internal digandakan."],
       're-run-baseline-benchmark': ["Mengapa harus mengulang benchmark baseline setelah melakukan upgrade toolchain Go (mis. 1.26 -> 1.27)?", ["Benchmark lama tidak mau berjalan", "Perbaikan GC dan allocator runtime (seperti Green Tea GC Go 1.26 dan size-specialized allocator Go 1.27) mengubah skor secara independen dari kodemu", "`benchstat` menolak nama file yang berbeda", "`b.Loop()` mengganti satuan waktunya"], "Membandingkan baseline toolchain lama melawan kode baru mencampur efek upgrade compiler dengan efek perubahan kodemu."]
     }

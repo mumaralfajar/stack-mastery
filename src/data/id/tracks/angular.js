@@ -115,7 +115,7 @@ export const trackId = {
       title: 'State reaktif: signal, computed, linkedSignal, dan effect',
       predict: {
         prompt: 'Anggap `qty` bernilai `0` dan `discount = computed(() => qty() > 0 && hasCoupon() ? 15 : 0)`. Kalau kamu mengubah `hasCoupon.set(true)` sementara `qty()` masih `0`, berapa kali `discount()` dihitung ulang?',
-        options: ['1 kali (dihitung ulang menjadi 0)', '0 kali (`hasCoupon` belum dilacak karena kondisi kiri gagal dulu)', 'Error karena ada pembacaan yang tidak dilacak'],
+        options: ['1 kali (hitung ulang discount)', '0 kali (tidak hitung ulang)', 'Error karena pembacaan tidak dilacak'],
         explain: 'Signal melacak dependensi tiap kali fungsi dievaluasi. Karena `qty() > 0` bernilai `false`, operator `&&` berhenti di sisi kiri sebelum membaca `hasCoupon()`, sehingga perubahan `hasCoupon` tidak memicu hitung ulang sampai `qty` positif.'
       },
       why: 'UI berubah karena klik, ketikan, dan timer. **Signal** membungkus setiap nilai yang bisa berubah supaya Angular tahu bagian teks atau atribut mana yang memakainya, lalu memperbarui bagian itu saja tanpa memindai seisi halaman.',
@@ -353,8 +353,8 @@ export const trackId = {
         prompt: "Request `40 ms` dipicu oleh `\"first\"` di `t = 0 ms` lalu `\"second\"` di `t = 10 ms`. Apa yang dipancarkan `triggers$.pipe(switchMap(req))` dibanding `triggers$.pipe(exhaustMap(req))`?",
         options: [
           "Keduanya memancarkan `[\"first\", \"second\"]`",
-          "`switchMap` hanya memancarkan `[\"second\"]` (membatalkan `\"first\"`), sedangkan `exhaustMap` hanya memancarkan `[\"first\"]` (mengabaikan `\"second\"`)",
-          "`switchMap` memancarkan `[\"first\"]`, sedangkan `exhaustMap` memancarkan `[\"second\"]`",
+          "`switchMap` hanya memancarkan `[\"second\"]`, sedangkan `exhaustMap` hanya memancarkan `[\"first\"]`",
+          "`switchMap` hanya memancarkan `[\"first\"]`, sedangkan `exhaustMap` hanya memancarkan `[\"second\"]`",
         ],
         answer: 1,
         explain: "`switchMap` berhenti mendengarkan observable `\"first\"` yang sedang jalan saat `\"second\"` datang sehingga hanya `\"second\"` selesai. `exhaustMap` membuang `\"second\"` selama `\"first\"` masih sibuk, sehingga hanya `\"first\"` yang keluar.",
@@ -487,7 +487,7 @@ export const trackId = {
       quiz: {
         'asp-net-core-verify': [
           'Mengapa ASP.NET Core wajib memeriksa izin akses walaupun Angular sudah menjaga `/admin` lewat `canActivate`?',
-          ['Guard Angular tidak jalan di iOS', 'Kode browser jalan di perangkat user dan bisa dilewati, sehingga cuma backend yang menjaga keamanan asli', 'Guard cuma jalan saat `ng build`', 'Token kedaluwarsa di `<router-outlet>`'],
+          ['Guard Angular tidak bisa menjalankan cek HTTP asinkron', 'Kode browser jalan di perangkat user dan bisa dilewati, sehingga cuma backend yang menjaga keamanan asli', 'Guard cuma jalan sekali saat aplikasi startup', 'Token kedaluwarsa sebelum hidrasi SSR selesai'],
           'Guard memandu alur navigasi bagi user biasa; pengecekan di server menghentikan penyalahgunaan API langsung.'
         ],
         'canmatch-returning-false-differ': [

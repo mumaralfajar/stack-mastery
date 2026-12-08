@@ -92,8 +92,8 @@ func main() {
         prompt: "Read the slice operations in the code below. What does `fmt.Println(a, b)` output at the end?",
         options: [
           "`[10 20 30 40] [10 20 99]` because `append` always copies into a new slice",
-          "`[10 20 99 40] [10 20 99]` because `b` had `cap = 4`, so `append` overwrote `a[2]` in place",
-          "`[10 20 30 99] [10 20 99]` because `append` writes to the end of `a`",
+          "`[10 20 99 40] [10 20 99]` because `b` shares `a`'s backing array with unused capacity",
+          "`[10 20 30 99] [10 20 99]` because `append` writes past the end of `a`",
           "Runtime panic: slice bounds out of range"
         ],
         answer: 1,
@@ -1364,7 +1364,7 @@ func BenchmarkBuildCSVFast(b *testing.B) {
         "Polishing tiny allocations while 95% of request time sits waiting on an unindexed SQL query."
       ],
       quiz: [
-        { id: 'go-build-gcflags-show', q: "What does `go build -gcflags=-m` show?", a: ["Mobile binary size", "Compiler escape analysis and inlining decisions showing which values stay on the stack vs move to the heap", "Database query plans", "Goroutine leak counts"], c: 1, why: "`-gcflags=-m` prints stack vs heap escape decisions right at build time." },
+        { id: 'go-build-gcflags-show', q: "What does `go build -gcflags=-m` show?", a: ["Goroutine blocking profiles for pprof", "Compiler escape analysis and inlining decisions showing which values stay on the stack vs move to the heap", "Per-package binary size breakdown", "Deadlock cycles in active mutexes"], c: 1, why: "`-gcflags=-m` prints stack vs heap escape decisions right at build time." },
         { id: 'call-grow-estimatedbytes-strings', q: "Why call `b.Grow(estimatedBytes)` on `strings.Builder` on a hot path?", a: ["Compresses strings automatically", "Allocates the backing byte slice once up front, reducing `allocs/op` down toward 1", "Prevents UTF-8 validation", "Moves the builder onto the stack permanently"], c: 1, why: "One right-sized allocation avoids repeated doubling copies during `WriteString`." },
         { id: 're-run-baseline-benchmark', q: "Why re-run the baseline benchmark when comparing code across a Go toolchain upgrade (e.g. 1.26 -> 1.27)?", a: ["Old benchmark code won't run", "Runtime GC and allocator improvements (like Go 1.26 Green Tea GC and 1.27 size-specialized allocator) shift timings independently of your code change", "`benchstat` blocks mismatched filenames", "`b.Loop()` changed units"], c: 1, why: "Comparing old-toolchain baseline against new-toolchain change mixes toolchain gains with code gains." }
       ]

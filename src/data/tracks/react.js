@@ -221,7 +221,7 @@ export default function App() {
       ],
       predict: {
         prompt: 'What order logs for: `console.log(1)`, `setTimeout(() => console.log(2), 0)`, `Promise.resolve().then(() => console.log(3))`, `console.log(4)`?',
-        options: ['`1, 2, 3, 4`', '`1, 4, 3, 2` (microtasks flush before timers)', '`1, 4, 2, 3` (timers run before promises)'],
+        options: ['`1, 2, 3, 4`', '`1, 4, 3, 2`', '`1, 4, 2, 3`'],
         answer: 1,
         explain: 'Synchronous calls (`1`, `4`) run first on the call stack. Next, all microtasks drain (`3`), and only then does `setTimeout` (`2`) execute.'
       },

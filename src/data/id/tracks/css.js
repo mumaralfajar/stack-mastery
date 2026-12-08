@@ -40,9 +40,9 @@ export const trackId = {
     predict: {
       prompt: "Elemen `<a id=\"buy\" class=\"btn primary\">` cocok dengan `.btn.primary { color: green }`, `#buy { color: red }`, lalu `:where(#buy) { color: purple }` sesuai urutan itu. Warna apa yang tampil?",
       options: [
-        "`purple` karena `:where(#buy)` muncul paling terakhir di stylesheet",
-        "`red` karena `#buy` punya specificity `(1,0,0)` sedangkan `:where(#buy)` menyumbang `(0,0,0)`",
-        "`green` karena `.btn.primary` mencocokkan dua class",
+        "`purple` (`:where(#buy)` muncul paling akhir di stylesheet)",
+        "`red` (`#buy` mengalahkan `.btn.primary` dan `:where(#buy)`)",
+        "`green` (`.btn.primary` mencocokkan dua class)",
       ],
       answer: 1,
       explain: "`#buy` bernilai `(1,0,0)`, mengalahkan `.btn.primary` `(0,2,0)`. Walau `:where(#buy)` ditulis paling akhir, `:where()` selalu berskor `(0,0,0)` sehingga tidak bisa menimpa `#buy`.",
@@ -83,7 +83,7 @@ export const trackId = {
       prompt: "Sebuah `<h2>` dengan `margin-bottom: 24px` berada tepat di atas `<p>` dengan `margin-top: 32px` di dalam `<div>` biasa, lalu parent diubah ke `display: flex; flex-direction: column`. Berapa jarak vertikal sebelum vs sesudahnya?",
       options: [
         "`56px` di kedua layout",
-        "`32px` di `<div>` blok (margin melebur), lalu `56px` di kolom flex (margin flex tidak pernah melebur)",
+        "`32px` di `<div>` blok, lalu `56px` di kolom flex",
         "`24px` di `<div>` blok, lalu `32px` di kolom flex",
       ],
       answer: 1,

@@ -80,7 +80,7 @@ export const trackId = {
     ],
     predict: {
       prompt: 'Di C# (`double`), JavaScript (`number`), atau Dart (`double`), apa hasil evaluasi `0.1 + 0.2 === 0.3`?',
-      options: ['`true` (`0.3` persis)', '`false` (bernilai `0.30000000000000004` di binary IEEE-754)', 'Muncul peringatan overflow'],
+      options: ['`true`', '`false`', 'Muncul error presisi saat runtime'],
       explain: '`1/10` dan `1/5` tidak pernah habis di pecahan basis 2 (`0.000110011...`), jadi binary floating point membulatkan kedua angkanya sedikit. Pakai `decimal` atau sen bulat untuk uang.'
     },
     title: "Angka dan teks: biner, floating point, dan Unicode",
@@ -319,7 +319,7 @@ export const trackId = {
     quiz: {
       'two-properties-make-problem': ["Dua sifat apa yang membuat sebuah masalah cocok untuk dynamic programming?", ["Input terurut dan nilai yang unik", "Overlapping subproblem dan optimal substructure", "Solusi recursive dan input kecil", "Solusi greedy yang gagal"], "Subproblem yang berulang membuat cache berguna, dan optimal substructure membuat penggabungan hasilnya sah."],
       'first-step-designing-dp': ["Apa langkah pertama dalam merancang solusi DP?", ["Optimasi space", "Definisikan dengan tepat apa arti state-nya", "Tulis nested loop-nya", "Tulis dictionary memo-nya"], "Tanpa definisi state yang jelas, recurrence tidak bisa ditulis atau dicek."],
-      'greedy-algorithm-safe-use': ["Kapan algoritma greedy aman dipakai?", ["Kapan pun ia lebih cepat dari DP", "Kalau kamu bisa menjelaskan bahwa pilihan terbaik saat ini tidak pernah menghalangi jawaban terbaik ujungnya", "Kapan pun inputnya terurut", "Tidak pernah di interview"], "Greedy butuh bukti kenapa ia tetap optimal. Tanpa alasan kuat, satu counter-example mengembalikanmu ke DP."]
+      'greedy-algorithm-safe-use': ["Kapan algoritma greedy aman dipakai?", ["Kapan pun ia lebih cepat dari DP", "Kalau kamu bisa membuktikan bahwa pilihan terbaik lokal tidak pernah menghalangi hasil terbaik keseluruhan", "Kapan pun inputnya sudah terurut", "Kapan pun semua bobot atau nilainya bernilai positif"], "Greedy butuh bukti kenapa ia tetap optimal. Tanpa alasan kuat, satu counter-example mengembalikanmu ke DP."]
     }
   },
   concurrency: {
