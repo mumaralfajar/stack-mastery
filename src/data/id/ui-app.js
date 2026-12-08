@@ -78,9 +78,9 @@ const dict = {
   'the eight-week interview plan. Steady weekly practice beats cramming.': 'rencana interview delapan minggu. Latihan rutin tiap minggu jauh lebih ampuh daripada mengebut.',
   'See how one click travels through the whole stack →': 'Lihat bagaimana satu klik berjalan melewati seluruh stack →',
   'Take a breather': 'Istirahat sejenak',
-  'Frieren’s Grimoire Sanctuary': 'Suaka Grimoire Frieren',
-  'Break room: Field of Flowers Magic': 'Ruang Istirahat: Sihir Padang Bunga',
-  'Step into a living alpine meadow. Cast Flamme’s flower-blooming spell, weave mana sigils, summon glowing butterflies, and shift the sky from sunlit breeze to blue-moon aurora.': 'Masuki padang rumput pegunungan yang hidup. Rapalkan sihir bunga Flamme, tenun lingkaran mana, panggil kupu-kupu bercahaya, dan ubah langit dari angin siang ke aurora bulan biru.',
+  'Flower Meadow Break': 'Taman Padang Bunga',
+  'Break room: Alpine flower meadow': 'Ruang istirahat: Padang bunga pegunungan',
+  'Take a quiet break in an alpine flower meadow. Plant wildflowers across the hills, release butterflies, and shift the sky from sunlit hills to aurora night.': 'Ambil jeda tenang di padang bunga pegunungan. Tanam bunga liar di perbukitan, lepaskan kupu-kupu, dan ganti langit dari siang cerah ke malam aurora.',
 
   // track + lesson
   'Track': 'Track',
@@ -311,8 +311,8 @@ const dict = {
   'Take a {min}-minute break in the Flower Meadow.': 'Ambil istirahat {min} menit di Padang Bunga.',
   'Open Break Room →': 'Buka Ruang Istirahat →',
   'Dismiss': 'Tutup',
-  'Break complete — ready for your next focus session.': 'Istirahat selesai. Siap untuk sesi fokus berikutnya.',
-  'Focus block complete — start your {min}-minute break.': 'Sesi fokus selesai. Mulai istirahat {min} menitmu.',
+  'Break complete · ready for your next focus session.': 'Istirahat selesai. Siap untuk sesi fokus berikutnya.',
+  'Focus block complete · start your {min}-minute break.': 'Sesi fokus selesai. Mulai istirahat {min} menitmu.',
   '{mastered} mastery blooms · {cycles} focus cycles today': '{mastered} bunga dikuasai · {cycles} siklus fokus hari ini',
   'Resume: {title} →': 'Lanjut: {title} →',
 
@@ -365,10 +365,10 @@ const dict = {
   'No notes match your filter.': 'Tidak ada catatan yang cocok dengan filtermu.',
   'Try clearing the search box or switching to All tracks.': 'Coba kosongkan kolom pencarian atau pilih Semua track.',
   'Rubric {done}/{total}': 'Rubrik {done}/{total}',
-  '0 words — aim for a short explanation in your own words': '0 kata · tulis penjelasan singkat dengan bahasamu sendiri',
-  '{n} word — add a short example or trade-off if helpful': '{n} kata · tambahkan contoh singkat atau trade-off jika perlu',
-  '{n} words — add a short example or trade-off if helpful': '{n} kata · tambahkan contoh singkat atau trade-off jika perlu',
-  '{n} words — ready for rubric': '{n} kata · siap dinilai dengan rubrik',
+  '0 words · aim for a short explanation in your own words': '0 kata · tulis penjelasan singkat dengan bahasamu sendiri',
+  '{n} word · add a short example or trade-off if helpful': '{n} kata · tambahkan contoh singkat atau trade-off jika perlu',
+  '{n} words · add a short example or trade-off if helpful': '{n} kata · tambahkan contoh singkat atau trade-off jika perlu',
+  '{n} words · ready for rubric': '{n} kata · siap dinilai dengan rubrik',
 };
 
 export default dict;

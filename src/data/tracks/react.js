@@ -939,7 +939,7 @@ type RouteName = keyof typeof routes;                // "home" | "product"
           "React throws a reconciliation warning",
         ],
         answer: 1,
-        explain: "React reconciles by tree position, element type, and `key`—not by which branch of `?:` returned the JSX. Same slot + same `EditForm` type means React keeps the existing Fiber state unless you pass `key={user.id}`.",
+        explain: "React reconciles by tree position, element type, and `key`, not by which branch of `?:` returned the JSX. Same slot + same `EditForm` type means React keeps the existing Fiber state unless you pass `key={user.id}`.",
       },
       terms: [
         ['Fiber tree (work unit)', "React's internal linked tree storing component state and hooks so renders can pause, resume, or abort low-priority work."],
@@ -1070,7 +1070,7 @@ test("shows the server's validation error next to the price field", async () => 
       analogy: "A great UI test behaves like a mystery shopper. They walk in, buy an item like any customer, and report what broke without caring how you rearrange the stockroom.",
       pitfalls: [
         "Dumping API responses and form fields into one giant global store.",
-        "Relying on brittle snapshot tests or internal hook assertions that snap on harmless refactors.",
+        "Relying on fragile snapshot tests or internal hook assertions that snap on harmless refactors.",
         "Putting `onClick` on a `div` or `li` instead of a real `button`, breaking keyboard navigation and screen readers.",
         "Rendering components in tests without their required providers and chasing cryptic errors."
       ],

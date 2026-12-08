@@ -254,13 +254,13 @@ export function dashboard(catalog: TrackCatalog): HTMLDivElement {
           'a',
           { class: 'card go', href: href('/break/'), style: { '--tc': 'var(--csharp)' } },
           ico('break', 'card-ico'),
-          h('span', { class: 'card-k' }, T('Frieren’s Grimoire Sanctuary')),
-          h('strong', {}, T('Break room: Field of Flowers Magic')),
+          h('span', { class: 'card-k' }, T('Flower Meadow Break')),
+          h('strong', {}, T('Break room: Alpine flower meadow')),
           h(
             'p',
             {},
             T(
-              'Step into a living alpine meadow. Cast Flamme’s flower-blooming spell, weave mana sigils, summon glowing butterflies, and shift the sky from sunlit breeze to blue-moon aurora.',
+              'Take a quiet break in an alpine flower meadow. Plant wildflowers across the hills, release butterflies, and shift the sky from sunlit hills to aurora night.',
             ),
           ),
         ),

@@ -1887,7 +1887,7 @@ spec:
 `,
       practice: "Review the Deployment YAML above. Explain why `terminationGracePeriodSeconds: 45` pairs with `preStop: sleep 10`, and why `maxUnavailable: 0` in `rollingUpdate` matters when `PodDisruptionBudget` sets `maxUnavailable: 1`.",
       teach: "Explain the race during `kubectl rollout restart` between `SIGTERM` hitting your process and Ingress dropping that pod IP. Explain why checking `SELECT 1` inside `livenessProbe` causes cascading outages.",
-      analogy: "Adding a `preStop` pause before shutdown works like flipping a restaurant's 'Closed' sign 10 minutes early. Seated guests finish their meal smoothly.",
+      analogy: "Adding a `preStop` pause before shutdown works like flipping a restaurant's 'Closed' sign 10 minutes early. Seated guests can finish their meal.",
       pitfalls: [
         'Wiring `livenessProbe` to test Redis or PostgreSQL connectivity. When Redis restarts for 15 seconds, Kubernetes kills every healthy API pod at once.',
         'Skipping a `preStop` delay or shutting down immediately on `SIGTERM` before EndpointSlice removal propagates, emitting `502` errors on every deploy.',
@@ -1910,7 +1910,7 @@ spec:
         ['OLTP vs OLAP separation', 'Serve customer transactions in row-oriented OLTP (PostgreSQL, SQL Server). Stream CDC events into columnar OLAP (ClickHouse, BigQuery, DuckDB) before heavy `GROUP BY` scans lock checkout tables.'],
         ['Workflow engine vs Queue', 'Queues (SQS, RabbitMQ, Kafka) fit single stateless events. Durable workflow engines (Temporal, Durable Functions) handle multi-day orchestration, timers, human approvals, and step rollbacks.']
       ],
-      why: 'Start tool choices from your constraints (QPS, ACID rules, query shape, retention, and team size), not vendor hype. Pick the smallest composable stack whose failure modes your team can debug at 3 AM.',
+      why: 'Start tool choices from your constraints (QPS, ACID rules, query shape, retention, and team size), not vendor hype. Pick the smallest composable stack whose failure modes your team can handle cleanly during an outage.',
       points: [
         'For OLTP under `20K–50K` ops/sec in one region, PostgreSQL handles joins, JSONB, partial indexes, SKIP LOCKED queues, and `pgvector`. Defer Cassandra or Spanner until needed.',
         'Pick DynamoDB or Cassandra when strict partition-key SLAs pass 100K QPS on writes and you don\'t need cross-entity joins.',

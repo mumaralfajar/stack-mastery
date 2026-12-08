@@ -116,13 +116,13 @@ if (root && data) {
     const n = countWords(notes.value);
     teachCount.classList.toggle('ready', n >= 15);
     if (n === 0) {
-      teachCount.textContent = T('0 words — aim for a short explanation in your own words');
+      teachCount.textContent = T('0 words · aim for a short explanation in your own words');
     } else if (n === 1) {
-      teachCount.textContent = T('{n} word — add a short example or trade-off if helpful', { n });
+      teachCount.textContent = T('{n} word · add a short example or trade-off if helpful', { n });
     } else if (n < 15) {
-      teachCount.textContent = T('{n} words — add a short example or trade-off if helpful', { n });
+      teachCount.textContent = T('{n} words · add a short example or trade-off if helpful', { n });
     } else {
-      teachCount.textContent = T('{n} words — ready for rubric', { n });
+      teachCount.textContent = T('{n} words · ready for rubric', { n });
     }
   };
   if (notes) {

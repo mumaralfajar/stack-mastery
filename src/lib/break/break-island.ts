@@ -86,7 +86,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
     activeRealm = id;
     for (const x of realmBtns) x.btn.setAttribute('aria-pressed', String(x.id === id));
     for (const x of mobileRealmBtns) x.btn.setAttribute('aria-pressed', String(x.id === id));
-    hintText.textContent = T('Shifted sanctuary to {realm}.', { realm: T(REALMS[id].label) });
+    hintText.textContent = T('Switched scenery to {realm}.', { realm: T(REALMS[id].label) });
     engine?.setRealm(id);
   };
 
@@ -112,7 +112,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
     'header',
     { class: 'lp-bar br-bar' },
     h('a', { href: routePath(LANG, '/'), class: 'brand' }, h('span', { class: 'logo', 'data-pixel-logo': '', html: LOGO_SVG }), 'Stack Mastery'),
-    h('div', { class: 'br-realms', role: 'group', 'aria-label': T('Sanctuary realm') }, ...makeRealmButtons('br-realm-btn', realmBtns)),
+    h('div', { class: 'br-realms', role: 'group', 'aria-label': T('Sky scenery') }, ...makeRealmButtons('br-realm-btn', realmBtns)),
     h(
       'div',
       { class: 'lp-controls' },
@@ -146,7 +146,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
   const butterflyStat = h('b', {}, '0');
   const spellStat = h('b', {}, '0');
   const masteredStat = h('b', {}, '0');
-  const hintText = h('span', {}, T('Sweep to plant wildflowers, hold anywhere to weave a Frieren spell circle.'));
+  const hintText = h('span', {}, T('Drag to plant wildflowers, or hold anywhere to bloom a ring of petals.'));
 
   const speciesBtns = SPECIES.map((sp) => {
     const btn = h(
@@ -182,20 +182,20 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
   const hud = h(
     'div',
     { class: 'br-hud' },
-    h('div', { class: 'br-hud-top' }, h('h1', {}, T('A field of flowers, cast by hand.')), hudCloseBtn),
+    h('div', { class: 'br-hud-top' }, h('h1', {}, T('Flower meadow, planted by hand.')), hudCloseBtn),
     h(
       'p',
       { class: 'br-lede' },
-      T('Take a breath in Flamme’s sanctuary. Paint glowing blooms across the hills, summon 50-year meteors, or let Zen Auto-Bloom carry your break.'),
+      T('Take a short breather in a quiet alpine meadow. Paint wildflowers across the hills, trigger a meteor shower, or turn on Zen Auto-Bloom.'),
     ),
-    h('div', { class: 'br-mobile-realms', role: 'group', 'aria-label': T('Sanctuary realm') }, ...makeRealmButtons('br-pill', mobileRealmBtns)),
+    h('div', { class: 'br-mobile-realms', role: 'group', 'aria-label': T('Sky scenery') }, ...makeRealmButtons('br-pill', mobileRealmBtns)),
     h('div', { class: 'br-species-row', role: 'group', 'aria-label': T('Flower species') }, ...speciesBtns.map((x) => x.btn)),
     h(
       'div',
       { class: 'br-telemetry' },
       h('span', {}, bloomStat, ' ', T('blooms')),
       h('span', {}, butterflyStat, ' ', T('butterflies')),
-      h('span', {}, spellStat, ' ', T('spells')),
+      h('span', {}, spellStat, ' ', T('scenes')),
       h('span', {}, masteredStat, '/', String(totalLessons), ' ', T('mastered')),
     ),
   );
@@ -425,7 +425,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
   );
 
   const dock = dockControlBar(
-    T('Flower magic controls'),
+    T('Meadow controls'),
     'br-dock',
     h(
       'button',
@@ -434,7 +434,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
         class: 'lp-toy',
         onclick: () => {
           engine?.castGrandBloom();
-          hintText.textContent = T('Flamme’s Grand Field of Flowers bloomed across the hillside!');
+          hintText.textContent = T('Fresh wildflowers bloomed across the hillside.');
         },
       },
       T('Grand Bloom'),
@@ -446,7 +446,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
         class: 'lp-toy',
         onclick: () => {
           engine?.castMeteorShower();
-          hintText.textContent = T('The 50-Year Era Meteor Shower arcs across the sky.');
+          hintText.textContent = T('Shooting stars arc across the night sky.');
         },
       },
       T('Meteor Shower'),
@@ -458,7 +458,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
         class: 'lp-toy',
         onclick: () => {
           engine?.releaseButterflies(8);
-          hintText.textContent = T('A kaleidoscope of mana butterflies took flight.');
+          hintText.textContent = T('A flock of butterflies took flight across the meadow.');
         },
       },
       T('Butterfly Flock'),
@@ -483,7 +483,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
         class: 'lp-toy',
         onclick: () => {
           engine?.clearMeadow();
-          hintText.textContent = T('Petals carried away on the wind—the hillside awaits new magic.');
+          hintText.textContent = T('Petals drifted away on the wind, leaving a quiet hillside.');
         },
       },
       T('Clear Meadow'),
@@ -552,11 +552,11 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
       h(
         'div',
         {},
-        h('h2', {}, T('Folk Magic Grimoire')),
+        h('h2', {}, T('Meadow Presets')),
         h(
           'p',
           { class: 'lp-band-sub' },
-          T('Spells gathered along the northern road—each blends light, botanical geometry, and wind across the meadow above.'),
+          T('Six ready-made sky, flower, and wind pairings to refresh the meadow above in one click.'),
         ),
       ),
       h('button', { type: 'button', class: 'btn ghost', onclick: scrollToStage }, T('Return to Meadow ↑')),
@@ -592,7 +592,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
                   } else engine?.castGrandBloom();
                 },
               },
-              T('Cast in Meadow ↑'),
+              T('Apply preset ↑'),
             ),
           ),
         ),
@@ -648,11 +648,11 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
         h(
           'div',
           {},
-          h('h2', {}, T('Spell Alchemist & Stack Resonance')),
+          h('h2', {}, T('Meadow Tuning & Track Colors')),
           h(
             'p',
             { class: 'lp-band-sub' },
-            T('Tune wind currents, petal scale, and bioluminescence, or channel any of your 10 learning tracks into a matching flower bloom.'),
+            T('Adjust wind speed, flower size, and glow intensity, or plant a patch of flowers tinted in any track color.'),
           ),
         ),
       ),
@@ -662,7 +662,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
         h(
           'div',
           { class: 'lp-panel' },
-          h('h3', {}, T('Botanical & Wind Parameters')),
+          h('h3', {}, T('Wind & Flower Settings')),
           h(
             'div',
             { class: 'br-tune-list' },
@@ -693,7 +693,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
               },
             ),
             makeTuneGroup<GlowPreset>(
-              'Mana Glow',
+              'Petal Glow',
               [
                 ['soft', 'Soft'],
                 ['radiant', 'Radiant'],
@@ -709,11 +709,11 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
         h(
           'div',
           { class: 'lp-panel' },
-          h('h3', {}, T('10-Track Mana Resonance')),
+          h('h3', {}, T('Plant by Track Color')),
           h(
             'p',
             {},
-            T('Select any track to cast a burst of flowers tinted in its domain hue—turning your study journey into a living garden.'),
+            T('Pick any track to plant a burst of flowers in its color across the hillside above.'),
           ),
           h(
             'div',
@@ -728,7 +728,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
                   onclick: () => {
                     scrollToStage();
                     engine?.castTrackBurst(tr.id);
-                    hintText.textContent = T('{name} mana resonated into 18 new blooms.', { name: tr.name });
+                    hintText.textContent = T('Planted 18 blooms in {name} colors.', { name: tr.name });
                   },
                 },
                 ico(tr.id, 'nav-ico'),
@@ -748,7 +748,7 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
     h(
       'p',
       {},
-      T('Like Frieren’s unhurried travels, mastery compounds across steady seasons. Take what calm you need and step back in anytime.'),
+      T('Steady daily practice builds lasting skill without burning out. Rest your eyes here and step back into a lesson whenever you are ready.'),
     ),
     h(
       'div',
@@ -817,9 +817,9 @@ export function breakView(onCleanup?: (fn: () => void) => void): HTMLElement {
     onComplete: (ev) => {
       if (ev.completedPhase === 'break') {
         audio.playEndOfBreakChime();
-        timerStatus.textContent = T('Break complete — ready for your next focus session.');
+        timerStatus.textContent = T('Break complete · ready for your next focus session.');
       } else if (ev.completedPhase === 'focus') {
-        timerStatus.textContent = T('Focus block complete — start your {min}-minute break.', { min: ev.state.breakMin });
+        timerStatus.textContent = T('Focus block complete · start your {min}-minute break.', { min: ev.state.breakMin });
       }
     },
   });

@@ -30,7 +30,7 @@ import { VIZ } from './registry.ts';
   // ---------- 1. Caching strategies & eviction lab ----------
   VIZ.syscache = {
     ...meta,
-    title: 'Caching strategies and eviction lab',
+    title: 'Caching strategies and eviction',
     desc: 'Exercise Cache-Aside, Read-Through, Write-Through, and Write-Back across a 3-slot cache while comparing LRU and LFU eviction.',
     mount(el) {
       const CAP = 3;
@@ -201,7 +201,7 @@ import { VIZ } from './registry.ts';
   // ---------- 2. Rate limiting boundary burst comparison ----------
   VIZ.sysratelimit = {
     ...meta,
-    title: 'Rate limiting algorithms and boundary burst lab',
+    title: 'Rate limiting algorithms and boundary burst',
     desc: 'Compare Fixed Window, Sliding Window Counter, Token Bucket, and Leaky Bucket (limit: 4 req / 10s) right across the window edge at :09.',
     mount(el) {
       const LIMIT = 4, WIN = 10;
@@ -337,8 +337,8 @@ import { VIZ } from './registry.ts';
   // ---------- 3. Database pooling, replication lag & read-your-own-writes ----------
   VIZ.sysdbscale = {
     ...meta,
-    title: 'Database pooling and replication lag lab',
-    desc: 'See how PgBouncer Transaction Mode slashes backend connections as pods scale, and watch replication lag break naive replica reads without LSN tracking.',
+    title: 'Database pooling and replication lag',
+    desc: 'See how PgBouncer Transaction Mode reduces backend connections as pods scale, and watch replication lag break naive replica reads without LSN tracking.',
     mount(el) {
       type PoolMode = 'direct' | 'pgbouncer';
       type WriteLoad = 'low' | 'high';
@@ -429,7 +429,7 @@ import { VIZ } from './registry.ts';
   // ---------- 4. Consistent hashing ring, vnodes & bounded loads ----------
   VIZ.syshash = {
     ...meta,
-    title: 'Consistent hashing ring and bounded-load lab',
+    title: 'Consistent hashing ring and bounded-load',
     desc: 'Compare key churn when scaling from 4 to 5 cache nodes, inspect how virtual nodes even out key distribution, and enable 1.25× bounded-load overflow.',
     mount(el) {
       const N_KEYS = 40;
@@ -610,8 +610,8 @@ import { VIZ } from './registry.ts';
   // ---------- 5. Transactional Outbox, CDC relay, retries & DLQ ----------
   VIZ.sysqueue = {
     ...meta,
-    title: 'Transactional outbox, CDC relay, and DLQ lab',
-    desc: 'Trigger a broker outage mid-checkout to contrast brittle Dual-Write loss against atomic Outbox + CDC and inspect Dead-Letter Queue parking.',
+    title: 'Transactional outbox, CDC relay, and DLQ',
+    desc: 'Trigger a broker outage mid-checkout to contrast error-prone Dual-Write loss against atomic Outbox + CDC and inspect Dead-Letter Queue parking.',
     mount(el) {
       type QueueMode = 'dual' | 'outbox';
       interface QueueOrder { id: string; label: string; }
@@ -762,7 +762,7 @@ import { VIZ } from './registry.ts';
   // ---------- 6. Circuit breaker, bulkhead & Full Jitter backoff ----------
   VIZ.sysresilience = {
     ...meta,
-    title: 'Circuit breaker, bulkhead, and Full Jitter backoff lab',
+    title: 'Circuit breaker, bulkhead, and Full Jitter backoff',
     desc: 'Saturate a failing dependency to watch Closed -> Open -> Half-Open transitions, bulkhead isolation, and Full Jitter retry spreading.',
     mount(el) {
       const THRESH = 3, BULK_CAP = 3;

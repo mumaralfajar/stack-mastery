@@ -1,17 +1,17 @@
 // @ts-check
 // Indonesian UI strings for System Design visual labs (src/scripts/viz/vizsys.js).
 const dict = {
-  'Caching strategies and eviction lab': 'Lab strategi caching dan eviction',
+  'Caching strategies and eviction': 'Strategi caching dan eviction',
   'Exercise Cache-Aside, Read-Through, Write-Through, and Write-Back across a 3-slot cache while comparing LRU and LFU eviction.': 'Latih Cache-Aside, Read-Through, Write-Through, dan Write-Back pada cache 3-slot sambil membandingkan eviction LRU dan LFU.',
-  'Rate limiting algorithms and boundary burst lab': 'Lab algoritma rate limiting dan lonjakan batas jendela',
+  'Rate limiting algorithms and boundary burst': 'Algoritma rate limiting dan lonjakan batas jendela',
   'Compare Fixed Window, Sliding Window Counter, Token Bucket, and Leaky Bucket (limit: 4 req / 10s) right across the window edge at :09.': 'Bandingkan Fixed Window, Sliding Window Counter, Token Bucket, dan Leaky Bucket (batas: 4 req / 10 dtk) tepat di pergantian detik :09.',
-  'Database pooling and replication lag lab': 'Lab pooling database dan jeda replikasi',
-  'See how PgBouncer Transaction Mode slashes backend connections as pods scale, and watch replication lag break naive replica reads without LSN tracking.': 'Lihat bagaimana PgBouncer Transaction Mode menekan koneksi backend saat pod bertambah, dan bagaimana replication lag membuat bacaan replika tanpa LSN menjadi stale.',
-  'Consistent hashing ring and bounded-load lab': 'Lab ring consistent hashing dan bounded-load',
+  'Database pooling and replication lag': 'Pooling database dan jeda replikasi',
+  'See how PgBouncer Transaction Mode reduces backend connections as pods scale, and watch replication lag break naive replica reads without LSN tracking.': 'Lihat bagaimana PgBouncer Transaction Mode menekan koneksi backend saat pod bertambah, dan bagaimana replication lag membuat bacaan replika tanpa LSN menjadi stale.',
+  'Consistent hashing ring and bounded-load': 'Ring consistent hashing dan bounded-load',
   'Compare key churn when scaling from 4 to 5 cache nodes, inspect how virtual nodes even out key distribution, and enable 1.25× bounded-load overflow.': 'Bandingkan perpindahan key saat scaling 4 ke 5 node cache, lihat efek virtual nodes meratakan distribusi key, dan aktifkan pelimpahan bounded-load 1.25×.',
-  'Transactional outbox, CDC relay, and DLQ lab': 'Lab transactional outbox, relai CDC, dan DLQ',
-  'Trigger a broker outage mid-checkout to contrast brittle Dual-Write loss against atomic Outbox + CDC and inspect Dead-Letter Queue parking.': 'Simulasikan gangguan broker saat checkout untuk membandingkan kehilangan data Dual-Write dengan ketahanan atomik Outbox + CDC serta pemindahan ke DLQ.',
-  'Circuit breaker, bulkhead, and Full Jitter backoff lab': 'Lab circuit breaker, bulkhead, dan Full Jitter backoff',
+  'Transactional outbox, CDC relay, and DLQ': 'Transactional outbox, relai CDC, dan DLQ',
+  'Trigger a broker outage mid-checkout to contrast error-prone Dual-Write loss against atomic Outbox + CDC and inspect Dead-Letter Queue parking.': 'Simulasikan gangguan broker saat checkout untuk membandingkan kehilangan data Dual-Write dengan ketahanan atomik Outbox + CDC serta pemindahan ke DLQ.',
+  'Circuit breaker, bulkhead, and Full Jitter backoff': 'Circuit breaker, bulkhead, dan Full Jitter backoff',
   'Saturate a failing dependency to watch Closed -> Open -> Half-Open transitions, bulkhead isolation, and Full Jitter retry spreading.': 'Bebani dependensi yang gagal untuk melihat transisi Closed -> Open -> Half-Open, isolasi bulkhead, dan penyebaran retry Full Jitter.',
 
   'Slot #{n}': 'Slot #{n}',

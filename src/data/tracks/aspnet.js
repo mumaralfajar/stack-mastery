@@ -1053,7 +1053,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 `,
       practice: "Load test one endpoint of your API and record p95 latency and requests per second. Add output caching, test again, and write down both the gain and exactly how stale a response can now be. Then hammer the endpoint from one client and check that a second client still gets through.",
       teach: "Explain what thread-pool starvation is and why CPU usage stays low while the server stops responding.",
-      analogy: "Thread-pool starvation is a call centre where every agent is on hold with a supplier: nobody is working hard, yet no customer gets through.",
+      analogy: "Thread-pool starvation is a call center where every agent is on hold with a supplier: nobody is working hard, yet no customer gets through.",
       pitfalls: [
         "Caching per-user data under a shared key and showing one user another user's data.",
         "One rate-limit bucket for everybody, so a single noisy client gets everyone else a 429.",
