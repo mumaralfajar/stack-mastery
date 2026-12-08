@@ -687,7 +687,7 @@ export class ProductForm {
         answer: 1,
         explain: "`switchMap` unsubscribes from the in-flight `\"first\"` observable when `\"second\"` arrives, so only `\"second\"` completes. `exhaustMap` drops `\"second\"` while `\"first\"` is still busy, so only `\"first\"` emits.",
       },
-      why: "Signals hold *current values right now* like quantities, totals, or open state. **RxJS** coordinates **events over time**, such as waiting 300 ms after typing stops, cancelling stale searches, or blocking double-clicks on Pay. Learning `Observable` streams also demystifies Angular's `HttpClient` and router events.",
+      why: "Signals hold *current values right now* like quantities, totals, or open state. **RxJS** coordinates **events over time**, such as waiting 300 ms after typing stops, cancelling stale searches, or blocking double-clicks on Pay. Learning `Observable` streams also explains Angular's `HttpClient` and router events.",
       terms: [
         ['`Observable`', 'A lazy stream of zero, one, or many values over time. A **cold** Observable stays idle until `.subscribe()` or `firstValueFrom` runs.'],
         ['Operator & `.pipe(...)`', 'A transform step like `debounceTime` or `switchMap` inside `.pipe(...)` that filters, delays, or cancels stream events.'],
@@ -790,7 +790,7 @@ export class SearchBar {
           "A synchronous TypeScript runtime error",
         ],
         answer: 1,
-        explain: "Angular's `HttpClient` produces cold Observables—calling `.post()` only builds a blueprint. Nothing leaves the browser until you subscribe or convert it with `await firstValueFrom(...)`.",
+        explain: "Angular's `HttpClient` produces cold Observables, so calling `.post()` only builds a blueprint. Nothing leaves the browser until you subscribe or convert it with `await firstValueFrom(...)`.",
       },
       splits: [['1 · ApiError mapper', '// api-error.ts'], ['2 · Interceptor', '// 2. Functional interceptor'], ['3 · Component + loaders', '@Component({']],
       why: "This lesson connects Angular to your ASP.NET Core backend and database. You'll use **`httpResource`** for reactive `GET` loading and **`HttpClient`** (with interceptors and built-in XSRF protection) for writes and structured `ProblemDetails` errors.",

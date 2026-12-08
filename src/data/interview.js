@@ -294,7 +294,7 @@ const problems = [
     hints: ['This asks whether a directed graph has a cycle.', 'Repeatedly take any course with no remaining prerequisites (Kahn’s algorithm). If you cannot take them all, there is a cycle.'],
     solution: 'function canFinish(n: number, prerequisites: number[][]): boolean {\n  const next: number[][] = Array.from({ length: n }, () => []);\n  const indegree = new Array(n).fill(0);\n  for (const [a, b] of prerequisites) { next[b].push(a); indegree[a]++; }\n  const ready: number[] = [];\n  for (let i = 0; i < n; i++) if (indegree[i] === 0) ready.push(i);\n  let taken = 0;\n  while (ready.length) {\n    const course = ready.pop()!;\n    taken++;\n    for (const m of next[course]) if (--indegree[m] === 0) ready.push(m);\n  }\n  return taken === n;\n}',
     complexity: 'O(V + E) time and space.',
-    follow: ['Return a valid order of courses.', 'How would you detect the cycle with DFS colouring instead?'] },
+    follow: ['Return a valid order of courses.', 'How would you detect the cycle with DFS coloring instead?'] },
   { id: 'climb-stairs', title: 'Climbing stairs', diff: 0, pattern: 'dp', fn: 'climbStairs',
     prompt: 'You climb a staircase of n steps taking 1 or 2 steps at a time. Return the number of distinct ways to reach the top.',
     examples: ['climbStairs(3) → 3   (1+1+1, 1+2, 2+1)'],
@@ -525,13 +525,13 @@ const rapid = [
 ];
 
 const plan = [
-  ['Week 1: Foundations', ['Finish the Beginner lessons in CS Fundamentals, C# and SQL', 'Solve the 7 easy coding problems, narrating out loud', 'Write your résumé using the impact formula', 'List 10 experiences that could become stories']],
+  ['Week 1: Foundations', ['Finish the Beginner lessons in CS Fundamentals, C#, Go and SQL', 'Solve the 7 easy coding problems, narrating out loud', 'Write your résumé using the impact formula', 'List 10 experiences that could become stories']],
   ['Week 2: Core patterns', ['Study hash map, two pointers, sliding window and stack patterns', 'Solve 5 medium problems (30 minutes each, timed)', 'Finish the Beginner lessons in ASP.NET Core, CSS, React, Angular and Flutter', 'Write 3 STAR stories in the story bank']],
-  ['Week 3: Trees, graphs, and search', ['Study binary search, trees, graphs and intervals', 'Solve 5 more medium problems and re-solve any that needed hints', 'Finish the Intermediate lessons in C#, SQL and ASP.NET Core', 'Start Capstone 2 as your first portfolio app']],
-  ['Week 4: DP, backtracking, and design basics', ['Study backtracking and dynamic programming', 'Solve the remaining problems including the hard one', 'Learn the system design framework and building blocks', 'First mock coding interview, graded with the rubric', 'Finish the Intermediate lessons in CSS, React, Angular and Flutter']],
+  ['Week 3: Trees, graphs, and search', ['Study binary search, trees, graphs and intervals', 'Solve 5 more medium problems and re-solve any that needed hints', 'Finish the Intermediate lessons in C#, SQL, ASP.NET Core and Go', 'Start Capstone 2 as your first portfolio app']],
+  ['Week 4: DP, backtracking, and design basics', ['Study backtracking and dynamic programming', 'Solve the remaining problems including the hard one', 'Learn the system design framework and building blocks in the System Design track', 'First mock coding interview, graded with the rubric', 'Finish the Intermediate lessons in CSS, React, Angular and Flutter']],
   ['Week 5: System design', ['Work all 8 design cases: attempt first, then compare', 'Present one case out loud in 35 minutes, recorded', 'Advanced lessons: async, transactions, indexes, auth', 'Complete the story bank: every theme covered']],
   ['Week 6: Full-stack depth', ['Rapid-fire Q&A: rate every question, redo the shaky ones', 'Finish and deploy Capstone 2, then start Capstone 3', 'Mock system design interview', 'Mock behavioral interview']],
-  ['Week 7: Mock loop', ['Two timed mock coding interviews', 'One full loop in a single day: coding, design, behavioral, rapid-fire', 'Review every rubric score below 3 and drill that area', 'Practise with another person at least once']],
+  ['Week 7: Mock loop', ['Two timed mock coding interviews', 'One full loop in a single day: coding, design, behavioral, rapid-fire', 'Review every rubric score below 3 and drill that area', 'Practice with another person at least once']],
   ['Week 8: Apply and sharpen', ['Apply broadly, request referrals, and book practice loops first', 'Re-solve 8 problems cold, 20 minutes each', 'Prepare questions to ask each interviewer', 'After each real interview, write down every question asked']]
 ];
 
@@ -542,7 +542,7 @@ const hiring = [
   '**Referrals multiply your response rate.** Reach out to engineers at target companies with a specific, short message and a link to your work. Contribute to an open-source project they use.',
   '**Levels.** Junior: solves well-defined problems with clean code. Mid: owns features end to end and designs components. Senior: owns systems, handles ambiguity, and makes others better. Aim your stories and design depth at the level you are applying for.',
   '**Sequence your interviews.** Schedule less-preferred companies first as practice, and cluster final rounds so offers overlap.',
-  '**Proof beats titles.** Shipped software, measured metrics, public writing, and open-source code give interviewers verifiable proof. Past company names earn the call, but proof clears the loop.',
+  '**Evaluate the team while they evaluate you.** Ask concrete questions about deploy frequency, on-call load, code review habits, and how technical decisions get made.',
   '**Remote and local hiring differ.** While algorithm prep sets your baseline, many remote and Indonesian teams run take-homes or pairing. Expect HR and team-lead rounds next.',
   '**Take-homes get graded like pull requests.** Read the brief twice, ask early questions, and respect the time box. A clear README with trade-offs, targeted tests, and tidy commits matters as much as features.',
   '**Know your salary target before the HR call.** On foreign remote offers, clarify whether you are staff or a contractor, plus currency and fees. Contractors normally report and pay tax themselves.'

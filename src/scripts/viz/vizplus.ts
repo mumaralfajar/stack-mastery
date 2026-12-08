@@ -57,7 +57,7 @@ import { VIZ } from './registry.ts';
         ],
         rcsi: [
           { a: 'BEGIN TRAN: UPDATE Products SET price=99 (old 80 in version store)', b: 'SELECT price FROM Products WHERE id=3', locks: 'Products#3 → A (X) · row v1=80 in tempdb', res: 'ok', note: 'Session A modifies price without committing yet. The old committed value (80) stays in the version store.' },
-          { a: 'holding X lock (uncommitted)', b: 'Reads 80 immediately (RCSI) — NO BLOCKING', locks: 'Reader reads committed snapshot', res: 'good', note: 'Under Read Committed Snapshot Isolation, B reads the last committed version (80) without waiting or seeing dirty data.' }
+          { a: 'holding X lock (uncommitted)', b: 'Reads 80 immediately (RCSI), no blocking', locks: 'Reader reads committed snapshot', res: 'good', note: 'Under Read Committed Snapshot Isolation, B reads the last committed version (80) without waiting or seeing dirty data.' }
         ]
       };
       let mode: LockMode = 'deadlock';

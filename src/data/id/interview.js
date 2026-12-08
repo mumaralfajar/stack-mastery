@@ -20,7 +20,7 @@ const ivBase = {
   ],
   plan: [
     ['Minggu 1: Fondasi', [
-      'Selesaikan materi Pemula di CS Fundamentals, C#, dan SQL',
+      'Selesaikan materi Pemula di CS Fundamentals, C#, Go, dan SQL',
       'Kerjakan 7 soal coding yang easy sambil menjelaskan langkahnya secara lisan',
       'Tulis résumé-mu dengan impact formula',
       'Daftar 10 pengalaman yang bisa dijadikan cerita'
@@ -34,13 +34,13 @@ const ivBase = {
     ['Minggu 3: Tree, graph, dan search', [
       'Pelajari binary search, tree, graph, dan interval',
       'Kerjakan 5 soal medium lagi dan ulangi soal yang tadi butuh hint',
-      'Selesaikan materi Menengah di C#, SQL, dan ASP.NET Core',
+      'Selesaikan materi Menengah di C#, SQL, ASP.NET Core, dan Go',
       'Mulai Capstone 2 sebagai app portofoliomu'
     ]],
     ['Minggu 4: DP, backtracking, dan dasar design', [
       'Pelajari backtracking dan dynamic programming',
       'Kerjakan soal yang tersisa, termasuk yang hard',
-      'Pelajari framework system design dan building block-nya',
+      'Pelajari framework system design dan building block di track System Design',
       'Mock coding interview pertama, dinilai dengan rubrik',
       'Selesaikan materi Menengah di CSS, React, Angular, dan Flutter'
     ]],
@@ -76,7 +76,7 @@ const ivBase = {
     "**Referral melipatgandakan peluang lamaranmu direspons.** Hubungi engineer di perusahaan incaranmu dengan pesan singkat yang spesifik dan link ke karyamu. Berkontribusilah ke project open source yang mereka pakai.",
     "**Level.** Junior: menyelesaikan masalah yang sudah terdefinisi dengan kode yang rapi. Mid: memegang fitur dari ujung ke ujung dan mendesain komponen. Senior: memegang sistem, menangani ambiguitas, dan membuat orang lain jadi lebih baik. Arahkan cerita dan kedalaman design-mu ke level yang kamu lamar.",
     "**Atur urutan interview-mu.** Jadwalkan perusahaan yang kurang kamu incar lebih dulu sebagai latihan, dan kumpulkan final round berdekatan supaya offer-nya datang bersamaan.",
-    "**Bukti lebih bernilai daripada jabatan.** Aplikasi live, metrik nyata, tulisan teknis, atau open source mudah diverifikasi. Nama perusahaan besar mengantar ke panggilan pertama, tapi karya nyata meloloskanmu.",
+    "**Nilai timnya sembari mereka menilai kamu.** Ajukan pertanyaan konkret soal frekuensi deploy, beban on-call, kebiasaan code review, dan cara keputusan teknis diambil.",
     "**Format tim remote dan lokal berbeda.** Banyak perusahaan mengganti soal algoritma dengan take-home atau pairing praktis. Prosesnya biasa ditutup sesi HR dan lead.",
     "**Tugas take-home dinilai layaknya pull request.** Baca brief dua kali, tanya lebih awal bila ragu, dan patuhi batas waktunya. README cara run, catatan trade-off, test penting, dan commit rapi bernilai setara dengan fiturnya.",
     "**Siapkan ekspektasi gajimu sebelum bertemu HR.** Untuk kerja remote lintas negara, tanyakan status kontrak, mata uang transfer, dan urusan pajaknya. Status kontraktor biasanya menuntut kamu mengurus lapor pajak sendiri."

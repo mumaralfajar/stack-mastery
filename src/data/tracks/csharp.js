@@ -232,7 +232,7 @@ class Person { public string Name { get; set; } = ""; }
       terms: [
         ['Interface (`IPayment`)', 'A contract listing *what* a type supports without dictating *how*, letting unit tests swap live calls for fakes.'],
         ['Polymorphism', 'Calling `.Charge(...)` through an `IPayment` reference so each concrete class runs its own implementation.'],
-        ['Composition over inheritance', 'Holding helper dependencies (`class OrderService(IPayment pay)`) instead of building brittle base-class trees.']
+        ['Composition over inheritance', 'Holding helper dependencies (`class OrderService(IPayment pay)`) instead of building fragile base-class trees.']
       ],
       why: "ASP.NET Core relies on interfaces everywhere (`ILogger<T>`, `IServiceCollection`, `IConfiguration`). Dependency injection and testable architecture click once interfaces make sense.",
       points: [

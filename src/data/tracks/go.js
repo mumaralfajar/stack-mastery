@@ -1261,7 +1261,7 @@ func main() {
 }
 `,
       practice: "Update `main()` to run `runApp(ctx, log)` temporarily, start it, hit `/healthz`, press Ctrl+C (`SIGINT`), and watch `draining in-flight requests` complete before exit. Run `govulncheck ./...` and `golangci-lint run ./...` to see static security & resource checks pass.",
-      teach: "Explain why Go deploys prefer flat explicit wiring inside `main()` and ordered `server.Shutdown(ctx)` before `db.Close()` over global `init()` setup.",
+      teach: "Explain why Go services prefer flat explicit wiring inside `main()` and ordered `server.Shutdown(ctx)` before `db.Close()` over global `init()` setup.",
       analogy: "Graceful shutdown works like closing a supermarket. First lock the entrance doors (`Shutdown` stops accepting new TCP connections), wait for shoppers at checkout to pay (active handlers finish), and then turn off the lights (`db.Close`).",
       pitfalls: [
         "Calling `db.Close()` before `srv.Shutdown(shutCtx)` finishes, causing active requests to fail mid-transaction during a rolling deploy.",

@@ -130,7 +130,7 @@ nav > a + a { margin-left: 1rem; }
 /* Inherited by every descendant unless overridden */
 body { font-family: system-ui, sans-serif; color: #1b2030; }
 `,
-      practice: "In the specificity visualizer, predict the winning colour before toggling each rule. Then open the CSS playground, write three conflicting rules for one button, and make each one win in turn without using `!important`.",
+      practice: "In the specificity visualizer, predict the winning color before toggling each rule. Then open the CSS playground, write three conflicting rules for one button, and make each one win in turn without using `!important`.",
       teach: "Explain how the browser decides which of two conflicting CSS rules applies to an element.",
       analogy: "Specificity is a card game with a strict ranking. An id is an ace, a class is a king, an element is a numbered card, and no pile of kings beats one ace. When two players hold the same hand, whoever played last wins.",
       pitfalls: [
@@ -178,7 +178,7 @@ body { font-family: system-ui, sans-serif; color: #1b2030; }
   width: 300px;             /* the total width, because of border-box */
   padding: 16px;            /* space inside */
   border: 2px solid #ccc;
-  margin: 24px auto;        /* space outside; auto centres a block horizontally */
+  margin: 24px auto;        /* space outside; auto centers a block horizontally */
   overflow: auto;
 }
 
@@ -200,11 +200,11 @@ p  { margin-top: 32px; }
       quiz: [
         { id: 'box-sizing-content-box', q: "With `box-sizing: content-box`, `width: 200px; padding: 20px; border: 5px solid` renders how wide?", a: ["200px", "225px", "250px", "240px"], c: 2, why: "200 + 20×2 + 5×2 = 250px. Padding and border are added outside the content width." },
         { id: 'sits-content-border', q: "Which sits between the content and the border?", a: ["Margin", "Padding", "Outline", "Gap"], c: 1, why: "Padding lives inside the border while margin sits outside. Outlines draw over edges without adding layout size." },
-        { id: 'two-stacked-paragraphs-margin', q: "Two stacked paragraphs have `margin-bottom: 20px` and `margin-top: 30px`. The gap is…", a: ["50px", "30px", "20px", "25px"], c: 1, why: "Neighbouring vertical margins collapse to the larger of the two." }
+        { id: 'two-stacked-paragraphs-margin', q: "Two stacked paragraphs have `margin-bottom: 20px` and `margin-top: 30px`. The gap is…", a: ["50px", "30px", "20px", "25px"], c: 1, why: "Neighboring vertical margins collapse to the larger of the two." }
       ]
     },
     {
-      id: 'units', title: 'Units, colour and typography', level: 0, mins: 25,
+      id: 'units', title: 'Units, color and typography', level: 0, mins: 25,
       terms: [
         ['`rem` vs `em` vs `px`', '`rem` scales with browser root font preferences (accessible), `em` scales with the current element, and `px` stays fixed.'],
         ['Measure (`ch`)', 'Line width counted in zero character widths. Keeping prose near `60ch–70ch` makes long text comfortable to scan.'],
@@ -215,7 +215,7 @@ p  { margin-top: 32px; }
         "`px` uses fixed CSS pixels, while `rem` multiplies the root font size (16px by default) and respects browser accessibility settings.",
         "`em` follows the element's own font size, great for button padding that scales with text. `%` sizes from the parent, `vw`/`dvh` match viewport edges, and `ch` measures one character.",
         "`clamp(min, preferred, max)` creates smooth sizing between bounds. Mixing `rem` into text like `clamp(1.75rem, 1rem + 3vw, 2.5rem)` ensures browser zoom keeps enlarging headlines.",
-        "Colours can use hex `#3b47d6`, `rgb()`, `hsl()` (hue, saturation, lightness), or `oklch()` where equal numeric steps look visually even.",
+        "Colors can use hex `#3b47d6`, `rgb()`, `hsl()` (hue, saturation, lightness), or `oklch()` where equal numeric steps look visually even.",
         "Good body text starts at 16px+ with `line-height: 1.5`, line widths of `45ch–75ch` (`max-width: 65ch`), and clear heading hierarchy.",
         "Body text needs at least 4.5:1 contrast against its surface (3:1 for large headings) under WCAG AA."
       ],
@@ -278,7 +278,7 @@ p  { max-width: 65ch; margin-block: 0 1rem; }
         ['`min-width: 0` / `min-inline-size: 0`', 'Overrides flex items’ default `min-width: auto` so long text or code wraps/truncates instead of bursting the row.'],
         ['`gap` & `flex: 1`', '`gap` spaces only *between* children (cleaner than child margins), while `flex: 1` lets items share remaining space.']
       ],
-      why: "Navbars, toolbars, cards, centred content and form rows: most everyday layout is a single row or column of things, and flexbox handles all of it.",
+      why: "Navbars, toolbars, cards, centered content and form rows: most everyday layout is a single row or column of things, and flexbox handles all of it.",
       points: [
         "`display: flex` turns direct children into flex items arranged along a **main axis** (`row` or `column`).",
         "`justify-content` aligns items along the main axis, while `align-items` positions them across the cross axis.",
@@ -288,7 +288,7 @@ p  { max-width: 65ch; margin-block: 0 1rem; }
         "Flex children won't shrink narrower than their content by default. Add `min-width: 0` on a flex child so long text wraps or truncates."
       ],
       code: `
-/* Navbar: logo left, links right, vertically centred */
+/* Navbar: logo left, links right, vertically centered */
 .nav {
   display: flex;
   align-items: center;
@@ -297,7 +297,7 @@ p  { max-width: 65ch; margin-block: 0 1rem; }
 }
 .nav .spacer { margin-left: auto; }      /* pushes everything after it to the right */
 
-/* Centring in both directions */
+/* Centering in both directions */
 .hero {
   display: flex;
   justify-content: center;
@@ -316,14 +316,14 @@ p  { max-width: 65ch; margin-block: 0 1rem; }
 `,
       practice: "In the flexbox visualizer, build three layouts: items centered both ways, first item left with others pushed right, and equal-width columns. Write the CSS and Tailwind classes for each.",
       teach: "Explain the main axis and the cross axis, and which property controls alignment on each.",
-      analogy: "Flexbox is arranging books on one shelf. `justify-content` decides how they're spread along the shelf: pushed left, centred, or spaced evenly. `align-items` decides whether short books sit at the bottom, the top, or the middle. `flex-direction: column` stands the shelf on its end, and the two properties swap what they mean on screen.",
+      analogy: "Flexbox is arranging books on one shelf. `justify-content` decides how they're spread along the shelf: pushed left, centered, or spaced evenly. `align-items` decides whether short books sit at the bottom, the top, or the middle. `flex-direction: column` stands the shelf on its end, and the two properties swap what they mean on screen.",
       pitfalls: [
         "Mixing up `justify-content` and `align-items` after changing `flex-direction` to `column`.",
         "Long text or a wide table blowing out a flex layout. Fix it with `min-width: 0` on the item.",
         "Using flexbox for a true two-dimensional grid and fighting it with fixed widths."
       ],
       quiz: [
-        { id: 'flex-direction-row-property', q: "With `flex-direction: row`, which property centres items vertically?", a: ["`justify-content`", "`align-items`", "`text-align`", "`vertical-align`"], c: 1, why: "In a row, the cross axis is vertical, and `align-items` controls the cross axis." },
+        { id: 'flex-direction-row-property', q: "With `flex-direction: row`, which property centers items vertically?", a: ["`justify-content`", "`align-items`", "`text-align`", "`vertical-align`"], c: 1, why: "In a row, the cross axis is vertical, and `align-items` controls the cross axis." },
         { id: 'flex-every-child', q: "What does `flex: 1` on every child do?", a: ["Sets each child's width to 1fr", "Gives each child an equal share of the free space", "Makes each child 100% wide", "Stops the children from shrinking"], c: 1, why: "It sets grow to 1 with a zero basis, so the free space is divided equally." },
         { id: 'flex-row-push-only', q: "In a flex row, how do you push only the last item to the far right?", a: ["`float: right` on that item", "`margin-left: auto` on that item", "`justify-content: flex-end` on the container", "`position: absolute` on that item"], c: 1, why: "An auto margin absorbs all the free space on that side. `justify-content: flex-end` would move every item to the right." }
       ]
@@ -593,15 +593,15 @@ body { background: var(--bg); color: var(--text); }
 `,
       practice: "Build a three-state theme toggle (system, light, dark) toggling `data-theme` on `<html>` and saving the preference. Test all six combinations of OS setting and user pick, then add a high-contrast theme by swapping only tokens.",
       teach: "Explain how CSS custom properties make dark mode possible without rewriting every component's styles.",
-      analogy: "Custom properties are the paint colours named on a decorator's chart: 'wall', 'trim', 'accent'. Every room's instructions say 'paint the trim in trim'. To redecorate the whole house, you change three entries on the chart, not the instructions for every room.",
+      analogy: "Custom properties are the paint colors named on a decorator's chart: 'wall', 'trim', 'accent'. Every room's instructions say 'paint the woodwork with the trim color'. To redecorate the whole house, you change three entries on the chart, not the instructions for every room.",
       pitfalls: [
-        "Hard-coded colours scattered through components, turning a theme change into find-and-replace.",
+        "Hard-coded colors scattered through components, turning a theme change into find-and-replace.",
         "A dark-mode media query that ignores the user's choice, so 'light' can't be picked on a dark system.",
         "Forgetting `color-scheme`, leaving white form fields and scrollbars on a dark page.",
         "Animating `width`, `height` or `top`, which forces layout on every frame."
       ],
       quiz: [
-        { id: 'custom-properties-differ-sass', q: "How do custom properties differ from Sass variables?", a: ["They're faster to type", "They exist in the browser, cascade and inherit, and can change per element or media query", "They can only hold colours", "They need a build step"], c: 1, why: "Sass variables vanish at build time, while CSS custom properties stay live inside the browser." },
+        { id: 'custom-properties-differ-sass', q: "How do custom properties differ from Sass variables?", a: ["They're faster to type", "They exist in the browser, cascade and inherit, and can change per element or media query", "They can only hold colors", "They need a build step"], c: 1, why: "Sass variables vanish at build time, while CSS custom properties stay live inside the browser." },
         { id: 'card-img-select', q: "What does `.card:has(img)` select?", a: ["Images inside cards", "Cards that contain an image", "Cards without images", "The first image in each card"], c: 1, why: "`:has()` selects an element based on its descendants." },
         { id: 'system-dark-user-picks', q: "The system is dark, the user picks light, and the page stays dark. Most likely cause?", a: ["The browser cached the old CSS", "The `prefers-color-scheme: dark` rule doesn't exclude `[data-theme=\"light\"]`", "`color-scheme` is missing", "Custom properties can't be changed after load"], c: 1, why: "The media query still applies the dark tokens. Guard it with `:root:not([data-theme=\"light\"])`." },
         { id: 'properties-cheapest-animate', q: "Which properties are cheapest to animate?", a: ["`width` and `height`", "`transform` and `opacity`", "`margin` and `padding`", "`top` and `left`"], c: 1, why: "The compositor can handle them without layout or paint." }
@@ -667,7 +667,7 @@ body { background: var(--bg); color: var(--text); }
       quiz: [
         { id: 'md-grid-cols-mean', q: "What does `md:grid-cols-2` mean?", a: ["Two columns only on medium screens", "Two columns from the `md` breakpoint upward", "Two columns below `md`", "Medium-sized columns"], c: 1, why: "Breakpoint prefixes use mobile-first `min-width` queries, matching from `md` upward." },
         { id: 'tailwind-css-stay-small', q: "Why does Tailwind's CSS stay small in production?", a: ["It ships a fixed, pre-minified stylesheet", "Only the classes found in your source files are generated", "It removes unused classes in the browser at run time", "It uses inline styles"], c: 1, why: "Tailwind scans your files and builds only the utility classes you used." },
-        { id: 'classname-bg-color-500', q: "Why does `className={'bg-' + color + '-500'}` often not work?", a: ["React forbids string concatenation in `className`", "Tailwind can't see the full class name in the source, so it never generates it", "Colours need hex values", "Template strings are slow"], c: 1, why: "Static build scanning needs whole literal strings, so map variant values to complete utility classes." }
+        { id: 'classname-bg-color-500', q: "Why does `className={'bg-' + color + '-500'}` often not work?", a: ["React forbids string concatenation in `className`", "Tailwind can't see the full class name in the source, so it never generates it", "Colors need hex values", "Template strings are slow"], c: 1, why: "Static build scanning needs whole literal strings, so map variant values to complete utility classes." }
       ]
     },
     {
@@ -681,7 +681,7 @@ body { background: var(--bg); color: var(--text); }
           "Both add together to `px-12`",
         ],
         answer: 1,
-        explain: "HTML class attribute order has zero effect on CSS cascade. Both `px-4` and `px-8` have specificity `(0,1,0)`, so stylesheet order decides—which is why `cn()` uses `tailwind-merge` to drop `px-4`.",
+        explain: "HTML class attribute order has zero effect on CSS cascade. Both `px-4` and `px-8` have specificity `(0,1,0)`, so stylesheet order decides, which is why `cn()` uses `tailwind-merge` to drop `px-4`.",
       },
       terms: [
         ['Component abstraction', 'Reusing `<Button variant="danger">` components instead of `@apply` CSS classes keeps bundles small and typed.'],
@@ -692,7 +692,7 @@ body { background: var(--bg); color: var(--text); }
       points: [
         "Eliminate repeated classes by extracting **React components** rather than writing `@apply`. Put a button's styling inside `<Button>` once.",
         "In Vite, install `tailwindcss` and `@tailwindcss/vite`, enable the plugin, and import Tailwind with `@import \"tailwindcss\";`.",
-        "Extend design tokens in CSS via `@theme`: adding `--color-brand-500` unlocks `bg-brand-500`, `text-brand-500`, and matching utilities.",
+        "Extend design tokens in CSS via `@theme`: adding `--color-brand-500` generates `bg-brand-500`, `text-brand-500`, and matching utilities.",
         "Combine classes with `clsx` plus `tailwind-merge` (`cn()`) so caller overrides via `className` win without specificity clashes.",
         "Represent variants like `size` and `intent` with typed union props backed by a lookup map or `cva`.",
         "Default custom `<Button>` wrappers to `type=\"button\"` so placing them inside forms doesn't trigger accidental form submits.",
@@ -749,7 +749,7 @@ export function Button({ intent = "primary", size = "md", type = "button", class
 // <Button type="submit">Save</Button>
 // <Button intent="purple" />   // compile error: not a valid intent
 `,
-      practice: "Build `Button`, `Input` and `Card` components with typed variants in a Vite + React + Tailwind project. Add a brand colour through `@theme` and a dark-mode toggle that sets `data-theme` on `<html>`. Put a `Button` inside a form and check that clicking it doesn't submit. No page file should contain more than layout utilities.",
+      practice: "Build `Button`, `Input` and `Card` components with typed variants in a Vite + React + Tailwind project. Add a brand color through `@theme` and a dark-mode toggle that sets `data-theme` on `<html>`. Put a `Button` inside a form and check that clicking it doesn't submit. No page file should contain more than layout utilities.",
       teach: "Explain why, in a React + Tailwind project, you extract a component rather than a CSS class to avoid repeating utilities.",
       analogy: "A UI component is a pre-inked rubber stamp. Instead of handing teammates twelve ink bottles hoping they match shades, you pass one stamp with preset dials for size and intent.",
       pitfalls: [
@@ -759,7 +759,7 @@ export function Button({ intent = "primary", size = "md", type = "button", class
         "Forgetting a default `type=\"button\"` on reusable buttons, causing surprise submits inside forms."
       ],
       quiz: [
-        { id: 'defining-color-brand-500', q: "What does defining `--color-brand-500` inside `@theme` do?", a: ["Nothing until you write CSS that uses it", "Generates utilities such as `bg-brand-500` and `text-brand-500`", "Replaces every built-in colour", "Creates a React component"], c: 1, why: "Theme variables are design tokens deciding which utility classes Tailwind emits." },
+        { id: 'defining-color-brand-500', q: "What does defining `--color-brand-500` inside `@theme` do?", a: ["Nothing until you write CSS that uses it", "Generates utilities such as `bg-brand-500` and `text-brand-500`", "Replaces every built-in color", "Creates a React component"], c: 1, why: "Theme variables are design tokens deciding which utility classes Tailwind emits." },
         { id: 'problem-tailwind-merge-solve', q: "What problem does `tailwind-merge` solve?", a: ["Bundle size", "Conflicting utilities such as `px-2 px-4`: it keeps the last one", "Missing dark mode", "Slow builds"], c: 1, why: "It deduplicates conflicting classes so a caller's `className` overrides defaults predictably." },
         { id: 'reusable-button-placed-inside', q: "A reusable `<Button>` is placed inside a `<form>`. Clicking it submits the form. Why?", a: ["React submits forms on every click", "Its `type` defaults to `submit` unless set", "`tailwind-merge` removed the type", "The form has no `action`"], c: 1, why: "Native `<button>` elements default to `submit`, so reusable components should set `type=\"button\"`." },
         { id: 'preferred-way-reuse-set', q: "Preferred way to reuse a set of utilities across a React app?", a: ["Copy and paste", "`@apply` in a global stylesheet", "Extract a component", "Inline `style` objects"], c: 2, why: "Components bundle markup, accessibility behavior, and classes into one reusable unit." }
@@ -777,7 +777,7 @@ export function Button({ intent = "primary", size = "md", type = "button", class
           "Hidden only if `.hidden` uses `#app .hidden`",
         ],
         answer: 1,
-        explain: "In CSS Cascade Layers, normal rules outside any `@layer` always outrank all layered rules—even if the unlayered rule appears earlier in the file. Always wrap custom CSS in a `@layer` when using Tailwind v4.",
+        explain: "In CSS Cascade Layers, normal rules outside any `@layer` always outrank all layered rules, even if the unlayered rule appears earlier in the file. Always wrap custom CSS in a `@layer` when using Tailwind v4.",
       },
       terms: [
         ['Semantic vs primitive tokens', 'Components reference `--surface` / `--accent` (semantic), never raw `--blue-500` (primitive), enabling painless theme changes.'],
@@ -833,7 +833,7 @@ export function Button({ intent = "primary", size = "md", type = "button", class
   img { border-radius: 0.5rem; }
 }
 `,
-      practice: "Audit a stylesheet you know: count `!important`, find the highest-specificity selector, and list every raw colour value. Then write a one-page proposal for scoping and tokens for a five-person team, naming the alternative you rejected and why.",
+      practice: "Audit a stylesheet you know: count `!important`, find the highest-specificity selector, and list every raw color value. Then write a one-page proposal for scoping and tokens for a five-person team, naming the alternative you rejected and why.",
       teach: "Explain how cascade layers settle precedence, using a utility class that must override a component style, and why unlayered CSS beats them all.",
       analogy: "Without layers, CSS precedence is a shouting match: whoever is loudest (most specific) wins, so everyone keeps raising their voice. Cascade layers are an agreed speaking order in a meeting: the chair always has the final word, however quietly they speak.",
       pitfalls: [

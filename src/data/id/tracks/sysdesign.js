@@ -556,7 +556,7 @@ export const trackId = {
       ['Workflow engine vs Antrean', 'Antrean (SQS, RabbitMQ, Kafka) cocok untuk event tunggal stateless. Workflow engine tahan lama (Temporal, Durable Functions) menangani orkestrasi berhari-hari, timer, persetujuan, dan rollback langkah.']
     ],
     title: 'Matriks pemilihan tools dan blok arsitektur komposabel',
-    why: "Mulai pemilihan tools dari batasan nyata (QPS, aturan ACID, bentuk query, retensi, dan ukuran tim), bukan tren vendor. Rangkai stack terkecil yang kegagalannya sanggup ditangani timmu pukul 3 pagi.",
+    why: "Mulai pemilihan tools dari batasan nyata (QPS, aturan ACID, bentuk query, retensi, dan ukuran tim), bukan tren vendor. Rangkai stack terkecil yang kegagalannya sanggup ditangani timmu dengan tenang saat terjadi gangguan.",
     points: [
       "Di bawah `20K–50K` ops/detik per region, PostgreSQL menangani join, JSONB, partial index, SKIP LOCKED, dan `pgvector`. Tunda Cassandra atau Spanner.",
       "Pilih wide-column seperti DynamoDB atau Cassandra bila SLA partition-key ratusan ribu QPS melewati kapasitas satu primer tulis. Hindari opsi ini jika butuh join lintas entitas.",

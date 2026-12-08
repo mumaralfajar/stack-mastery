@@ -506,7 +506,7 @@ export const trackId = {
     ],
     practice: "Rapikan struktur proyekmu menjadi `features/<name>/{data,domain,presentation}`. Tambah konfigurasi dev dan prod dengan URL API serta nama aplikasi yang beda. Siapkan job CI yang menjalankan `flutter analyze`, `flutter test`, dan release build. Terakhir, tulis checklist rilis versi 1.0.1 yang juga membawa perubahan schema database.",
     teach: "Jelaskan kenapa aplikasi mobile harus tetap cocok dengan versi lamanya sendiri, sesuatu yang jarang perlu dipikirkan di website.",
-    analogy: "Website itu seperti restoran: ganti menu malam ini dan semua tamu langsung melihatnya. Aplikasi mobile itu buku resep cetak yang sudah tersebar di ribuan dapur. Kamu bisa menerbitkan edisi kedua, tapi edisi pertama masih ada di rak dan tetap dipakai memasak, jadi bahan yang dijual toko (API-mu) harus tetap cocok untuk kedua edisi.",
+    analogy: "Website itu seperti papan jadwal digital yang bisa kamu ubah kapan saja. Aplikasi mobile itu buku panduan cetak yang sudah tersebar di tangan ribuan pembaca. Kamu bisa menerbitkan edisi kedua, tapi edisi pertama masih disimpan dan tetap dipakai, jadi API-mu harus tetap kompatibel untuk kedua edisi.",
     pitfalls: [
       "Ikut meng-compile API key atau secret ke dalam aplikasi. Apa pun yang masuk ke binary bisa dibaca orang, jadi taruh secret di server.",
       "Mengubah backend sampai versi aplikasi lama yang masih terpasang di HP user langsung rusak.",

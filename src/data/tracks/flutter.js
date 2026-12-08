@@ -238,7 +238,7 @@ class ProductTile extends StatelessWidget {
           "`ListView` shrinks to `0px` silently with no error",
         ],
         answer: 1,
-        explain: "A `Column` passes unbounded vertical height (`∞`) to non-flex children, and a `ListView` tries to expand as tall as its parent allows—an impossible combination. Wrapping `ListView` in `Expanded` passes a bounded height constraint.",
+        explain: "A `Column` passes unbounded vertical height (`∞`) to non-flex children, and a `ListView` tries to expand as tall as its parent allows, which is an impossible combination. Wrapping `ListView` in `Expanded` passes a bounded height constraint.",
       },
       terms: [
         ['Constraints go down, sizes go up', 'Parent passes min and max bounds down, the child picks a fitting size, and the parent sets the child\'s final x/y position.'],
@@ -416,7 +416,7 @@ Future<void> main() async {
           "The popped screen automatically reopens with the loaded data",
         ],
         answer: 1,
-        explain: "Leaving the screen disposes the `State` object, but the in-flight `Future` still completes later—tripping a debug-mode assertion and wasting work in release builds. Always guard `setState` and `context` usage after any `await` with `if (!mounted) return;`.",
+        explain: "Leaving the screen disposes the `State` object, but the in-flight `Future` still completes later, tripping a debug-mode assertion and wasting work in release builds. Always guard `setState` and `context` usage after any `await` with `if (!mounted) return;`.",
       },
       terms: [
         ['`mounted` check', 'Guards against calling `setState()` after a widget leaves the tree while an async `Future` was still running.'],
@@ -1467,7 +1467,7 @@ void main() {
 }`,
       practice: "Reorganize your app into `features/<name>/{data,domain,presentation}` and wire dev and prod configs with separate API URLs and app names. Add CI steps running `flutter analyze`, `flutter test`, and a release build, then write a rollout checklist for shipping v1.0.1 with a schema change.",
       teach: "Explain why a mobile app must remain compatible with older versions of itself when a website doesn't have to.",
-      analogy: "A website is a restaurant menu you can swap before dinner service. A mobile app is a printed cookbook already sitting in thousands of kitchens: you can publish a second edition, but readers keep cooking from the first, so your API has to keep serving older editions.",
+      analogy: "A website is a live timetable screen you can update anytime. A mobile app is a printed field guide already in thousands of readers' hands: you can publish a second edition, but readers keep using the first, so your API has to keep serving older editions.",
       pitfalls: [
         "Compiling API secrets into client binaries. Anyone can extract constants from a shipped bundle, so keep secrets on the server.",
         "Shipping breaking backend changes that crash older app versions still installed on users' phones.",
