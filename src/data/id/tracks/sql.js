@@ -257,7 +257,7 @@ export const trackId = {
     ],
     quiz: {
       'index-exists-country-city': ["Ada index pada `(country, city)`. Filter mana yang bisa melakukan seek dengan index itu?", ["`WHERE city = 'Bandung'`", "`WHERE country = 'ID'`", "`WHERE city = 'Bandung' OR country = 'ID'`", "Dua pilihan pertama"], "Composite index cocok mulai dari kolom paling kiri, jadi `city` sendirian tak memenuhi awalannya."],
-      'cost-adding-index': ["Apa biaya utama dari menambah index?", ["Pembacaan jadi lebih lambat", "Setiap insert, update, dan delete juga harus memperbarui index-nya, dan ia memakan storage", "Tabelnya tidak bisa di-alter lagi", "Tabelnya ter-lock selama index itu ada"], "Tiap penulisan wajib ikut memutakhirkan struktur terurut tambahan ini di disk."],
+      'cost-adding-index': ["Apa biaya utama dari menambah index?", ["Query point-lookup menjadi lebih lambat", "Setiap insert, update, dan delete juga harus memperbarui index-nya, dan memakan storage", "Foreign key yang sudah ada berhenti memvalidasi", "Semua range query dipaksa memakai table scan"], "Tiap penulisan wajib ikut memutakhirkan struktur terurut tambahan ini di disk."],
       'covering-index-means': ["Index yang 'covering' artinya…", ["Ia mencakup setiap kolom di tabel", "Ia memuat semua kolom yang dibutuhkan sebuah query, jadi tabelnya tidak dibaca", "Ia adalah clustered index", "Ia mempercepat semua query pada tabel itu"], "SQL Server menjawab seluruh query langsung dari index dengan nol key lookup."]
     }
   },

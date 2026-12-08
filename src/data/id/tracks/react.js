@@ -123,7 +123,7 @@ export const trackId = {
     ],
     predict: {
       prompt: 'Apa urutan log dari `console.log(1)`, `setTimeout(() => console.log(2), 0)`, `Promise.resolve().then(() => console.log(3))`, `console.log(4)`?',
-      options: ['`1, 2, 3, 4`', '`1, 4, 3, 2` (microtask diselesaikan sebelum timer)', '`1, 4, 2, 3` (timer berjalan lebih dulu dari promise)'],
+      options: ['`1, 2, 3, 4`', '`1, 4, 3, 2`', '`1, 4, 2, 3`'],
       explain: 'Panggilan sinkron (`1`, `4`) jalan duluan di call stack. Berikutnya seluruh antrean microtask dikuras (`3`), baru giliran `setTimeout` (`2`) dijalankan.'
     },
     title: 'JavaScript lebih dalam: closure, this, dan event loop',

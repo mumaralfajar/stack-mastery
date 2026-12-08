@@ -329,11 +329,7 @@ class ResponsiveGrid extends StatelessWidget {
       id: 'async', title: 'Async Dart: Future, Stream and the event loop', level: 1, mins: 35,
       predict: {
         prompt: "In `main()`, you run `print(\"1\")`, `Timer.run(() => print(\"4\"))`, `scheduleMicrotask(() => print(\"3\"))`, and `print(\"2\")`. What order prints?",
-        options: [
-          "`1, 4, 3, 2`",
-          "`1, 2, 3, 4` (sync finishes, then microtasks drain before events)",
-          "`1, 2, 4, 3` (timers run before microtasks)",
-        ],
+        options: ["`1, 4, 3, 2`", "`1, 2, 3, 4`", "`1, 2, 4, 3`"],
         answer: 1,
         explain: "Dart's single-threaded event loop finishes synchronous code (`1`, `2`), drains the entire microtask queue (`3`), and only then pulls the next event from the event queue (`4`).",
       },

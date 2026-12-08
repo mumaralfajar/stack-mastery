@@ -346,8 +346,8 @@ export const trackId = {
     predict: {
       prompt: "Cluster cache 4 node merutekan key lewat `fnv32(key) % N`. Di puncak trafik, kamu menambah Node ke-4 (`N` berubah `4 -> 5`) untuk `10.000` key populer. Kira-kira berapa key yang langsung pindah ke node lain (cache miss)?",
       options: [
-        "~2.000 key (20%, sesuai `1/5` total key)",
-        "~8.000 key (~80%), memicu badai cache stampede ke DB",
+        "~2.000 key (~20%)",
+        "~8.000 key (~80%)",
         "Tepat 2.500 key (25%)",
         "0 key sampai TTL lama habis"
       ],
@@ -362,8 +362,8 @@ export const trackId = {
       "Mengira consistent hashing sendirian mengatasi hot key. Satu key viral tetap mengarah ke satu replika kecuali dipasangi cache L1 atau bounded load."
     ],
     quiz: {
-      'dynamodb-cassandra-redis-proxies': ["Mengapa DynamoDB, Cassandra, dan proxy Redis memberi 100 hingga 200 virtual nodes per mesin fisik?", ["Untuk melipatgandakan kapasitas RAM", "Mengurangi ketimpangan partisi dan menyebar beban failover ke seluruh mesin yang bertahan", "Menghindari hashing key", "Menjamin linearizability kuat"], "Banyaknya vnode menyamakan ukuran busur acak dan mencegah tetangga searah jarum jam memikul 100% beban node mati."],
-      'bounded-loads-capacity-factor': ["Apa yang diubah `bounded loads` (faktor kapasitas `c ≈ 1.25`) saat terjadi lonjakan hot key?", ["Mematikan virtual nodes", "Melimpahkan kelebihan request di atas `cap` ke server fisik berbeda berikutnya searah jarum jam", "Menghapus cold key selamanya", "Memaksa retry TCP"], "Bounded-load hashing membatasi tiap host di dekat `1.25×` rata-rata sambil menjaga lokalitas saat beban normal."],
+      'dynamodb-cassandra-redis-proxies': ["Mengapa DynamoDB, Cassandra, dan proxy Redis memberi 100 hingga 200 virtual nodes per mesin fisik?", ["Untuk mengompres payload hot key di semua replika", "Mengurangi ketimpangan partisi dan menyebar beban failover ke seluruh mesin yang bertahan", "Untuk melewati normalisasi key MurmurHash3", "Menjamin linearizability kuat antar-rak"], "Banyaknya vnode menyamakan ukuran busur acak dan mencegah tetangga searah jarum jam memikul 100% beban node mati."],
+      'bounded-loads-capacity-factor': ["Apa yang diubah `bounded loads` (faktor kapasitas `c ≈ 1.25`) saat terjadi lonjakan hot key?", ["Mengunci partisi panas tersebut permanen ke leader", "Melimpahkan kelebihan request di atas `cap` ke server fisik berbeda berikutnya searah jarum jam", "Mengeluarkan entri yang cocok setiap kali ada tulis baru", "Menolak request langsung dengan HTTP 429"], "Bounded-load hashing membatasi tiap host di dekat `1.25×` rata-rata sambil menjaga lokalitas saat beban normal."],
       '10-node-consistent-hash': ["Dalam cincin consistent hash 10 node ber-vnode seimbang, sekitar berapa persen key pindah bila 1 node baru bergabung?", ["~90%", "~50%", "~9–10% (`1 / 11`)", "0%"], "Hanya key di dalam segmen yang diambil alih node ke-11 yang berpindah (`1 / (N + 1)`)."]
     }
   },
@@ -394,8 +394,8 @@ export const trackId = {
       "Mengulang pesan rusak terus-menerus di kepala partisi terurut padahal memindahkannya ke DLQ langsung melancarkan event sehat."
     ],
     quiz: {
-      'update-skip-locked-matter': ["Mengapa `FOR UPDATE SKIP LOCKED` penting saat banyak worker relai membaca `outbox_events`?", ["Ia menghapus duplikat otomatis", "Tiap worker relai mengklaim baris tak terkunci secara terpisah tanpa menunggu transaksi worker lain", "Ia melewati WAL PostgreSQL", "Ia mengubah Kafka jadi RabbitMQ"], "`SKIP LOCKED` membagikan batch terpisah ke worker relai paralel tanpa antre row lock."],
-      'advantage-debezium-cdc-offer': ["Apa keunggulan Debezium CDC dibanding SQL polling pada `outbox_events` di 20.000 event/detik?", ["Menghapus perlunya transaksi DB primer", "Mengalirkan perubahan langsung dari Write-Ahead Log Postgres tanpa beban polling `SELECT ... UPDATE` berulang", "Menjamin nol bacaan duplikat tanpa dedup", "Menggantikan semua endpoint HTTP"], "CDC berbasis WAL menghindari query polling di halaman indeks saat QPS tulis tinggi sembari menjaga latency sub-detik."],
+      'update-skip-locked-matter': ["Mengapa `FOR UPDATE SKIP LOCKED` penting saat banyak worker relai membaca `outbox_events`?", ["Ia menghapus duplikat otomatis", "Tiap worker relai mengklaim baris tak terkunci secara terpisah tanpa menunggu transaksi worker lain", "Ia mengisolasi bacaan pada level snapshot Serializable", "Ia menyiarkan tiap baris ke seluruh consumer group"], "`SKIP LOCKED` membagikan batch terpisah ke worker relai paralel tanpa antre row lock."],
+      'advantage-debezium-cdc-offer': ["Apa keunggulan Debezium CDC dibanding SQL polling pada `outbox_events` di 20.000 event/detik?", ["Menghapus perlunya transaksi DB primer", "Mengalirkan perubahan langsung dari Write-Ahead Log Postgres tanpa beban polling `SELECT ... UPDATE` berulang", "Menjamin nol bacaan duplikat tanpa dedup", "Menulis langsung ke snapshot penyimpanan dingin S3"], "CDC berbasis WAL menghindari query polling di halaman indeks saat QPS tulis tinggi sembari menjaga latency sub-detik."],
       'consumer-receives-event-id': ["Saat konsumen menerima `event_id` yang sudah ada di dalam `processed_events`, apa langkahnya?", ["Crash dan kirim pager alert", "Lewati efek samping bisnis lalu kirim ACK (commit offset)", "Masukkan baris kedua ke `dead_letter_events`", "Restart Kafka"], "Event sudah ter-commit sebelumnya, jadi melewati kerja dan meng-commit offset menjaga pengiriman at-least-once tetap idempoten."]
     }
   },
@@ -421,9 +421,9 @@ export const trackId = {
       prompt: "Payment gateway tumbang selama `3` detik selagi `1.000` request API berjalan. Setiap pemanggil mengulang hingga `5` kali memakai backoff deterministik (`1s`, `2s`, `4s`, `8s`, `16s`). Apa yang terjadi saat gateway menyala lagi pada `t = 3.1d`?",
       options: [
         "Trafik pulih lancar pada QPS normal",
-        "Gelombang retry serentak (`1.000+` panggilan bangun di ketukan tepat `1s/2s/4s`) merobohkan ulang gateway yang baru pulih (badai retry)",
-        "Circuit breaker otomatis menaikkan CPU gateway",
-        "Go membuang retry otomatis di dalam TCP"
+        "Gelombang retry serentak melonjak bersamaan dan membebani ulang gateway yang baru pulih",
+        "Exponential backoff menyebar panggilan secara merata sepanjang menit berikutnya",
+        "Request mengantre secara lokal hingga timeout HTTP 5s berakhir"
       ],
       explain: "Backoff deterministik menyatukan ribuan pemanggil ke detik bangun yang sama persis dan melipatgandakan beban (`5×`). Full Jitter, anggaran retry, dan circuit breaker memutus gelombang serentak."
     },
@@ -436,8 +436,8 @@ export const trackId = {
       "Memakai satu `http.Client` global tanpa timeout untuk jalur checkout penting sekaligus pengiriman webhook yang lambat."
     ],
     quiz: {
-      'aws-builders-library-recommend': ["Mengapa AWS Builders Library menyarankan Full Jitter dibanding exponential backoff deterministik?", ["Ia menggandakan throughput maksimum", "Ia menyebar waktu tunggu retry merata di `[0, cap]`, memutus lonjakan gelombang serempak", "Menghapus kebutuhan timeout", "Mengubah 503 menjadi 200"], "Tanpa faktor acak, klien yang gagal bersamaan akan bangun bersamaan dalam gelombang serentak."],
-      'state-circuit-breaker-closed': ["Di Circuit Breaker 3-state (`Closed`, `Open`, `Half-Open`), apa yang berlangsung saat `Half-Open`?", ["Semua request melewati timeout", "Permintaan uji terbatas dijalankan untuk mengetes apakah dependensi pulih sebelum pindah ke `Closed`", "Semua error diabaikan permanen", "Metrik dibuang ke disk"], "Half-Open melepas trafik uji kecil. Sukses menutup breaker lagi, sementara gagal langsung mengulang timer cooldown."],
+      'aws-builders-library-recommend': ["Mengapa AWS Builders Library menyarankan Full Jitter dibanding exponential backoff deterministik?", ["Ia menggandakan throughput maksimum per koneksi", "Ia menyebar waktu tunggu retry merata di `[0, cap]`, memutus lonjakan gelombang serempak", "Menghapus kebutuhan request timeout", "Membatasi retry secara global per region"], "Tanpa faktor acak, klien yang gagal bersamaan akan bangun bersamaan dalam gelombang serentak."],
+      'state-circuit-breaker-closed': ["Di Circuit Breaker 3-state (`Closed`, `Open`, `Half-Open`), apa yang berlangsung saat `Half-Open`?", ["Semua request melewati timeout sementara", "Permintaan uji terbatas dijalankan untuk mengetes apakah dependensi pulih sebelum pindah ke `Closed`", "Request lambat diantrekan tanpa batas sampai pulih", "Request disebar ke region cadangan"], "Half-Open melepas trafik uji kecil. Sukses menutup breaker lagi, sementara gagal langsung mengulang timer cooldown."],
       'pattern-stops-slow-third': ["Pola apa yang menghentikan endpoint webhook pihak ketiga lambat menghabiskan seluruh thread API untuk `/login`?", ["Write-Back Cache", "Bulkhead (pool worker atau semafor konkurensi terpisah per dependensi)", "Geohashing", "Consistent Hashing"], "Memisahkan anggaran konkurensi per dependensi mencegah satu upstream macet menghabiskan jalur request sehat."]
     }
   },
@@ -462,10 +462,10 @@ export const trackId = {
     predict: {
       prompt: "Worker A memegang lock Redis (`TTL = 5d`, `fencing_token = 10`) lalu membeku `8d` saat GC. Pada `t = 5.1d`, Redis melepas lock A dan memberi Worker B `fencing_token = 11` yang menulis `v2`. Pada `t = 8d`, Worker A bangun dan mengirim `v1` lama. Apa yang menghentikan Worker A?",
       options: [
-        "Mengharuskan Worker A mengecek `TTL` Redis sebelum menulis",
-        "Mengharuskan storage menolak tulis apa pun dengan `fencing_token <= lastSeenToken` (`10 <= 11` -> ditolak)",
-        "Memperpanjang lease Worker A ke 30 detik",
-        "Mematikan jeda GC lintas jaringan"
+        "Mengharuskan Worker A mengecek `TTL` Redis tepat sebelum menulis",
+        "Mengharuskan storage menolak tulis dengan `fencing_token <= lastSeenToken`",
+        "Memperpanjang lease TTL Worker A dari 10 detik menjadi 30 detik",
+        "Menjalankan thread perpanjangan lease di latar belakang tiap 500 ms"
       ],
       explain: "Martin Kleppmann membuktikan cek masa lock sebelum I/O menyisakan jendela balap antara pengecekan dan tulis disk. Hanya penolakan token tak-monoton di sisi storage yang menghentikan penulis zombie secara atomik."
     },
@@ -510,8 +510,8 @@ export const trackId = {
       "Menulis log teks polos tanpa W3C `trace_id`, memaksa engineer mencari kecocokan timestamp manual lintas 12 layanan."
     ],
     quiz: {
-      'google-sre-combine-1h': ["Mengapa Google SRE memadukan jendela `1h` dan jendela pendek `5m` pada alert fast-burn?", ["Untuk menggandakan beban CPU", "Supaya gangguan yang sudah pulih menutup alert dalam ~5 menit, menghindari pager berbunyi satu jam penuh", "Karena Prometheus tidak menghitung laju 1h", "Untuk menghapus metrik 500"], "Tanpa jendela pendek, laju bergulir `1h` tetap di atas ambang lama setelah perbaikan tayang."],
-      'high-cardinality-attributes-like': ["Di mana atribut ber-kardinalitas tinggi seperti `order_id` dan `customer_id` sebaiknya disimpan?", ["Label metrik Prometheus", "Field log terstruktur dan atribut span trace OpenTelemetry", "Kode status HTTP", "Catatan DNS TXT"], "Prometheus mengindeks tiap kombinasi label unik di RAM, sedangkan indeks log dan span trace dirancang menampung kardinalitas tinggi."],
+      'google-sre-combine-1h': ["Mengapa Google SRE memadukan jendela `1h` dan jendela pendek `5m` pada alert fast-burn?", ["Untuk mengisolasi lonjakan profiling CPU", "Supaya gangguan yang sudah pulih menutup alert dalam ~5 menit, menghindari pager berbunyi satu jam penuh", "Karena Prometheus tidak menghitung laju 1h", "Untuk mengecualikan error klien 4xx dari burn rate"], "Tanpa jendela pendek, laju bergulir `1h` tetap di atas ambang lama setelah perbaikan tayang."],
+      'high-cardinality-attributes-like': ["Di mana atribut ber-kardinalitas tinggi seperti `order_id` dan `customer_id` sebaiknya disimpan?", ["Label metrik Prometheus", "Field log terstruktur dan atribut span trace OpenTelemetry", "Kode status gRPC", "Header ETag respons HTTP"], "Prometheus mengindeks tiap kombinasi label unik di RAM, sedangkan indeks log dan span trace dirancang menampung kardinalitas tinggi."],
       'standard-http-header-links': ["Header HTTP standar apa yang menyambungkan trace terdistribusi lintas proxy serta layanan Go, C#, atau Node?", ["`X-Custom-Debug`", "`traceparent` (W3C Trace Context)", "`Keep-Alive`", "`ETag`"], "W3C Trace Context (`traceparent`) bekerja lintas Envoy, NGINX, SDK OpenTelemetry, dan gateway cloud."]
     }
   },
@@ -544,7 +544,7 @@ export const trackId = {
     quiz: {
       'livenessprobe-avoid-querying-ext': ["Mengapa `livenessProbe` harus menghindari menembak database eksternal atau API pihak ketiga?", ["HTTP GET tidak didukung Kubernetes", "Jika DB melambat sebentar, Kubernetes me-restart semua pod API sehat dalam loop crash walau prosesnya tidak deadlock", "ReadinessProbe sudah me-restart pod mati", "Liveness memperlambat GC Go"], "Liveness hanya memeriksa apakah proses mengalami deadlock. Gangguan layanan hilir ditangani readiness probe atau circuit breaker."],
       'add-prestop-sleep-10': ["Mengapa menambah `preStop: sleep 10` sebelum container memproses `SIGTERM` selama rolling deploy?", ["Memanaskan cache CPU", "Karena propagasi EndpointSlice dan kube-proxy antar node berlangsung asinkron sehingga paket tetap datang setelah terminasi mulai", "Membersihkan garbage collector Go", "Melewati cek Readiness"], "Jeda drain singkat menampung trafik berjalan sembari load balancer menghapus IP pod yang dimatikan."],
-      'happens-during-node-upgrade': ["Apa yang terjadi saat upgrade node jika Deployment 1 replika memakai `PodDisruptionBudget` bernilai `minAvailable: 1`?", ["Kubernetes menggandakan otomatis", "Drain node terhenti karena mengeluarkan satu-satunya pod melanggar PDB", "HPA menimpa PDB", "Pod berubah menjadi DaemonSet"], "Jalankan minimal 2 replika sebelum memasang `minAvailable: 1` atau `maxUnavailable: 1`, kalau tidak drain node macet."]
+      'happens-during-node-upgrade': ["Apa yang terjadi saat upgrade node jika Deployment 1 replika memakai `PodDisruptionBudget` bernilai `minAvailable: 1`?", ["Kubernetes menambah jumlah replika Deployment otomatis", "Drain node terhenti karena mengeluarkan satu-satunya pod melanggar PDB", "HPA mengesampingkan PDB selama maintenance", "Timer penghentian mematikan pod setelah 30 dtk tanpa menunggu"], "Jalankan minimal 2 replika sebelum memasang `minAvailable: 1` atau `maxUnavailable: 1`, kalau tidak drain node macet."]
     }
   },
 
@@ -574,8 +574,8 @@ export const trackId = {
       "Menganggap pilihan tools bersifat tetap, lalu lupa mengukur ulang bottleneck nyata tiap trafik naik 2× hingga 5×."
     ],
     quiz: {
-      'keep-heavy-bi-reporting': ["Mengapa laporan BI berat (`GROUP BY` 12 bulan faktur) harus dijauhkan dari PostgreSQL primer yang melayani checkout?", ["PostgreSQL tidak punya `GROUP BY`", "Scan analitik panjang menggusur halaman OLTP panas dari buffer RAM dan berebut CPU serta I/O dengan transaksi checkout", "JSON tak bisa menyimpan tanggal", "CDN memblokir query analitik"], "Memindah scan OLAP ke replika atau DB kolumnar (ClickHouse atau BigQuery) melindungi tail latency checkout."],
-      'temporal-durable-workflow-engine': ["Kapan Temporal (atau workflow engine persisten) mengungguli antrean mentah RabbitMQ atau SQS?", ["Untuk resize thumbnail satu langkah", "Ketika saga bisnis berlangsung berjam-jam atau berhari-hari memakai timer, kompensasi, dan replay state deterministik", "Untuk cache gambar di edge CDN", "Untuk menghapus handshake TCP"], "Antrean pas bagi tugas asinkron tunggal, sementara saga panjang ber-timer dan rollback rapuh tanpa workflow engine."],
+      'keep-heavy-bi-reporting': ["Mengapa laporan BI berat (`GROUP BY` 12 bulan faktur) harus dijauhkan dari PostgreSQL primer yang melayani checkout?", ["PostgreSQL memblokir query agregat di mode `READ COMMITTED`", "Scan analitik panjang menggusur halaman OLTP panas dari buffer RAM dan berebut CPU serta I/O dengan transaksi checkout", "Index JSONB memperlambat trigger `INSERT` satu baris", "PgBouncer menolak query `GROUP BY` di atas 100.000 baris"], "Memindah scan OLAP ke replika atau DB kolumnar (ClickHouse atau BigQuery) melindungi tail latency checkout."],
+      'temporal-durable-workflow-engine': ["Kapan Temporal (atau workflow engine persisten) mengungguli antrean mentah RabbitMQ atau SQS?", ["Untuk validasi sinkron sebelum menyimpan keranjang belanja", "Ketika saga bisnis berlangsung berjam-jam atau berhari-hari memakai timer, kompensasi, dan replay state deterministik", "Untuk invalidasi cache memori di bawah 1 milidetik", "Untuk menyebarkan unggahan aset statis ke POP edge"], "Antrean pas bagi tugas asinkron tunggal, sementara saga panjang ber-timer dan rollback rapuh tanpa workflow engine."],
       'database-architecture-matches-ac': ["Arsitektur database apa yang cocok untuk dompet finansial ACID bertrafik puncak `3.000 QPS` dengan tim kecil?", ["Cluster Cassandra 64-shard", "PostgreSQL primer + replika sync/async + PgBouncer + rate limit Redis", "Ledger utama Elasticsearch", "Map di memori saja"], "PostgreSQL menangani transaksi ACID pada 3.000 QPS dengan beban operasional jauh lebih ringan dibanding sharding NoSQL."]
     }
   }

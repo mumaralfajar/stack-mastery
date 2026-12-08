@@ -4,7 +4,7 @@
 import { recordLastLesson } from '../lib/break/pomodoro.ts';
 import { md } from '../lib/dom.ts';
 import { getLang, registerUiDict, t as T } from '../lib/i18n.ts';
-import { quizItem } from '../lib/ui.ts';
+import { quizItem, shuffle } from '../lib/ui.ts';
 import { recordCardMiss } from '../lib/srs.ts';
 import { cardKey, S, day, notifyStateChange, peek, save, st, touch } from '../lib/state.ts';
 import type { QuizItem } from '../lib/types.ts';
@@ -161,7 +161,12 @@ if (root && data) {
   if (predictCard && data.predict) {
     const p = data.predict;
     const pfb = predictCard.querySelector<HTMLElement>('.fb');
-    const pBtns = [...predictCard.querySelectorAll<HTMLButtonElement>('[data-opt]')];
+    const rawBtns = [...predictCard.querySelectorAll<HTMLButtonElement>('[data-opt]')];
+    const optsWrap = predictCard.querySelector<HTMLElement>('.opts');
+    const pBtns = optsWrap && rawBtns.length > 1 ? shuffle(rawBtns) : rawBtns;
+    if (optsWrap && pBtns.length > 1) {
+      for (const b of pBtns) optsWrap.appendChild(b);
+    }
     let picked = !!s0.pred;
     const reveal = (): void => {
       // Unblur directly so reloads never depend on CodeTabs sibling module init order.
@@ -173,9 +178,9 @@ if (root && data) {
       document.dispatchEvent(new CustomEvent('codetabs:hints', { detail: { hidden: false } }));
     };
     if (picked) {
-      for (const [j, b] of pBtns.entries()) {
+      for (const b of pBtns) {
         b.disabled = true;
-        if (j === p.answer) b.classList.add('right');
+        if (Number(b.dataset.opt) === p.answer) b.classList.add('right');
       }
       if (pfb) {
         pfb.className = 'fb good';
@@ -183,15 +188,16 @@ if (root && data) {
       }
       reveal();
     }
-    for (const [oi, btn] of pBtns.entries()) {
+    for (const btn of pBtns) {
+      const oi = Number(btn.dataset.opt);
       btn.addEventListener('click', () => {
         if (picked) return;
         picked = true;
         st(k).pred = true;
         save();
-        for (const [j, b] of pBtns.entries()) {
+        for (const b of pBtns) {
           b.disabled = true;
-          if (j === p.answer) b.classList.add('right');
+          if (Number(b.dataset.opt) === p.answer) b.classList.add('right');
         }
         if (oi !== p.answer) btn.classList.add('wrong');
         if (pfb) {

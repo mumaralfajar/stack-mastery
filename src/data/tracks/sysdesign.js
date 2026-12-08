@@ -1080,8 +1080,8 @@ WHERE o.tenant_id = 42 AND o.order_id = 900123;
       predict: {
         prompt: "A 4-node cache cluster routes keys by `fnv32(key) % N`. At peak traffic, you add Node 4 (`N` changes `4 -> 5`) across `10,000` hot keys. Roughly how many keys immediately move to a new node (cache misses)?",
         options: [
-          "~2,000 keys (20%, matching `1/5` of keys)",
-          "~8,000 keys (~80%), causing a massive cache stampede against the DB",
+          "~2,000 keys (~20%)",
+          "~8,000 keys (~80%)",
           "Exactly 2,500 keys (25%)",
           "0 keys until old TTLs expire"
         ],
@@ -1202,8 +1202,8 @@ func main() {
         'Expecting consistent hashing alone to protect against hot keys. A viral key still hashes to one replica unless paired with L1 cache or bounded loads.'
       ],
       quiz: [
-        { id: 'dynamodb-cassandra-redis-proxies', q: "Why do DynamoDB, Cassandra, and Redis proxies assign 100 to 200 virtual nodes per physical host?", a: ["To multiply RAM capacity", "To reduce partition skew and spread crash failovers evenly across remaining hosts", "To avoid hashing keys", "To guarantee strong linearizability"], c: 1, why: "Many vnodes turn random ring spacing into even fractions and stop the next clockwise neighbor from absorbing 100% of a dead host's load." },
-        { id: 'bounded-loads-capacity-factor', q: "What does `bounded loads` (capacity factor `c ≈ 1.25`) change during a hot-key spike?", a: ["Disables virtual nodes", "Spills excess requests beyond `cap` to the next distinct physical server clockwise", "Deletes cold keys permanently", "Forces TCP retries"], c: 1, why: "Bounded-load consistent hashing caps every host at `1.25×` average load while keeping locality on normal traffic." },
+        { id: 'dynamodb-cassandra-redis-proxies', q: "Why do DynamoDB, Cassandra, and Redis proxies assign 100 to 200 virtual nodes per physical host?", a: ["To compress hot key payloads across replicas", "To reduce partition skew and spread crash failovers evenly across remaining hosts", "To bypass MurmurHash3 key normalization", "To guarantee strong linearizability across racks"], c: 1, why: "Many vnodes turn random ring spacing into even fractions and stop the next clockwise neighbor from absorbing 100% of a dead host's load." },
+        { id: 'bounded-loads-capacity-factor', q: "What does `bounded loads` (capacity factor `c ≈ 1.25`) change during a hot-key spike?", a: ["Pins that hot partition permanently to the leader", "Spills excess requests beyond `cap` to the next distinct physical server clockwise", "Evicts matching entries on every write", "Rejects requests immediately with HTTP 429"], c: 1, why: "Bounded-load consistent hashing caps every host at `1.25×` average load while keeping locality on normal traffic." },
         { id: '10-node-consistent-hash', q: "In a 10-node consistent hash ring with balanced vnodes, about what fraction of keys move when 1 new node joins?", a: ["~90%", "~50%", "~9–10% (`1 / 11`)", "0%"], c: 2, why: "Only keys inside segments claimed by the 11th node move (`1 / (N + 1)`)." }
       ]
     },
@@ -1314,8 +1314,8 @@ CREATE TABLE dead_letter_events (
         'Retrying a corrupt message forever at the head of an ordered partition when routing it to a DLQ would unblock healthy events.'
       ],
       quiz: [
-        { id: 'update-skip-locked-matter', q: "Why does `FOR UPDATE SKIP LOCKED` matter when polling `outbox_events` across multiple relay workers?", a: ["It drops duplicates automatically", "Each relay worker claims distinct unlocked rows without waiting behind another worker's transaction", "It bypasses PostgreSQL WAL", "It turns Kafka into RabbitMQ"], c: 1, why: "`SKIP LOCKED` hands disjoint batches to concurrent relay workers without serializing on row locks." },
-        { id: 'advantage-debezium-cdc-offer', q: "What advantage does Debezium CDC offer over SQL polling on `outbox_events` at 20,000 events/sec?", a: ["Eliminates need for any primary DB transaction", "Streams changes directly from the Postgres Write-Ahead Log without repeated `SELECT ... UPDATE` polling load", "Guarantees zero duplicate consumer reads without dedup", "Replaces all HTTP endpoints"], c: 1, why: "WAL-based CDC skips polling queries across index pages under heavy write QPS while keeping sub-second publish latency." },
+        { id: 'update-skip-locked-matter', q: "Why does `FOR UPDATE SKIP LOCKED` matter when polling `outbox_events` across multiple relay workers?", a: ["It drops duplicates automatically", "Each relay worker claims distinct unlocked rows without waiting behind another worker's transaction", "It isolates reads at Serializable snapshot level", "It broadcasts each row to every consumer group"], c: 1, why: "`SKIP LOCKED` hands disjoint batches to concurrent relay workers without serializing on row locks." },
+        { id: 'advantage-debezium-cdc-offer', q: "What advantage does Debezium CDC offer over SQL polling on `outbox_events` at 20,000 events/sec?", a: ["Eliminates need for any primary DB transaction", "Streams changes directly from the Postgres Write-Ahead Log without repeated `SELECT ... UPDATE` polling load", "Guarantees zero duplicate consumer reads without dedup", "Writes directly into S3 cold storage snapshots"], c: 1, why: "WAL-based CDC skips polling queries across index pages under heavy write QPS while keeping sub-second publish latency." },
         { id: 'consumer-receives-event-id', q: "When a consumer receives an `event_id` already inside `processed_events`, what should it do?", a: ["Crash and trigger a pager alert", "Skip the business side effect and acknowledge (commit offset)", "Insert a second row into `dead_letter_events`", "Restart Kafka"], c: 1, why: "The event already committed earlier, so skipping work and committing the offset keeps at-least-once delivery idempotent." }
       ]
     },
@@ -1344,9 +1344,9 @@ CREATE TABLE dead_letter_events (
         prompt: "Your payment gateway drops for `3` seconds while `1,000` API requests are active. Each caller retries up to `5` times using deterministic backoff (`1s`, `2s`, `4s`, `8s`, `16s`). What happens when the gateway restarts at `t = 3.1s`?",
         options: [
           "Traffic resumes smoothly at baseline QPS",
-          "Synchronized retry waves (`1,000+` calls firing on exact `1s/2s/4s` ticks) crush the recovering gateway again (retry storm)",
-          "The circuit breaker automatically upgrades gateway CPU",
-          "Go drops retries automatically inside TCP"
+          "Synchronized retry waves spike together and overload the recovering gateway",
+          "Exponential backoff spreads calls evenly across the next minute",
+          "Requests queue locally until their 5s HTTP timeouts expire quietly"
         ],
         answer: 1,
         explain: "Deterministic backoff aligns thousands of callers onto identical wake-up spikes, multiplying peak load (`5×`). Full Jitter, retry budgets, and circuit breakers break up synchronized waves."
@@ -1497,8 +1497,8 @@ func main() {
         'Sharing one global `http.Client` without timeouts across critical checkout calls and slow webhook deliveries.'
       ],
       quiz: [
-        { id: 'aws-builders-library-recommend', q: "Why does the AWS Builders Library recommend Full Jitter over deterministic exponential backoff?", a: ["It doubles max throughput", "It spreads retry timestamps uniformly across `[0, cap]`, breaking synchronized herd spikes", "It removes the need for timeouts", "It converts 503 into 200"], c: 1, why: "Without randomness, clients failing together retry together in lockstep waves." },
-        { id: 'state-circuit-breaker-closed', q: "In a 3-state Circuit Breaker (`Closed`, `Open`, `Half-Open`), what happens inside `Half-Open`?", a: ["All requests bypass timeouts", "Limited probe requests run to test if the dependency recovered before switching to `Closed`", "Failures are permanently ignored", "Metrics flush to disk"], c: 1, why: "Half-Open sends small canary traffic. Success closes the breaker, while failure restarts the cooldown timer." },
+        { id: 'aws-builders-library-recommend', q: "Why does the AWS Builders Library recommend Full Jitter over deterministic exponential backoff?", a: ["It doubles max throughput per connection", "It spreads retry timestamps uniformly across `[0, cap]`, breaking synchronized herd spikes", "It removes the need for request timeouts", "It caps retries globally per region"], c: 1, why: "Without randomness, clients failing together retry together in lockstep waves." },
+        { id: 'state-circuit-breaker-closed', q: "In a 3-state Circuit Breaker (`Closed`, `Open`, `Half-Open`), what happens inside `Half-Open`?", a: ["All requests bypass timeouts temporarily", "Limited probe requests run to test if the dependency recovered before switching to `Closed`", "Slow calls queue indefinitely until recovery", "Requests fan out across backup regions"], c: 1, why: "Half-Open sends small canary traffic. Success closes the breaker, while failure restarts the cooldown timer." },
         { id: 'pattern-stops-slow-third', q: "Which pattern stops a slow third-party webhook endpoint from consuming all API threads needed by `/login`?", a: ["Write-Back Cache", "Bulkhead (separate worker pools or concurrency semaphores per dependency)", "Geohashing", "Consistent Hashing"], c: 1, why: "Isolating concurrency budgets per dependency stops one stalling upstream from starving healthy routes." }
       ]
     },
@@ -1527,10 +1527,10 @@ func main() {
       predict: {
         prompt: "Worker A holds a Redis lock (`TTL = 5s`, `fencing_token = 10`) and freezes for `8s` during GC. At `t = 5.1s`, Redis expires A's lock and grants Worker B `fencing_token = 11`, who writes `v2`. At `t = 8s`, Worker A wakes up and tries writing stale `v1`. What stops Worker A?",
         options: [
-          "Requiring Worker A to call `TTL` in Redis before writing",
-          "Requiring storage to reject any write whose `fencing_token <= lastSeenToken` (`10 <= 11` -> rejected)",
-          "Extending Worker A's lease to 30 seconds",
-          "Turning off GC pauses across the network"
+          "Requiring Worker A to check Redis `TTL` right before writing",
+          "Requiring storage to reject any write with `fencing_token <= lastSeenToken`",
+          "Extending Worker A's lease TTL from 10s to 30s",
+          "Scheduling a background lease-renewal thread every 500 ms"
         ],
         answer: 1,
         explain: "Martin Kleppmann showed that checking a lock timer before I/O leaves a race window between the check and the disk write. Only storage rejecting non-monotonic tokens stops zombie writers atomically."
@@ -1778,8 +1778,8 @@ groups:
         'Writing plain-text logs without a W3C `trace_id`, forcing engineers to grep timestamps across 12 services.'
       ],
       quiz: [
-        { id: 'google-sre-combine-1h', q: "Why does Google SRE combine a `1h` window and a `5m` short window in a fast-burn page alert?", a: ["To double CPU usage", "So a fixed outage clears the alert within ~5 minutes, avoiding a full-hour page", "Because Prometheus cannot compute 1h rates", "To drop 500 metrics"], c: 1, why: "Without the short window, the `1h` rolling rate stays above threshold long after a fix ships." },
-        { id: 'high-cardinality-attributes-like', q: "Where should high-cardinality attributes like `order_id` and `customer_id` live?", a: ["Prometheus metric labels", "Structured log fields and OpenTelemetry trace span attributes", "HTTP status codes", "DNS TXT records"], c: 1, why: "Prometheus indexes every unique label combination in RAM, while log indexes and trace spans store high-cardinality attributes well." },
+        { id: 'google-sre-combine-1h', q: "Why does Google SRE combine a `1h` window and a `5m` short window in a fast-burn page alert?", a: ["It isolates CPU profiling spikes", "So a fixed outage clears the alert within ~5 minutes, avoiding a full-hour page", "Because Prometheus cannot compute 1h rates", "To suppress 4xx client errors from burn rates"], c: 1, why: "Without the short window, the `1h` rolling rate stays above threshold long after a fix ships." },
+        { id: 'high-cardinality-attributes-like', q: "Where should high-cardinality attributes like `order_id` and `customer_id` live?", a: ["Prometheus metric labels", "Structured log fields and OpenTelemetry trace span attributes", "gRPC status codes", "HTTP response ETag headers"], c: 1, why: "Prometheus indexes every unique label combination in RAM, while log indexes and trace spans store high-cardinality attributes well." },
         { id: 'standard-http-header-links', q: "Which standard HTTP header links distributed traces across proxies and Go, C#, or Node services?", a: ["`X-Custom-Debug`", "`traceparent` (W3C Trace Context)", "`Keep-Alive`", "`ETag`"], c: 1, why: "W3C Trace Context (`traceparent`) works across Envoy, NGINX, OpenTelemetry SDKs, and cloud gateways." }
       ]
     },
@@ -1896,7 +1896,7 @@ spec:
       quiz: [
         { id: 'livenessprobe-avoid-querying-ext', q: "Why should `livenessProbe` avoid querying an external database or third-party API?", a: ["HTTP GET is unsupported on Kubernetes", "If the DB stalls briefly, Kubernetes restarts every healthy API pod in a crash loop even though the processes aren't deadlocked", "ReadinessProbe already restarts dead pods", "Liveness slows down Go GC"], c: 1, why: "Liveness checks only whether the process is deadlocked. Downstream hiccups belong in readiness probes or circuit breakers." },
         { id: 'add-prestop-sleep-10', q: "Why add `preStop: sleep 10` before a container acts on `SIGTERM` during a rolling deploy?", a: ["To warm CPU caches", "Because EndpointSlice and kube-proxy propagation across cluster nodes is asynchronous, so packets can arrive after termination starts", "To flush Go garbage collector", "To skip Readiness checks"], c: 1, why: "A short drain window handles in-flight traffic while load balancers drop the terminating pod IP." },
-        { id: 'happens-during-node-upgrade', q: "What happens during a node upgrade if a 1-replica Deployment has `PodDisruptionBudget` set to `minAvailable: 1`?", a: ["Kubernetes doubles it automatically", "Node drain blocks because evicting the sole pod breaks the PDB", "HPA overrides the PDB", "The pod turns into a DaemonSet"], c: 1, why: "Run at least 2 replicas before adding `minAvailable: 1` or `maxUnavailable: 1`, or node drains will stall." }
+        { id: 'happens-during-node-upgrade', q: "What happens during a node upgrade if a 1-replica Deployment has `PodDisruptionBudget` set to `minAvailable: 1`?", a: ["Kubernetes scales the Deployment replica count automatically", "Node drain blocks because evicting the sole pod breaks the PDB", "HPA overrides the PDB during maintenance", "The eviction timer kills the pod after 30s without blocking"], c: 1, why: "Run at least 2 replicas before adding `minAvailable: 1` or `maxUnavailable: 1`, or node drains will stall." }
       ]
     },
     {
@@ -1999,8 +1999,8 @@ func main() {
         'Treating tool choices as permanent. Re-measure real bottlenecks after every 2× to 5× traffic jump.'
       ],
       quiz: [
-        { id: 'keep-heavy-bi-reporting', q: "Why keep heavy BI reporting (`GROUP BY` across 12 months of invoices) off your customer-facing PostgreSQL primary?", a: ["PostgreSQL lacks SQL `GROUP BY`", "Long analytical scans evict hot OLTP buffer pages and fight checkout queries for CPU and I/O", "JSON cannot store dates", "CDNs block analytical queries"], c: 1, why: "Moving heavy OLAP scans onto replicas or columnar stores (ClickHouse or BigQuery) protects checkout tail latency." },
-        { id: 'temporal-durable-workflow-engine', q: "When does Temporal (or a durable workflow engine) beat raw RabbitMQ or SQS queues?", a: ["For simple 1-step thumbnail resizing", "When multi-step sagas span hours or days with timers, compensating actions, and deterministic state replay", "To cache images at the CDN edge", "To eliminate TCP handshakes"], c: 1, why: "Queues fit single async tasks, while multi-step sagas with timers and rollbacks turn into fragile ad-hoc state machines without a workflow engine." },
+        { id: 'keep-heavy-bi-reporting', q: "Why keep heavy BI reporting (`GROUP BY` across 12 months of invoices) off your customer-facing PostgreSQL primary?", a: ["PostgreSQL blocks aggregate queries under `READ COMMITTED`", "Long analytical scans evict hot OLTP buffer pages and fight checkout queries for CPU and I/O", "JSONB indexing slows down single-row `INSERT` triggers", "PgBouncer rejects `GROUP BY` over 100,000 rows"], c: 1, why: "Moving heavy OLAP scans onto replicas or columnar stores (ClickHouse or BigQuery) protects checkout tail latency." },
+        { id: 'temporal-durable-workflow-engine', q: "When does Temporal (or a durable workflow engine) beat raw RabbitMQ or SQS queues?", a: ["For synchronous request validation before persisting a cart", "When multi-step sagas span hours or days with timers, compensating actions, and deterministic state replay", "For sub-millisecond in-memory cache invalidation", "To fan out static asset uploads across edge POPs"], c: 1, why: "Queues fit single async tasks, while multi-step sagas with timers and rollbacks turn into fragile ad-hoc state machines without a workflow engine." },
         { id: 'database-architecture-matches-ac', q: "Which database architecture matches an ACID financial wallet at `3,000 QPS` peak traffic with a small team?", a: ["64-shard Cassandra cluster", "PostgreSQL primary + sync/async replica + PgBouncer + Redis rate limits", "Elasticsearch primary ledger", "In-memory map only"], c: 1, why: "PostgreSQL handles ACID transactions at 3,000 QPS with much lower operational burden than distributed NoSQL sharding." }
       ]
     }

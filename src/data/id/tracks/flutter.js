@@ -158,11 +158,7 @@ export const trackId = {
   async: {
     predict: {
       prompt: "Di `main()`, kamu menjalankan `print(\"1\")`, `Timer.run(() => print(\"4\"))`, `scheduleMicrotask(() => print(\"3\"))`, lalu `print(\"2\")`. Apa urutan yang tercetak?",
-      options: [
-        "`1, 4, 3, 2`",
-        "`1, 2, 3, 4` (sinkron selesai, lalu antrean microtask dikuras sebelum event)",
-        "`1, 2, 4, 3` (timer berjalan lebih dulu dari microtask)",
-      ],
+      options: ["`1, 4, 3, 2`", "`1, 2, 3, 4`", "`1, 2, 4, 3`"],
       answer: 1,
       explain: "Event loop satu thread milik Dart menyelesaikan kode sinkron (`1`, `2`), menguras seluruh antrean microtask (`3`), barulah mengambil event berikutnya dari event queue (`4`).",
     },

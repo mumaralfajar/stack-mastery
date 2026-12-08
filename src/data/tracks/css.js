@@ -81,9 +81,9 @@ export const track = {
       predict: {
         prompt: "An element `<a id=\"buy\" class=\"btn primary\">` matches `.btn.primary { color: green }`, `#buy { color: red }`, and `:where(#buy) { color: purple }` in that order. What color renders?",
         options: [
-          "`purple` because `:where(#buy)` comes last in the stylesheet",
-          "`red` because `#buy` has specificity `(1,0,0)` while `:where(#buy)` contributes `(0,0,0)`",
-          "`green` because `.btn.primary` matches two classes",
+          "`purple` (`:where(#buy)` appears last in the stylesheet)",
+          "`red` (`#buy` outweighs `.btn.primary` and `:where(#buy)`)",
+          "`green` (`.btn.primary` matches two classes)",
         ],
         answer: 1,
         explain: "`#buy` scores `(1,0,0)`, beating `.btn.primary` `(0,2,0)`. Even though `:where(#buy)` appears last, `:where()` always has `(0,0,0)` specificity so it cannot override `#buy`.",
@@ -151,7 +151,7 @@ body { font-family: system-ui, sans-serif; color: #1b2030; }
         prompt: "An `<h2>` with `margin-bottom: 24px` sits directly above a `<p>` with `margin-top: 32px` inside a plain `<div>`, then you switch the parent to `display: flex; flex-direction: column`. What is the vertical gap before vs after?",
         options: [
           "`56px` in both layouts",
-          "`32px` in the block `<div>` (margins collapse), then `56px` in the flex column (flex margins never collapse)",
+          "`32px` in the block `<div>`, then `56px` in the flex column",
           "`24px` in the block `<div>`, then `32px` in the flex column",
         ],
         answer: 1,

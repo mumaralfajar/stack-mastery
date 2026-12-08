@@ -157,7 +157,7 @@ Console.WriteLine(HasDuplicateFast(data));         // False, in milliseconds; th
       ],
       predict: {
         prompt: 'In C# (`double`), JavaScript (`number`), or Dart (`double`), what does `0.1 + 0.2 === 0.3` evaluate to?',
-        options: ['`true` (`0.3` exact)', '`false` (equals `0.30000000000000004` in binary IEEE-754)', 'Throws an overflow warning'],
+        options: ['`true`', '`false`', 'Runtime precision overflow error'],
         answer: 1,
         explain: "`1/10` and `1/5` don't terminate in base-2 binary fractions (`0.000110011...`), so binary floats round both inputs slightly. Use `decimal` or integer cents for money."
       },
@@ -708,7 +708,7 @@ Console.WriteLine(Lcs("kitten", "sitting"));    // 4 ("ittn")
       quiz: [
         { id: 'two-properties-make-problem', q: "Which two properties make a problem suitable for dynamic programming?", a: ["Sorted input and unique values", "Overlapping subproblems and optimal substructure", "A recursive solution and small input", "A greedy solution that fails"], c: 1, why: "Repeated subproblems make caching pay off, while optimal substructure makes combining cached answers valid." },
         { id: 'first-step-designing-dp', q: "What is the first step in designing a DP solution?", a: ["Optimise space", "Define precisely what the state means", "Write the nested loops", "Write the memo dictionary"], c: 1, why: "Without a clear state definition, you can't write or verify the recurrence." },
-        { id: 'greedy-algorithm-safe-use', q: "When is a greedy algorithm safe to use?", a: ["Whenever it is faster than DP", "When you can argue the locally best choice never blocks the best overall answer", "Whenever the input is sorted", "Never in interviews"], c: 1, why: "Greedy needs proof that it stays optimal. Without one, a single counter-example sends you back to DP." }
+        { id: 'greedy-algorithm-safe-use', q: "When is a greedy algorithm safe to use?", a: ["Whenever it is faster than DP", "When you can argue the locally best choice never blocks the best overall answer", "Whenever the input is sorted", "Whenever all weights or values are positive"], c: 1, why: "Greedy needs proof that it stays optimal. Without one, a single counter-example sends you back to DP." }
       ]
     },
     {

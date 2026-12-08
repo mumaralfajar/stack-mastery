@@ -217,7 +217,7 @@ export class Catalog {
       id: 'signals', title: 'Reactive state: signal, computed, linkedSignal and effect', level: 0, mins: 40, viz: 'ngsignals',
       predict: {
         prompt: 'Suppose `qty` is `0` and `discount = computed(() => qty() > 0 && hasCoupon() ? 15 : 0)`. If you call `hasCoupon.set(true)` while `qty()` stays `0`, how many times does `discount()` re-run?',
-        options: ['1 time (recalculates to 0)', '0 times (`hasCoupon` is not tracked while short-circuited)', 'Throws an error on untracked read'],
+        options: ['1 time (recalculates discount)', '0 times (skips recalculation)', 'Throws an untracked-read error'],
         answer: 1,
         explain: 'Signal dependency tracking updates on each evaluation. Because `qty() > 0` was `false`, `&&` stopped before reading `hasCoupon()`, so changing `hasCoupon` skips recomputation until `qty` turns positive.'
       },
@@ -681,8 +681,8 @@ export class ProductForm {
         prompt: "A `40 ms` request runs on triggers `\"first\"` at `t = 0 ms` and `\"second\"` at `t = 10 ms`. What does `triggers$.pipe(switchMap(req))` emit vs `triggers$.pipe(exhaustMap(req))`?",
         options: [
           "Both emit `[\"first\", \"second\"]`",
-          "`switchMap` emits only `[\"second\"]` (cancels `\"first\"`), while `exhaustMap` emits only `[\"first\"]` (ignores `\"second\"`)",
-          "`switchMap` emits `[\"first\"]`, while `exhaustMap` emits `[\"second\"]`",
+          "`switchMap` emits only `[\"second\"]`, while `exhaustMap` emits only `[\"first\"]`",
+          "`switchMap` emits only `[\"first\"]`, while `exhaustMap` emits only `[\"second\"]`",
         ],
         answer: 1,
         explain: "`switchMap` unsubscribes from the in-flight `\"first\"` observable when `\"second\"` arrives, so only `\"second\"` completes. `exhaustMap` drops `\"second\"` while `\"first\"` is still busy, so only `\"first\"` emits.",
@@ -1017,7 +1017,7 @@ export const protectedRoutes: Routes = [
         "Running slow uncached queries inside a `ResolveFn` with no loading indicator, making navigation feel broken."
       ],
       quiz: [
-        { id: 'asp-net-core-verify', q: "Why must ASP.NET Core verify permissions even when Angular guards `/admin` with `canActivate`?", a: ["Angular guards don't work on iOS", "Browser code runs on the user's machine and can be bypassed, so only the backend enforces security", "Guards run only during `ng build`", "Tokens expire inside `<router-outlet>`"], c: 1, why: "Guards streamline navigation for honest users; server checks stop direct API abuse." },
+        { id: 'asp-net-core-verify', q: "Why must ASP.NET Core verify permissions even when Angular guards `/admin` with `canActivate`?", a: ["Angular guards cannot run async HTTP checks", "Browser code runs on the user's machine and can be bypassed, so only the backend enforces security", "Guards only run once at app startup", "Tokens expire before SSR hydration finishes"], c: 1, why: "Guards streamline navigation for honest users; server checks stop direct API abuse." },
         { id: 'canmatch-returning-false-differ', q: "How does `canMatch` returning `false` differ from `canActivate` returning `false`?", a: ["`canMatch` throws an immediate 404 error", "`canMatch` skips that route entry so the router can test a later route with the same path", "`canMatch` disables lazy chunks", "There is no difference"], c: 1, why: "`canMatch` lets two routes share `/home` (such as an admin dashboard and a customer dashboard)." },
         { id: 'inside-boundary-error-block', q: "Inside an `@boundary { ... } @error { ... }` block, what does calling `$reset()` do?", a: ["Reloads the entire browser tab", "Clears the caught error and re-renders the `@boundary` block", "Resets every service singleton", "Calls `Router.navigate(['/'])`"], c: 1, why: "`$reset()` clears the boundary once you fix the underlying state." }
       ]
