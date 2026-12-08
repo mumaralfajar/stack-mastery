@@ -573,7 +573,7 @@ export const trackId = {
         'Taruh pengukuran ukuran DOM dan update scroll di `afterRenderEffect({ earlyRead, write })` ketimbang `effect()`, karena callback efek berjalan sebelum DOM dicetak dan memicu hitung ulang layout berlebih.',
         'Periksa bagian lambat di **Angular DevTools** (flamegraph dan highlight change detection) sebelum mengoptimasi, dan virtualisasikan tabel panjang memakai **`@angular/cdk/scrolling`**.'
       ],
-      practice: 'Buka **Penjelajah change detection** di atas lalu klik `Card B` pada mode `Eager (Zone.js)`, `OnPush`, dan `Zoneless + Signal`. Nyalakan `Update shared CartSignal`, klik `Card B` lagi, dan jelaskan mengapa hanya di mode `Zoneless + Signal` komponen `App` serta `ProductList` tetap dilewati.',
+      practice: 'Buka **Penjelajah change detection** di atas lalu klik `Card B` pada mode `Eager (Zone.js)`, `OnPush`, dan `Zoneless + Signal`. Klik `Update CartSignal`, klik `Card B` lagi, dan jelaskan mengapa hanya di mode `Zoneless + Signal` komponen `App` serta `ProductList` tetap dilewati.',
       teach: 'Jelaskan bagaimana Signal memperbarui hanya `CartBadge` dan `Card B` tanpa Zone.js menyapu dari `App`, dan mengapa `items.push()` membuat `OnPush` tidak mendeteksi perubahan input.',
       analogy: 'Zone.js versi lama seperti satpam hotel yang mengecek setiap kamar lantai demi lantai setiap kali satu tamu memencet bel. `OnPush` bersama Signal seperti interkom langsung: hanya kamar yang belnya berbunyi yang menyala.',
       pitfalls: [

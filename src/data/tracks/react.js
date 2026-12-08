@@ -1,7 +1,7 @@
 // @ts-check
 export const track = {
   id: 'react', name: 'TypeScript + React', lang: 'tsx',
-  tagline: 'The frontend: modern JavaScript, the type system, components, state and architecture.',
+  tagline: 'Frontend apps with modern JavaScript, TypeScript, components, state, and architecture.',
   verifiedAgainst: 'TypeScript 6 / React 19.1',
   verifiedDate: '2026-11-26',
   lessons: [

@@ -2,7 +2,7 @@
 // Bahasa Indonesia — track ASP.NET Core. Contoh kode tetap memakai versi aslinya.
 export const trackId = {
   id: 'aspnet',
-  tagline: 'Backend-nya: HTTP, API, dependency injection, EF Core, security, dan production.',
+  tagline: 'Layanan backend ASP.NET Core: HTTP, API, dependency injection, EF Core, security, dan production.',
   lessons: {
   http: {
     terms: [

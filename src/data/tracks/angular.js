@@ -1184,7 +1184,7 @@ export class CatalogView {
   }
 }
 `,
-      practice: "Open the **Change detection explorer** above and click `Card B` in `Eager (Zone.js)`, `OnPush`, and `Zoneless + Signal`. Turn on `Update shared CartSignal`, click `Card B` again, and explain why `App` and `ProductList` stay untouched only in `Zoneless + Signal` mode.",
+      practice: "Open the **Change detection explorer** above and click `Card B` in `Eager (Zone.js)`, `OnPush`, and `Zoneless + Signal`. Click `Update CartSignal` (keeping shared subscribers shown), click `Card B` again, and explain why `App` and `ProductList` stay untouched only in `Zoneless + Signal` mode.",
       teach: "Explain how Signals refresh just `CartBadge` and `Card B` without Zone.js walking from `App`, and why `items.push()` skips updates on `OnPush` inputs.",
       analogy: "Legacy Zone.js is a night guard checking every hotel room floor by floor whenever one guest rings a bell. `OnPush` with Signals is a direct intercom: only the room whose wire buzzed lights up.",
       pitfalls: [

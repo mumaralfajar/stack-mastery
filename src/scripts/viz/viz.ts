@@ -349,7 +349,7 @@ import { VIZ } from './registry.ts';
   // ---------- Full stack: request journey ----------
   VIZ.journey = {
     title: 'One click through the whole stack', track: 'aspnet', trackName: 'Full stack',
-    desc: 'Follow “Add product” from the button in React to a row in SQL and back. Every lesson in this program lives at one of these hops.',
+    desc: 'Follow “Add product” from the button in React to a row in SQL and back. Each hop shows how a request crosses a React, ASP.NET Core, EF Core, and SQL stack.',
     mount(el) {
       const steps: [string, string, string][] = [
         ['react', 'React', 'The user clicks Add. The onClick handler runs and calls the mutation with { name, price }.'],
