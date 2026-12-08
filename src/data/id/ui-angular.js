@@ -27,7 +27,7 @@ const dict = {
 
   'Change detection explorer': 'Penjelajah change detection',
   'Click a component to trigger an update. Compare legacy Eager (Zone.js), OnPush, and Zoneless + Signals.': 'Klik sebuah component untuk memicu pembaruan. Bandingkan mode lama Eager (Zone.js), OnPush, dan Zoneless + Signals.',
-  'Show shared CartSignal subscribers (Card B & CartBadge)': 'Tampilkan pelanggan CartSignal bersama (Card B & CartBadge)',
+  'Show shared CartSignal subscribers (Card B & CartBadge)': 'Tampilkan subscriber CartSignal bersama (Card B & CartBadge)',
   'Update CartSignal': 'Perbarui CartSignal',
   'Eager (Zone.js)': 'Eager (Zone.js)',
   'OnPush': 'OnPush',
@@ -35,7 +35,7 @@ const dict = {
   'checks:': 'cek:',
   'checked': 'diperiksa',
   'Eager (Zone.js): event in {name} checked all {n} components from the root down.': 'Eager (Zone.js): event di {name} memeriksa seluruh {n} component dari root ke bawah.',
-  'OnPush: checked {n} view(s) along the ancestor path and skipped {s} other views.': 'OnPush: memeriksa {n} view di jalur leluhur dan melewati {s} view lain.',
+  'OnPush: checked {n} view(s) along the ancestor path and skipped {s} other views.': 'OnPush: memeriksa {n} view di jalur parent dan melewati {s} view lain.',
   'Zoneless + Signal: refreshed only {n} view(s) reading the changed signal ({list}), skipping {s} other views.': 'Zoneless + Signal: hanya memperbarui {n} view yang membaca signal berubah ({list}), tanpa menyentuh {s} view lain.',
   'App contains Header, ProductList and CartBadge. ProductList contains the three product cards.': 'App berisi Header, ProductList, dan CartBadge. ProductList berisi tiga kartu produk.',
 

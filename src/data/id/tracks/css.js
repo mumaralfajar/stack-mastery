@@ -53,7 +53,7 @@ export const trackId = {
       ['Inheritance (pewarisan)', 'Properti teks (`color`, `font`) menurun ke elemen anak sampai ditimpa, sedangkan properti kotak (`border`, `padding`) diam di tempat.']
     ],
     title: 'Selector, cascade, dan specificity',
-    why: "Tiap kali sebuah rule CSS terasa tak mempan, biasanya ada rule lain yang diutamakan. Cascade mengikuti aturan penentu yang pasti, dan sekali kamu menghafal urutannya, styling jadi gak bikin bingung lagi.",
+    why: "Tiap kali sebuah rule CSS terasa tak mempan, biasanya ada rule lain yang diutamakan. Cascade mengikuti aturan penentu yang pasti, dan sekali kamu menghafal urutannya, styling jadi tidak bikin bingung lagi.",
     points: [
       "Bentuk dasar rule adalah `selector { property: value }`. Selector membidik tag (`p`), class (`.card`), ID (`#header`), atribut (`[type=email]`), atau status (`:hover`, `:focus-visible`).",
       "Combinator membaca hubungan elemen: `nav a` (keturunan), `ul > li` (anak langsung), dan `h2 + p` (saudara tepat setelahnya).",
@@ -275,8 +275,8 @@ export const trackId = {
       explain: "`transform` pada `.sidebar` menciptakan stacking context baru (mengurung `z-index: 9999` di dalam `.sidebar`) sekaligus containing block baru (membuat `position: fixed` mengacu ke `.sidebar`, bukan viewport).",
     },
     terms: [
-      ['`relative` vs `absolute`', '`position: absolute` berpatokan ke leluhur terdekat yang posisinya bukan `static` (umumnya `relative`).'],
-      ['`position: sticky`', 'Mengalir normal sampai menyentuh batas `top`, lalu menempel. Akan gagal kalau ada leluhur memakai `overflow: hidden`.'],
+      ['`relative` vs `absolute`', '`position: absolute` berpatokan ke elemen ancestor terdekat yang posisinya bukan `static` (umumnya `relative`).'],
+      ['`position: sticky`', 'Mengalir normal sampai menyentuh batas `top`, lalu menempel. Akan gagal kalau ada parent yang memakai `overflow: hidden`.'],
       ['Stacking context', 'Lapisan lukis terpisah ciptaan `transform`, `opacity < 1`, atau `isolation: isolate` yang mengurung semua `z-index` di dalamnya.']
     ],
     title: 'Positioning dan stacking context',
@@ -284,7 +284,7 @@ export const trackId = {
     points: [
       "`position: static` mengikuti alur normal. `relative` menahan tempatnya di alur sembari mengizinkan geseran tipis serta jadi acuan bagi anak yang absolut.",
       "`absolute` mencabut elemen dari alur biasa lalu menempelkannya ke **ancestor ber-position terdekat**.",
-      "`fixed` mengacu ke viewport, **kecuali** ada leluhur memakai `transform`, `filter`, atau `will-change: transform`. `sticky` ikut scroll sampai offset tercapai lalu menempel di dalam wadah scroll-nya.",
+      "`fixed` mengacu ke viewport, **kecuali** ada elemen parent memakai `transform`, `filter`, atau `will-change: transform`. `sticky` ikut scroll sampai offset tercapai lalu menempel di dalam wadah scroll-nya.",
       "`z-index` hanya aktif di elemen ber-position maupun item flex/grid, dan cuma mengatur urutan **dalam stacking context yang sama**.",
       "Stacking context baru tercipta oleh elemen ber-position dengan `z-index`, `opacity` di bawah 1, `transform`, `filter`, dan `isolation: isolate`. Anak tak sanggup melompati batas context induknya.",
       "Overlay modern memakai `<dialog>` atau Popover API yang tampil di **top layer** teratas bebas jebakan `z-index`. Di React, portal memberi jalan keluar serupa."
@@ -293,16 +293,16 @@ export const trackId = {
     teach: "Jelaskan kenapa elemen `z-index: 9999` tetap bisa tertutup elemen `z-index: 2`.",
     analogy: "Bayangkan stacking context sebagai map bening bertumpuk berisi lembar transparan. Di dalam satu map kamu bebas mengurutkan lembar memakai `z-index`, tapi lembar di map bawah mustahil mendahului isi map di atasnya.",
     pitfalls: [
-      "Menambah angka z-index setinggi-tingginya daripada mencari leluhur pembuat stacking context.",
-      "Memasang `position: absolute` tanpa leluhur ber-position hingga elemen melesat ke pojok halaman.",
-      "`position: sticky` mati gara-gara leluhurnya memasang `overflow: hidden`.",
+      "Menambah angka z-index setinggi-tingginya daripada mencari elemen parent pembuat stacking context.",
+      "Memasang `position: absolute` tanpa ancestor ber-position hingga elemen melesat ke pojok halaman.",
+      "`position: sticky` mati gara-gara elemen parent memasang `overflow: hidden`.",
       "`position: fixed` mendadak ikut terseret scroll sebab induknya ketambahan `transform` dari animasi."
     ],
     quiz: {
-      'absolutely-positioned-element-pl': ["Elemen yang diberi position absolut ditempatkan mengacu ke…", ["Viewport, selalu", "Ancestor terdekatnya yang di-position", "Elemen parent-nya, selalu", "`<body>`, selalu"], "Elemen ini mencari leluhur terdekat selain `static`, baru jatuh ke initial containing block kalau tak ketemu."],
+      'absolutely-positioned-element-pl': ["Elemen yang diberi position absolut ditempatkan mengacu ke…", ["Viewport, selalu", "Ancestor terdekatnya yang di-position", "Elemen parent-nya, selalu", "`<body>`, selalu"], "Elemen ini mencari ancestor terdekat selain `static`, baru jatuh ke initial containing block kalau tak ketemu."],
       'creates-new-stacking-context': ["Mana yang membuat stacking context baru?", ["`color: red`", "`transform: translateX(0)`", "`margin: 0`", "`display: block`"], "Transform, opacity di bawah 1, filter, serta `isolation: isolate` sama-sama menciptakan stacking context baru."],
       'index-effect-element': ["Kenapa `z-index` bisa tidak berpengaruh pada sebuah elemen?", ["Angkanya melebihi batas yang diizinkan browser", "Elemennya tidak di-position, dan bukan item flex atau grid", "Parent-nya punya `overflow: hidden`", "Nilai negatif diabaikan"], "Properti `z-index` dilewati begitu saja di elemen `static` di luar flex atau grid."],
-      'position-fixed-element-suddenly': ["Elemen `position: fixed` tiba-tiba ikut scroll bersama halaman. Penyebab yang paling mungkin?", ["`z-index`-nya tidak ada", "Ada ancestor yang sekarang punya `transform`, sehingga `fixed` relatif terhadapnya", "Halamannya memakai flexbox", "Meta tag viewport-nya tidak ada"], "Leluhur yang memiliki `transform` atau `filter` otomatis berubah jadi batas acuan bagi keturunan `fixed`."]
+      'position-fixed-element-suddenly': ["Elemen `position: fixed` tiba-tiba ikut scroll bersama halaman. Penyebab yang paling mungkin?", ["`z-index`-nya tidak ada", "Ada ancestor yang sekarang punya `transform`, sehingga `fixed` relatif terhadapnya", "Halamannya memakai flexbox", "Meta tag viewport-nya tidak ada"], "Elemen ancestor yang memiliki `transform` atau `filter` otomatis berubah jadi batas acuan bagi elemen `fixed` di dalamnya."]
     }
   },
   modern: {
@@ -365,7 +365,7 @@ export const trackId = {
       "Pakai nilai bebas (`w-[37rem]`, `bg-[#1da1f2]`) seperlunya saja agar tata letak tetap menempel ke skala standar.",
       "Tailwind memindai file kode dan menghasilkan **hanya class yang dipakai**, sehingga file CSS produksi kecil dibanding menimpa komponen kit bawaan."
     ],
-    practice: "Buka CSS playground, nyalakan Tailwind, dan bangun ulang card-nya dari ingatan. Lalu terjemahkan lima class-nya kembali ke CSS biasa. Kalau bingung, buka lagi pelajaran CSS terkait.",
+    practice: "Buka CSS playground, nyalakan Tailwind, dan bangun ulang card-nya dari ingatan. Lalu terjemahkan lima class-nya kembali ke CSS biasa. Kalau bingung, buka lagi materi CSS terkait.",
     teach: "Jelaskan konsep 'utility-first' beserta jawaban atas anggapan 'bukankah ini mirip inline style?'",
     analogy: "CSS klasik mirip memesan mebel kustom: beri nama, catat ukuran, lalu rakit terpisah. Tailwind memberi kotak balok ukuran seragam sehingga siapa pun di tim merakit bagian yang tetap nyambung tampilannya.",
     pitfalls: [
@@ -390,7 +390,7 @@ export const trackId = {
         "Keduanya dijumlahkan menjadi `px-12`",
       ],
       answer: 1,
-      explain: "Urutan nama class di atribut HTML tidak berpengaruh pada cascade CSS. Baik `px-4` maupun `px-8` berskor `(0,1,0)`, jadi urutan di stylesheet yang menentukan—itulah sebab `cn()` memakai `tailwind-merge` untuk membuang `px-4`.",
+      explain: "Urutan nama class di atribut HTML tidak berpengaruh pada cascade CSS. Baik `px-4` maupun `px-8` berskor `(0,1,0)`, jadi urutan di stylesheet yang menentukan. Itulah sebab `cn()` memakai `tailwind-merge` untuk membuang `px-4`.",
     },
     terms: [
       ['Abstraksi komponen', 'Memakai ulang `<Button variant="danger">` di React daripada `@apply` CSS menjaga bundel kecil dan ber-type aman.'],
@@ -434,7 +434,7 @@ export const trackId = {
         "Tersembunyi hanya jika `.hidden` memakai `#app .hidden`",
       ],
       answer: 1,
-      explain: "Dalam CSS Cascade Layers, rule biasa di luar `@layer` selalu mengungguli semua rule di dalam layer—bahkan jika rule tak berlapis itu ditulis lebih awal. Selalu bungkus CSS kustom di `@layer` saat memakai Tailwind v4.",
+      explain: "Dalam CSS Cascade Layers, rule biasa di luar `@layer` selalu mengungguli semua rule di dalam layer, bahkan jika rule tak berlapis itu ditulis lebih awal. Selalu bungkus CSS kustom di `@layer` saat memakai Tailwind v4.",
     },
     terms: [
       ['Token semantik vs primitif', 'Komponen memakai nama peran `--surface` atau `--accent` (semantik), bukan `--blue-500`, agar ganti tema aman tanpa ubah komponen.'],
@@ -482,7 +482,7 @@ export const trackId = {
       "CSS menghambat render awal (**render-blocking**). Jaga ukurannya ramping, inline CSS kritis bila perlu, dan jauhi rantai `@import`.",
       "Cegah **layout shift (CLS)** dengan menyiapkan dimensi `width`/`height` atau `aspect-ratio`, hindari menyisip banner di atas konten tampil, dan gunakan `font-display: swap`.",
       "`content-visibility: auto` dan `contain` memberi sinyal agar browser melewati hitung layout dan paint bagi bagian di luar layar.",
-      "Pertahankan cincin fokus lewat `:focus-visible`, penuhi rasio kontras, dan jangan cuma pakai warna untuk membedakan status. Sembunyikan teks khusus pembaca layar memakai `.sr-only` ketimbang `display: none`.",
+      "Pertahankan indikator fokus lewat `:focus-visible`, penuhi rasio kontras, dan jangan cuma pakai warna untuk membedakan status. Sembunyikan teks khusus pembaca layar memakai `.sr-only` ketimbang `display: none`.",
       "Kunci animasi di dalam `prefers-reduced-motion: no-preference`. Bila perlu meredam CSS pihak ketiga tanpa memutus event `transitionend`, ubah durasinya ke `0.01ms` bukan `none`."
     ],
     practice: "Rekam trace performa animasi `left` dibanding animasi `transform` lalu bedakan beban Layout dan Paint-nya. Setelah itu jelajahi salah satu halaman memakai tombol Tab penuh tanpa mouse lalu benahi titik fokus yang hilang.",

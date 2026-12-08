@@ -149,7 +149,7 @@ export const trackId = {
     ],
     quiz: {
       'go-interface-normally-defined': ["Di mana interface Go seharusnya didefinisikan?", ["Di satu package terpusat `interfaces/`", "Di package pengimplementasi tepat di sebelah struct", "Di package pemanggil, berisi hanya 1–3 method yang memang dipanggil pemakai tersebut", "Di dalam `go.mod`"], "Interface minimal di sisi pemanggil memutus ketergantungan antar-package dan mencegah import melingkar."],
-      'var-io-writer-auditlog': ["Apa efek `var _ io.Writer = (*AuditLog)(nil)` saat run time?", ["Mengalokasikan `AuditLog` nil tiap import", "Nol biaya runtime; ia memastikan saat compile time bahwa `*AuditLog` memenuhi `io.Writer`", "Memanggil `Write` dengan `nil`", "Panic bila `Write` tidak pernah dipanggil"], "Blank-identifier assertion dicek penuh oleh compiler tanpa biaya eksekusi."],
+      'var-io-writer-auditlog': ["Apa efek `var _ io.Writer = (*AuditLog)(nil)` saat runtime?", ["Mengalokasikan `AuditLog` nil tiap import", "Nol biaya runtime; ia memastikan saat compile time bahwa `*AuditLog` memenuhi `io.Writer`", "Memanggil `Write` dengan `nil`", "Panic bila `Write` tidak pernah dipanggil"], "Blank-identifier assertion dicek penuh oleh compiler tanpa biaya eksekusi."],
       'interface-variable-equal-nil': ["Kapan sebuah variabel interface bernilai sama dengan `nil`?", ["Setiap kali pointer di dalamnya `nil`", "Hanya ketika kedua word, yaitu dynamic type descriptor dan pointer nilai konkretnya, sama-sama `nil`", "Ketika seluruh field struct bernilai nol", "Interface tidak pernah bisa sama dengan `nil`"], "Interface berisi typed-nil menyimpan descriptor type yang tidak nil, sehingga `x != nil`."]
     }
   },
@@ -157,7 +157,7 @@ export const trackId = {
     terms: [
       ['Sentinel error (`ErrNotFound`)', 'Variabel error tingkat package (`errors.New(...)`) untuk kondisi yang diharapkan dan bisa dicocokkan pemanggil lewat `errors.Is`.'],
       ['Error wrapping (`%w`)', '`fmt.Errorf("loading order %s: %w", id, err)` menambahkan konteks langkah pemanggil sambil menjaga error asli tetap bisa dicek ke atas.'],
-      ['`errors.AsType[T]` (Go 1.26+)', 'Pengganti generik untuk `var target T; errors.As(err, &target)` guna mengambil tipe error khusus tanpa deklarasi variabel terpisah.']
+      ['`errors.AsType[T]` (Go 1.26+)', 'Pengganti generik untuk `var target T; errors.As(err, &target)` untuk mengambil tipe error khusus tanpa deklarasi variabel terpisah.']
     ],
     title: 'Error sebagai nilai: wrapping dan errors.AsType',
     predict: {
@@ -392,7 +392,7 @@ export const trackId = {
     points: [
       "Batasi konkurensi atas input user atau daftar item panjang memakai worker pool tetap atau `golang.org/x/sync/errgroup` (`g.SetLimit(N)` dengan `errgroup.WithContext`).",
       "Jaga critical section `sync.Mutex` tetap pendek dan jangan melakukan I/O jaringan atau disk saat menahan lock. Jangan menyalin struct yang berisi `sync.Mutex`, dan jangan meng-upgrade `RWMutex.RLock()` ke `Lock()` sebelum melepas kunci baca karena pasti deadlock.",
-      "Untuk counter atau flag tunggal, pakai atomic bertipe (`atomic.Int64`, `atomic.Bool`). Untuk inisialisasi malas sekali jalan, pakai `sync.OnceValue(fn)` (Go 1.21+).",
+      "Untuk counter atau flag tunggal, pakai atomic bertipe (`atomic.Int64`, `atomic.Bool`). Untuk inisialisasi lazy sekali jalan, pakai `sync.OnceValue(fn)` (Go 1.21+).",
       "Uji kode konkuren dengan `go test -race ./...` (butuh CGO dan compiler C) serta `testing/synctest`. Di Go 1.27+, cek `/debug/pprof/goroutineleak` atau `pprof.Lookup(\"goroutineleak\")` untuk menemukan goroutine yang terblokir permanen."
     ],
     practice: "Jalankan kode ini dan amati pembatalan worker lebih awal ketika `id == 4` gagal, lalu periksa dokumentasi `go doc golang.org/x/sync/errgroup` serta cek `/debug/pprof/goroutineleak` di Go 1.27. Coba ubah nilai `max(1, workers)` dan pastikan `leakProf.Count() == 0`.",

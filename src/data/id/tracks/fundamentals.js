@@ -126,7 +126,7 @@ export const trackId = {
       "**Linked list** merangkai node lewat pointer. Insert atau hapus di node yang sudah dipegang cuma O(1), tapi mencari node itu makan O(n) dan cache locality-nya buruk. Soal interview memakai class node bikinan sendiri dengan pointer `Next`, bukan `LinkedList<T>` bawaan .NET.",
       "Tanyakan tiga hal: operasi apa yang dibutuhkan, seberapa sering jalan, dan datanya sebesar apa? Jawabannya langsung menunjuk structure yang tepat."
     ],
-    practice: "Kerjakan tiga soal interview sambil menyebutkan structure-nya sebelum mulai ngoding: 'Pair with target sum' (hash map), 'Valid brackets' (stack), dan 'Reverse a linked list' (pointer memakai `ListNode`). Untuk tiap soal, jelaskan kenapa cara yang paling gampang terpikir lebih lambat.",
+    practice: "Kerjakan tiga soal interview sambil menyebutkan structure-nya sebelum mulai menulis kode: 'Pair with target sum' (hash map), 'Valid brackets' (stack), dan 'Reverse a linked list' (pointer memakai `ListNode`). Untuk tiap soal, jelaskan kenapa cara yang paling gampang terpikir lebih lambat.",
     teach: "Jelaskan kenapa mencari key di hash table itu O(1) rata-rata, sedangkan mencari di list itu O(n).",
     analogy: "List itu deretan loker bernomor: cepat kalau tahu nomornya, tapi harus buka satu per satu kalau cuma tahu isinya. Hash table itu tempat penitipan jaket yang nomor tiketnya langsung dihitung dari namamu, jadi petugas tinggal menuju gantungan yang benar.",
     pitfalls: [
@@ -195,7 +195,7 @@ export const trackId = {
       "**Heap** adalah tree yang setiap parent-nya lebih kecil atau sama dengan child-nya (min-heap). Mengintip minimum O(1), insert dan pop O(log n). Di .NET ada `PriorityQueue<TElement, TPriority>`.",
       "**Binary search** bekerja pada kondisi apa saja yang berubah dari false ke true satu kali di sebuah rentang. Cari titik perubahannya, bukan cuma mencari sebuah nilai."
     ],
-    practice: "Kerjakan 'Maximum depth of a binary tree', 'Level-order traversal', dan 'Top K frequent elements' di bagian interview, lalu tulis pertanyaan rekursifnya sebelum ngoding. Setelah itu pakai `FirstTrue` untuk mencari kapasitas pengiriman harian terkecil yang mengangkut 10 order [3, 5, 2, 8, 4, 1, 7, 6, 2, 3] sesuai urutan dalam 5 hari (jawabannya 11).",
+    practice: "Kerjakan 'Maximum depth of a binary tree', 'Level-order traversal', dan 'Top K frequent elements' di bagian interview, lalu tulis pertanyaan rekursifnya sebelum menulis kode. Setelah itu pakai `FirstTrue` untuk mencari kapasitas pengiriman harian terkecil yang mengangkut 10 order [3, 5, 2, 8, 4, 1, 7, 6, 2, 3] sesuai urutan dalam 5 hari (jawabannya 11).",
     teach: "Jelaskan kenapa binary search tree yang seimbang bisa menemukan nilai dalam O(log n), dan apa yang terjadi kalau nilai dimasukkan dalam urutan menaik.",
     analogy: "Binary search tree itu permainan tebak angka: setiap jawaban 'lebih besar' atau 'lebih kecil' langsung membuang separuh sisanya. Kalau tree-nya timpang ke satu sisi, tiap tebakan cuma membuang satu angka dan kecepatannya turun jadi menghitung satu per satu.",
     pitfalls: [
@@ -265,7 +265,7 @@ export const trackId = {
       "Backtracking membangun solusi **satu pilihan demi satu pilihan**. Di tiap langkah, **pilih** satu opsi, **telusuri** lewat rekursi, lalu **batalkan** supaya cabang berikutnya mulai dari kondisi awal.",
       "Pilihan-pilihan itu membentuk **pohon keputusan**, dan backtracking menelusurinya dengan depth-first search. Recursion stack menyimpan solusi parsial saat itu.",
       "Begitu solusi lengkap tercapai, simpan **salinan** path-nya. Path itu terus berubah waktu rekursi mundur, jadi menyimpan list aslinya bakal berakhir kosong.",
-      "**Pruning** menghentikan cabang begitu jelas tak mungkin valid, seperti jumlah sudah kegedean atau posisi ratu sudah diserang. Worst-case Big-O tetap eksponensial, tapi di praktik sebagian besar pohon langsung dibuang.",
+      "**Pruning** menghentikan cabang begitu jelas tak mungkin valid, seperti jumlah yang sudah melebihi batas atau posisi ratu sudah diserang. Worst-case Big-O tetap eksponensial, tapi di praktik sebagian besar pohon langsung dibuang.",
       "Tiga bentuk mencakup mayoritas soal. Pakai **subset** untuk memilih atau melewati item, **kombinasi** dengan start index agar item sebelumnya tak dipakai lagi, dan **permutasi** untuk melacak item yang sudah terpakai.",
       "Biayanya memang eksponensial: 2ⁿ subset, n! permutasi. Itu wajar, sebutkan di interview lalu tunjukkan cara pruning atau sorting memangkas kerjanya.",
       "Kalau sub-pertanyaan yang sama terus muncul ulang dengan input yang persis sama, berarti kamu butuh dynamic programming: cache hasilnya daripada menelusuri ulang."
@@ -307,11 +307,11 @@ export const trackId = {
       "**Greedy**, mengambil opsi paling menguntungkan saat itu, jauh lebih simpel tapi cuma benar untuk masalah tertentu. Satu counter-example cukup buat menggugurkannya.",
       "Saat menghadapi soal baru, kerjakan dulu contoh kecil di kertas lalu tulis brute force beserta kompleksitasnya. Setelah itu pangkas kerja terbuang: subproblem berulang masuk memo, scan ulang diganti hash map atau sorting, dan 'terkecil berikutnya' pakai heap. Terakhir, cek edge case seperti input kosong, satu item, duplikat, dan n besar."
     ],
-    practice: "Kerjakan 'Climbing stairs' dan 'Coin change' di bagian interview, lalu tulis definisi state sebagai komentar sebelum coding. Cari juga kombinasi nominal koin dan target saat strategi greedy selalu ambil koin terbesar menghasilkan lebih banyak koin dari DP-mu. Terakhir, pilih soal interview yang belum pernah kamu lihat dan tulis dulu langkah strateginya sebelum ngoding.",
+    practice: "Kerjakan 'Climbing stairs' dan 'Coin change' di bagian interview, lalu tulis definisi state sebagai komentar sebelum coding. Cari juga kombinasi nominal koin dan target saat strategi greedy selalu ambil koin terbesar menghasilkan lebih banyak koin dari DP-mu. Terakhir, pilih soal interview yang belum pernah kamu lihat dan tulis dulu langkah strateginya sebelum menulis kode.",
     teach: "Jelaskan dynamic programming sebagai 'recursion plus mengingat' memakai Fibonacci, lalu sebutkan lima langkah merancang solusi DP.",
     analogy: "Dynamic programming seperti mengerjakan hitungan panjang di kertas dan menulis tiap hasil sementara di pinggir halaman. Waktu kamu perlu 37 × 12 lagi, tinggal intip catatan pinggir tanpa menghitung ulang. Kuncinya ada pada memilih hasil sementara mana yang layak dicatat.",
     pitfalls: [
-      "Mulai ngoding sebelum menjelaskan dengan kata-kata apa arti `dp[i]`.",
+      "Langsung menulis kode sebelum menjelaskan dengan kata-kata apa arti `dp[i]`.",
       "Memakai greedy pada soal DP tanpa mencari counter-example.",
       "Menghafalkan kode jawaban daripada prosedur lima langkahnya.",
       "Rekursi top-down yang terlalu dalam untuk input ratusan ribu sampai stack overflow. Pindah ke bottom-up."

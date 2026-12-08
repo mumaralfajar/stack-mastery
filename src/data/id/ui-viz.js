@@ -117,7 +117,7 @@ const dict = {
   ". Memo didn't skip children because inline () => {} creates a new function each render.": '. Memo tidak melewati child karena fungsi inline () => {} membuat referensi baru tiap render.',
   'Trace item-by-item pull': 'Lacak penarikan item satu per satu',
   'OrderBy must buffer and inspect every item before yielding the smallest one.': 'OrderBy harus menampung dan memeriksa semua item dulu sebelum mengeluarkan item terkecil.',
-  'Lazy iterator inspected {i} of {n} source items and stopped once {k} matched.': 'Iterator malas memeriksa {i} dari {n} item sumber dan berhenti begitu {k} item cocok.',
+  'Lazy iterator inspected {i} of {n} source items and stopped once {k} matched.': 'Iterator lazy memeriksa {i} dari {n} item sumber dan berhenti begitu {k} item cocok.',
 
   // journey
   'One click through the whole stack': 'Satu klik melewati seluruh stack',

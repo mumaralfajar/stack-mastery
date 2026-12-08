@@ -99,7 +99,7 @@ const dict = {
   'Need a full project, such as the Angular CLI or a bundled React app? Open ': 'Butuh project lengkap, misalnya Angular CLI atau aplikasi React dengan bundler? Buka ',
   'Need a full project with a bundler? Open ': 'Butuh project lengkap dengan bundler? Buka ',
   ' in a new tab.': ' di tab baru.',
-  'Prefer a bigger window? Open ': 'Mau jendela yang lebih besar? Buka ',
+  'Prefer a bigger window? Open ': 'Butuh area kerja lebih luas? Buka ',
   'Go Playground (new tab)': 'Go Playground (tab baru)',
   'SharpLab (new tab)': 'SharpLab (tab baru)',
   'StackBlitz (new tab)': 'StackBlitz (tab baru)',

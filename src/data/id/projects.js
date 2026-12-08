@@ -10,7 +10,7 @@ export const projectsId = [
       "Buat minimal API **ASP.NET Core** dengan endpoint `GET /api/products` dan `GET /api/products/{id}` di memori yang membalas 404 saat tak ketemu.",
       "Buat komponen **React + TypeScript** `ProductList` ber-type yang menampilkan daftar produk hard-code beserta pesan kosongnya.",
       "Rapikan daftar produk dengan **CSS** biasa memakai grid responsif dan komponen card tanpa scroll horizontal di lebar 360px.",
-      "Jelaskan pakai suaramu sendiri apa tugas request, row, object, komponen, dan rule CSS dalam satu kalimat tiap istilah.",
+      "Jelaskan dengan kata-katamu sendiri apa tugas request, row, object, komponen, dan rule CSS dalam satu kalimat untuk tiap istilah.",
       "Bangun daftar produk yang sama di **Angular** dengan standalone component, `@for (...; track p.id)`, empty state, dan interface TypeScript.",
       "Buat tampilan produk serupa di **Dart + Flutter** memakai `StatelessWidget` lalu jalankan di target Chrome."
     ],
@@ -65,7 +65,7 @@ export const projectsId = [
   },
   {
     title: 'Capstone 4: Platform kelas production',
-    brief: "Angkat Capstone 3 ke standar production. Bukti kerjamu bukan cuma kode, melainkan juga metrik latensi, telemetry, dan alasan desain yang matang.",
+    brief: "Angkat Capstone 3 ke standar production. Hasil akhirnya mencakup kode, metrik latency, telemetry, dan alasan desain yang jelas.",
     build: [
       "Jalankan load test sesuai target p95, temukan satu bottleneck lewat profiler, dan catat angka sebelum/sesudahnya.",
       "Pasang output cache atau HybridCache lengkap dengan strategi invalidasi dan batas waktu data basi yang terukur.",
