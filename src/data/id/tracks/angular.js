@@ -236,7 +236,7 @@ export const trackId = {
       analogy: 'Memanggil `inject(Tool)` itu seperti mencari perkakas di bengkel. Kamu cek meja kerjamu dulu (`ElementInjector`), menengok ke meja supervisor (`skipSelf`), lalu jalan ke gudang pusat (`EnvironmentInjector` root) kalau belum ada juga.',
       pitfalls: [
         'Memanggil `inject(MyService)` di dalam event `(click)` atau `setTimeout` daripada menyimpannya sebagai `private readonly svc = inject(MyService)` di field class.',
-        'Lupa `{ optional: true }` ketika mengecek service di komponen leluhur. Component akan memicu `NullInjectorError` kalau dirender sendirian.',
+        'Lupa `{ optional: true }` ketika mengecek service di komponen parent. Component akan memicu `NullInjectorError` kalau dirender sendirian.',
         'Membuka field `signal` writable ke publik di service, bukan memakai `.asReadonly()`, membiarkan component mana saja menimpa state bersama.',
         'Perhatikan proyeksi `<ng-content />`: `providers` membagikan service ke child yang diselipkan lewat slot, sedangkan `viewProviders` menyembunyikannya dari mereka.'
       ],
@@ -369,7 +369,7 @@ export const trackId = {
       ],
       points: [
         'Signal memegang *satu nilai saat ini*, sedangkan **Observable** memodelkan *event dari waktu ke waktu*. Method `HttpClient` Angular menghasilkan **cold Observable**, sehingga panggilan HTTP tidak jalan sampai di-subscribe atau diubah dengan `firstValueFrom()` maupun `toSignal()`.',
-        'Atur jeda waktu lewat operator **`.pipe(...)`**: `debounceTime(300)` menunggu 300 ms tanpa ketikan baru, dan `distinctUntilChanged()` membuang kueri yang kembar berturut-turut.',
+        'Atur jeda waktu lewat operator **`.pipe(...)`**: `debounceTime(300)` menunggu 300 ms tanpa ketikan baru, dan `distinctUntilChanged()` membuang query yang kembar berturut-turut.',
         'Tiga operator flattening menentukan perilaku saat event baru datang selagi request sebelumnya belum selesai:',
         '`switchMap` membatalkan observable lama yang masih berjalan lalu memakai yang terbaru. Cocok untuk live search agar respons lama tidak menimpa hasil ketikan terbaru.',
         '`exhaustMap` menolak pemicu baru selama satu inner observable masih aktif. Cocok untuk tombol Checkout atau Submit supaya tidak terjadi tagihan ganda.',
@@ -412,7 +412,7 @@ export const trackId = {
           "Error runtime sinkron dari TypeScript",
         ],
         answer: 1,
-        explain: "`HttpClient` Angular menghasilkan cold Observable—memanggil `.post()` cuma menyusun rencananya. Tidak ada request keluar browser sampai kamu subscribe atau mengubahnya lewat `await firstValueFrom(...)`.",
+        explain: "`HttpClient` Angular menghasilkan cold Observable, sehingga memanggil `.post()` baru menyusun rencananya. Tidak ada request keluar browser sampai kamu subscribe atau mengubahnya lewat `await firstValueFrom(...)`.",
       },
       title: 'HTTP, httpResource, dan berkomunikasi dengan ASP.NET Core',
       splits: ['1 · Mapper ApiError', '2 · Interceptor', '3 · Component + loader'],
@@ -475,14 +475,14 @@ export const trackId = {
         'Route resolver (`ResolveFn`) memuat metadata kecil seperti judul halaman ke input route lebih awal. Hindari query lambat di dalam resolver tanpa indikator loading, karena klik tautan bakal terasa macet.',
         'Bungkus widget berisiko dengan **`@boundary { ... } @error { ... }`** (Angular v22.2+) supaya error render tampil sebagai fallback lokal lengkap dengan tombol Retry **`$reset()`** tanpa menjatuhkan seluruh halaman.'
       ],
-      practice: 'Render `OrdersShell` dengan `broken` awalnya `true`, lihat fallback `@error` menggantikan blank crash, klik Retry, dan pastikan `broken.set(false); $reset()` memulihkan widget itu. Lalu tembak endpoint `/api/orders` ASP.NET Core dari `curl` tanpa token guna membuktikan backend membalas `401`.',
+      practice: 'Render `OrdersShell` dengan `broken` awalnya `true`, lihat fallback `@error` menggantikan blank crash, klik Retry, dan pastikan `broken.set(false); $reset()` memulihkan widget itu. Lalu tembak endpoint `/api/orders` ASP.NET Core dari `curl` tanpa token untuk membuktikan backend membalas `401`.',
       teach: 'Jelaskan kapan memakai `CanMatchFn` vs `CanActivateFn`, mengapa route guard sekadar UX bukan keamanan sesungguhnya, dan apa yang dipulihkan `@boundary` plus `$reset()`.',
       analogy: 'Route guard seperti tali antrean di museum yang mengarahkan tamu ke loket tiket (`RedirectCommand`), sedangkan `RequireAuthorization()` ASP.NET Core adalah pintu brankasnya. `@boundary` adalah sekring listrik satu ruangan agar satu lampu putus tidak memadamkan seluruh lantai.',
       pitfalls: [
         'Mengira `canActivate` sudah melindungi endpoint API dari panggilan `curl` atau Postman langsung.',
         'Menaruh `@boundary` di pembungkus mengelilingi `<ng-content />` dengan harapan error dari markup parent tertangkap. Bungkus child-nya dari template parent.',
         'Menganggap `guardB` di `canActivate: [guardA, guardB]` menunggu `guardA` selesai dulu. Guard asinkron jalan berbarengan.',
-        'Menjalankan query lambat tanpa cache di `ResolveFn` tanpa indikator loading, membuat perpindahan halaman terasa nge-freeze.'
+        'Menjalankan query lambat tanpa cache di `ResolveFn` tanpa indikator loading, membuat perpindahan halaman terasa membeku.'
       ],
       quiz: {
         'asp-net-core-verify': [

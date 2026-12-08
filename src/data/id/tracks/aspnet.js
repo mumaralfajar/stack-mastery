@@ -247,7 +247,7 @@ export const trackId = {
       "Kondisi gagal yang wajar seperti data hilang, bentrok, atau input salah bukan exception. Balas dengan status code yang sesuai.",
       "Aturan unik seperti 'nama produk harus unik' wajib dijaga dengan index `UNIQUE` di database. Mengecek dulu di C# lalu insert bakal kena race condition saat ada dua request bersamaan."
     ],
-    practice: "Pasang validasi ke semua endpoint tulis di API-mu. Kirim lima request ngawur berbeda dan cek semuanya membalas ProblemDetails `400` dengan nama field yang bermasalah. Kirim dua request nama produk baru yang sama bersamaan, lalu pastikan satu dapat 201 dan satunya 409. Terakhir, picu error di mode Production untuk memastikan stack trace tidak bocor.",
+    practice: "Pasang validasi ke semua endpoint tulis di API-mu. Kirim lima request tidak valid dan cek semuanya membalas ProblemDetails `400` dengan nama field yang bermasalah. Kirim dua request nama produk baru yang sama bersamaan, lalu pastikan satu dapat 201 dan satunya 409. Terakhir, picu error di mode Production untuk memastikan stack trace tidak bocor.",
     teach: "Jelaskan kenapa API lebih aman memakai DTO request dan response ketimbang menerima atau mengirim entity database langsung.",
     analogy: "DTO itu formulir pesanan di meja kasir, sementara entity itu buku stok di gudang. Pembeli cuma boleh mengisi formulir di depan, bukan masuk ke gudang dan mengubah kolom harga modal atau `IsAdmin`.",
     pitfalls: [
@@ -312,7 +312,7 @@ export const trackId = {
       prompt: 'Kamu men-deploy tanpa `Smtp:Host` di sumber konfigurasi mana pun. Kapan masalahnya muncul?',
       options: ['Saat `POST /users/{userId}/welcome` pertama, ketika `options.Value` dibaca', 'Saat startup: `ValidateOnStart()` menjalankan pengecekan `[Required]` dan host menolak berjalan', 'Tidak pernah: `Host` bernilai default `""`, yang sudah memenuhi `[Required]`'],
       answer: 1,
-      explain: 'Tanpa `ValidateOnStart()`, options divalidasi secara malas saat `.Value` pertama kali diakses, jadi deployment yang rusak tampak sehat sampai ada user yang memicu email. `ValidateOnStart()` memvalidasi ketika host mulai berjalan dan melempar `OptionsValidationException`, sehingga deploy langsung gagal. `[Required]` menolak string kosong secara default (`AllowEmptyStrings = false`), jadi `""` tidak bisa lolos.'
+      explain: 'Tanpa `ValidateOnStart()`, options divalidasi secara lazy saat `.Value` pertama kali diakses, jadi deployment yang rusak tampak sehat sampai ada user yang memicu email. `ValidateOnStart()` memvalidasi ketika host mulai berjalan dan melempar `OptionsValidationException`, sehingga deploy langsung gagal. `[Required]` menolak string kosong secara default (`AllowEmptyStrings = false`), jadi `""` tidak bisa lolos.'
     },
     why: "Aplikasi hasil build yang sama jalan di laptop, CI, sampai server production dengan setelan berbeda-beda. Begitu production bermasalah, catatan log sering kali menjadi satu-satunya petunjuk.",
     points: [
@@ -397,7 +397,7 @@ export const trackId = {
     quiz: {
       'list-100-orders-read': ["Kamu menampilkan 100 order dan membaca `order.Customer.Name` di dalam loop dengan lazy loading. Berapa query-nya?", ["1", "2", "Sampai 101", "100"], "Satu query mengambil daftar order ditambah satu query per order untuk customer-nya: itulah pola N+1."],
       'what-does-asnotracking-do': ["Apa yang dilakukan `AsNoTracking()`?", ["Mematikan log SQL", "Melewati change tracking untuk entity yang dikembalikan, menghemat waktu dan memory", "Mencegah EF meng-cache query plan", "Membaca data yang belum di-commit"], "Query baca tidak membutuhkan salinan snapshot di change tracker."],
-      'user-loaded-product-minutes': ["Seorang user memuat sebuah produk 5 menit lalu dan sekarang menyimpan editannya. Versi mana yang harus dibandingkan oleh `UPDATE` untuk menangkap perubahan di antaranya?", ["Versi yang baru saja dimuat EF di request ini", "Versi yang diterima client 5 menit lalu dan dikirim balik", "Tidak perlu versi: `[Timestamp]` menanganinya otomatis", "Versi terbaru di tabel"], "Versi yang barusan dimuat sudah mencakup editan orang lain, jadi membandingkannya tak akan menangkap konflik."]
+      'user-loaded-product-minutes': ["Seorang user memuat sebuah produk 5 menit lalu dan sekarang menyimpan editannya. Versi mana yang harus dibandingkan oleh `UPDATE` untuk menangkap perubahan di antaranya?", ["Versi yang baru saja dimuat EF di request ini", "Versi yang diterima client 5 menit lalu dan dikirim balik", "Tidak perlu versi: `[Timestamp]` menanganinya otomatis", "Versi terbaru di tabel"], "Versi yang baru saja dimuat sudah mencakup editan orang lain, jadi membandingkannya tak akan menangkap konflik."]
     }
   },
   perf: {
@@ -425,7 +425,7 @@ export const trackId = {
       "Memakai satu kuota rate limit untuk semua traffic sehingga satu bot memicu error 429 ke seluruh user.",
       "Mempartisi limit berdasarkan IP di belakang load balancer tanpa konfigurasi forwarded headers, membuat semua request memakai IP balancer yang sama.",
       "Memasang cache membabi buta sebelum mengukur di mana waktu benar-benar habis.",
-      "Cuma mengecek latency rata-rata, padahal ekor lambat di p95 dan p99 yang bikin user mengeluh."
+      "Cuma mengecek latency rata-rata, padahal tail latency di p95 dan p99 yang bikin user mengeluh."
     ],
     quiz: {
       'latency-rising-cpu-15': ["Latency naik, CPU di 15%, dan kodenya berisi pemanggilan `.Result`. Penyebab yang paling mungkin?", ["Loop yang CPU-bound", "Thread-pool starvation karena mem-block pekerjaan async", "Garbage collector", "Serialisasi JSON yang lambat"], "Thread yang diblokir tidak bekerja tapi tetap dihitung sibuk, sementara antrean request baru kehabisan thread."],
@@ -457,7 +457,7 @@ export const trackId = {
     analogy: "Outbox itu seperti menulis 'kirim kuitansi ini' di baris pembukuan yang persis sama dengan catatannya penjualan. Meski kurir telat atau kantor pos lagi tutup, suratnya tidak mungkin terlupa karena sudah jadi bagian dari transaksi penjualan itu sendiri.",
     pitfalls: [
       "Memaksakan Clean Architecture, CQRS, dan mediator ke aplikasi CRUD berisi lima endpoint.",
-      "Membuat model domain kosong yang semua aturannya lari ke 'service' lain, menyisakan entity berisi setter doang.",
+      "Membuat model domain kosong yang semua aturannya lari ke 'service' lain, menyisakan entity yang hanya berisi setter.",
       "Menaruh `INT IDENTITY` ke outbox payload sebelum `SaveChanges` karena nilainya masih 0. Generate id-nya di C# seperti `Order` membuat `Guid`.",
       "Membiarkan loop `BackgroundService` tanpa `try/catch`, sehingga satu kegagalan mematikan seluruh host.",
       "Memecah kode semrawut menjadi microservice dengan harapan masalah desain beres, padahal cuma memindah kerumitan ke jaringan."

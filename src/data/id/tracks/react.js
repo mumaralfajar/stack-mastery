@@ -22,7 +22,7 @@ export const trackId = {
     ],
     practice: "Di TypeScript playground, ambil array `{ name, price, inStock }` lalu hasilkan nama produk yang stoknya ada dan harganya di bawah 100, urut harga termurah. Pakai `toSorted`, lalu log array asli untuk membuktikan isinya tak berubah.",
     teach: "Jelaskan kenapa menulis `const b = a` lalu `b.push(1)` ikut mengubah `a`, dan bagaimana menghindarinya.",
-    analogy: "`const` pada object itu seperti mengikat anjing ke tali paten. Talinya tak bisa dipindah ke anjing lain, tapi anjingnya tetap bisa bermain lumpur.",
+    analogy: "`const` pada object itu seperti mengikat anjing dengan tali kekang. Talinya tidak bisa dipindah ke anjing lain, tapi anjingnya tetap bebas bergerak di sekitar tempatnya.",
     pitfalls: [
       "Mengira `const` bikin object kebal perubahan. Kata kunci itu hanya mengunci object mana yang ditunjuk variabel tersebut.",
       "Memanggil `sort` atau `splice` langsung pada state akan mengubah array aslinya di tempat. Pakai `toSorted` dan `toSpliced`.",
@@ -394,7 +394,7 @@ export const trackId = {
     ],
     practice: "Hubungkan aplikasi React-mu ke API ASP.NET Core dengan TanStack Query: list, create, delete. Kirim produk yang tidak valid dan pastikan pesan validasi dari server muncul di samping field yang tepat. Generate type TypeScript dari dokumen OpenAPI milik API lalu hapus salinan yang kamu tulis sendiri.",
     teach: "Jelaskan perbedaan server state dan client state, serta efek dari meng-invalidate sebuah query.",
-    analogy: "Server state itu seperti buku perpustakaan. Kamu memegang salinan pinjaman, tapi perpustakaan yang punya edisi master yang mungkin baru direvisi orang lain. Cache query adalah rak pinjamanmu yang bertempel tanggal kadaluwarsa. Meng-invalidate artinya melapor ke petugas bahwa kamu baru mengirim revisi dan minta diambilkan cetakan terbaru.",
+    analogy: "Server state itu seperti buku perpustakaan. Kamu memegang salinan pinjaman, tapi perpustakaan yang punya edisi master yang mungkin baru direvisi orang lain. Cache query adalah rak pinjamanmu yang bertempel tanggal kedaluwarsa. Meng-invalidate artinya melapor ke petugas bahwa kamu baru mengirim revisi dan minta diambilkan cetakan terbaru.",
     pitfalls: [
       "Menyalin hasil fetch ke `useState` lalu terjebak merawat dua versi data yang mudah tertinggal.",
       "Menaruh access token di `localStorage` sehingga skrip XSS apa pun bisa mencurinya.",
@@ -449,7 +449,7 @@ export const trackId = {
         "React memunculkan peringatan rekonsiliasi",
       ],
       answer: 1,
-      explain: "React mencocokkan berdasarkan posisi tree, tipe elemen, dan `key`—bukan cabang `?:` mana yang mengembalikan JSX. Posisi dan tipe `EditForm` yang sama membuat state Fiber lama tetap dipakai kecuali diberi `key={user.id}`.",
+      explain: "React mencocokkan berdasarkan posisi tree, tipe elemen, dan `key`, bukan cabang `?:` mana yang mengembalikan JSX. Posisi dan tipe `EditForm` yang sama membuat state Fiber lama tetap dipakai kecuali diberi `key={user.id}`.",
     },
     terms: [
       ['Pohon Fiber (unit kerja)', 'Struktur pohon internal React penyimpan state dan hook agar proses render bisa dijeda, dilanjutkan, atau dibatalkan sesuai prioritas.'],

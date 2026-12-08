@@ -21,7 +21,7 @@ const ivBase = {
   plan: [
     ['Minggu 1: Fondasi', [
       'Selesaikan materi Pemula di CS Fundamentals, C#, dan SQL',
-      'Kerjakan 7 soal coding yang easy, sambil menjelaskan dengan lantang',
+      'Kerjakan 7 soal coding yang easy sambil menjelaskan langkahnya secara lisan',
       'Tulis résumé-mu dengan impact formula',
       'Daftar 10 pengalaman yang bisa dijadikan cerita'
     ]],
@@ -72,7 +72,7 @@ const ivBase = {
   hiring: [
     "**Yang diukur interviewer.** Loop big tech menilai empat hal: coding, system design (mid-level+), cerita behavioral, dan kedalaman stack. Tiap interviewer menulis penilaian rubrik terpisah.",
     "**Poin di résumé memakai impact formula.** Tulis pencapaian X, terukur oleh Y, lewat langkah Z. Contohnya, “Menurunkan latency p95 API checkout dari 900 ms ke 180 ms dengan covering index dan output caching.”",
-    "**Belum punya nama perusahaan besar? Bangun bukti.** Capstone 3 dan 4 di program ini berkelas portofolio: di-deploy, dites, diukur. Sistem nyata dengan angka nyata mengalahkan daftar teknologi.",
+    "**Belum punya nama perusahaan besar? Bangun bukti.** Capstone 3 dan 4 di program ini layak masuk portofolio: di-deploy, dites, diukur. Sistem nyata dengan angka nyata mengalahkan daftar teknologi.",
     "**Referral melipatgandakan peluang lamaranmu direspons.** Hubungi engineer di perusahaan incaranmu dengan pesan singkat yang spesifik dan link ke karyamu. Berkontribusilah ke project open source yang mereka pakai.",
     "**Level.** Junior: menyelesaikan masalah yang sudah terdefinisi dengan kode yang rapi. Mid: memegang fitur dari ujung ke ujung dan mendesain komponen. Senior: memegang sistem, menangani ambiguitas, dan membuat orang lain jadi lebih baik. Arahkan cerita dan kedalaman design-mu ke level yang kamu lamar.",
     "**Atur urutan interview-mu.** Jadwalkan perusahaan yang kurang kamu incar lebih dulu sebagai latihan, dan kumpulkan final round berdekatan supaya offer-nya datang bersamaan.",
@@ -393,10 +393,10 @@ const design = {
         'Di luar scope: rekonsiliasi tagihan provider telekomunikasi, editor template visual WYSIWYG.'
       ],
       est: [
-        '50 juta pengguna aktif harian × rata-rata 4 notifikasi/hari ≈ 200 juta kiriman/hari (~2.300/d rata-rata, ~15.000/d saat flash sale).',
+        '50 juta pengguna aktif harian × rata-rata 4 notifikasi/hari ≈ 200 juta kiriman/hari (~2.300/dtk rata-rata, ~15.000/dtk saat flash sale).',
         'Setiap payload plus metadata rata-rata ~1 KB ≈ 200 GB log mentah/hari. Simpan 30 hari panas, lalu arsipkan log audit lama ke S3.'
       ],
-      tiers: [['Layanan Order / Auth / Promo'], ['Notification API (dedup + rate limit)', 'Relai outbox'], ['Antrean prioritas (OTP)', 'Antrean massal (Promo)', 'Worker kanal (Push / Email / SMS)'], ['Postgres (preferensi + outbox)', 'Redis (batas frekuensi)', 'Gateway vendor (FCM / SES / Twilio)', 'DLQ + log audit']],
+      tiers: [['Layanan Order / Auth / Promo'], ['Notification API (dedup + rate limit)', 'Outbox relay'], ['Antrean prioritas (OTP)', 'Antrean massal (Promo)', 'Worker kanal (Push / Email / SMS)'], ['Postgres (preferensi + outbox)', 'Redis (batas frekuensi)', 'Gateway vendor (FCM / SES / Twilio)', 'DLQ + log audit']],
       deep: [
         ['Isolasi prioritas & bulkhead', 'Jangan pakai satu antrean FIFO bersama untuk kode OTP 2FA dan promo 10 juta pesan. Pisahkan antrean dan pool worker menurut prioritas agar promo tidak menunda OTP.'],
         ['Keandalan & idempotency', 'Commit permintaan pengiriman lewat transactional outbox dengan cek deduplikasi Idempotency-Key dan event_id. Error 5xx sementara memakai retry exponential backoff + Full Jitter, lalu bounce permanen masuk Dead-Letter Queue.'],
@@ -407,22 +407,22 @@ const design = {
     },
     'search-autocomplete': {
       title: 'Typeahead & autocomplete pencarian',
-      prompt: 'Desain fitur autocomplete pencarian untuk situs e-commerce atau peta yang mengembalikan 10 saran kueri terbaik setiap pengguna mengetik satu huruf.',
+      prompt: 'Desain fitur autocomplete pencarian untuk situs e-commerce atau peta yang mengembalikan 10 saran query terbaik setiap pengguna mengetik satu huruf.',
       req: [
-        'Mengembalikan top-10 pelengkap awalan terurut untuk setiap ketikan hingga panjang ~30 karakter.',
+        'Mengembalikan top-10 saran autocomplete terurut untuk setiap ketikan hingga panjang ~30 karakter.',
         'Non-functional: latency p99 di bawah 50 ms end-to-end, ketersediaan tinggi, dan peringkat terbarui dari tren terkini tanpa mengganggu bacaan.',
         'Di luar scope: peringkat pencarian dokumen teks penuh (BM25), koreksi typo untuk dua kata sekaligus.'
       ],
       est: [
-        '50 juta DAU × 5 pencarian × 4 karakter diketik ≈ 1 miliar kueri awalan/hari (~12.000 QPS rata-rata, ~35.000 QPS puncak).',
+        '50 juta DAU × 5 pencarian × 4 karakter diketik ≈ 1 miliar query awalan/hari (~12.000 QPS rata-rata, ~35.000 QPS puncak).',
         'Simpan 20% istilah populer pada cache awalan top-10 untuk awalan ASCII hingga panjang 5. Trie aktif dan peta top-K cukup memakai beberapa GB RAM.'
       ],
       tiers: [['Browser / Mobile (debounce 100 ms + cache klien)'], ['Edge CDN', 'Load balancer'], ['Node Baca Typeahead (Trie / FST di memori)', 'Builder Trie Offline (Spark / Flink)'], ['Log pencarian Kafka', 'Agregator (hitung + decay eksponensial)', 'Object Storage (snapshot Trie)']],
       deep: [
-        ['Bacaan sub-50 ms lewat top-K pra-hitung', 'Jangan telusuri jutaan simpul anak Trie di setiap ketikan. Simpan daftar top-10 terurut di tiap simpul Trie untuk bacaan O(prefixLen), ditambah cache CDN dan browser pada awalan singkat (`a`..`app`).'],
-        ['Pembaruan offline terpisah', 'Jangan ubah Trie bacaan live secara sinkron. Alirkan kueri lewat Kafka dengan peluruhan bobot eksponensial agar tren hari ini unggul, lalu bangun snapshot tiap jam dan tukar pointer atomik di server baca.'],
-        ['Sharding berdasarkan rentang awalan', 'Saat kosakata melebihi RAM satu mesin, shard cluster baca menurut rentang awalan (`a–f`, `g–m`). Seimbangkan bobot kueri tiap rentang karena awalan `s` jauh lebih padat daripada `x`.'],
-        ['Kendali kebisingan & efisiensi klien', 'Terapkan debounce ~100–150 ms, batalkan request lama dengan AbortController atau RxJS switchMap, saring kata terlarang sebelum build snapshot, dan batasi panjang awalan.']
+        ['Bacaan sub-50 ms lewat top-K pra-hitung', 'Jangan telusuri jutaan child node Trie di setiap ketikan. Simpan daftar top-10 terurut di tiap simpul Trie untuk bacaan O(prefixLen), ditambah cache CDN dan browser pada awalan singkat (`a`..`app`).'],
+        ['Pembaruan offline terpisah', 'Jangan ubah Trie bacaan live secara sinkron. Alirkan query lewat Kafka dengan exponential decay bobot agar tren hari ini unggul, lalu bangun snapshot tiap jam dan tukar pointer atomik di server baca.'],
+        ['Sharding berdasarkan rentang awalan', 'Saat kosakata melebihi RAM satu mesin, shard cluster baca menurut rentang awalan (`a–f`, `g–m`). Seimbangkan bobot query tiap rentang karena awalan `s` jauh lebih padat daripada `x`.'],
+        ['Kebersihan input & efisiensi klien', 'Terapkan debounce ~100–150 ms, batalkan request lama dengan AbortController atau RxJS switchMap, saring kata terlarang sebelum build snapshot, dan batasi panjang awalan.']
       ],
       follow: ['Bagaimana mempersonalisasi top-10 saran sesuai riwayat pesanan pengguna tanpa meledakkan jumlah cache?', 'Bagaimana menayangkan berita viral dalam 2 menit ketika snapshot batch per jam terlalu lambat?', 'Mengapa FST (Finite State Transducer) jauh lebih hemat RAM daripada Trie berbasis pointer biasa?']
     }
@@ -518,7 +518,7 @@ const rapid = [
     ['Jelaskan specificity.', 'Saat rule bertabrakan, cascade mengecek origin dan !important, lalu inline style, cascade layer, skor specificity (id, class, element), lalu urutan baris. Satu id selalu menang melawan berapa pun class. Usahakan selector tetap rendah dan datar.'],
     ['Flexbox vs Grid?', 'Flexbox menata satu dimensi (baris atau kolom) mengikuti ukuran konten. Grid menata dua dimensi dengan baris dan kolom pasti. Pakai Grid untuk struktur halaman dan flexbox di dalam komponen.'],
     ['Apa yang dilakukan box-sizing: border-box?', 'Memasukkan padding dan border ke dalam width dan height, jadi elemen 300px tetap berukuran 300px meski ditambah padding berapa pun.'],
-    ['Kenapa z-index: 9999 bisa muncul di belakang z-index: 2?', 'z-index cuma mengurutkan elemen di dalam stacking context yang sama. Leluhur dengan transform, opacity, filter, atau z-index sendiri menciptakan batas yang tak bisa ditembus elemen di bawahnya.'],
+    ['Kenapa z-index: 9999 bisa muncul di belakang z-index: 2?', 'z-index cuma mengurutkan elemen di dalam stacking context yang sama. Elemen parent dengan transform, opacity, filter, atau z-index sendiri menciptakan batas yang tak bisa ditembus elemen di bawahnya.'],
     ['Bagaimana cara men-center sebuah element?', 'Pasang display: grid dan place-items: center di parent, atau display: flex dengan justify-content dan align-items ke center. Untuk block berlebar tetap, margin-inline: auto menengahkan ke kiri-kanan.'],
     ['Kenapa memakai Tailwind, dan apa kekurangannya?', 'Menyusun UI jadi cepat, skala desain seragam, tak perlu pusing menamai class, dan output CSS kecil. Kekurangannya meliputi HTML tampak padat, ada kurva belajar, dan harus rajin memecah komponen agar class tak berulang. Dasar CSS tetap wajib dikuasai.']
   ] },
@@ -541,7 +541,7 @@ const rapid = [
   { qs: [
     ['computed() vs linkedSignal() vs effect()?', 'computed() adalah state turunan read-only yang lazy dan tersimpan di cache. linkedSignal() membuat state writable yang otomatis reset saat signal sumber berubah tanpa memicu loop effect. Pakai effect() hanya untuk sinkronisasi ke sistem luar seperti localStorage, canvas, atau logging, jangan untuk menyalin antar-signal.'],
     ['Bagaimana cara kerja @Component({ imports }) di Angular modern?', 'Component bersifat standalone sejak awal tanpa perlu NgModule. Tiap component mendaftarkan directive, pipe, dan child component yang dipakai di template ke dalam imports, sehingga compiler membuang kode tak terpakai per component saat build.'],
-    ['Apa perbedaan element provider dan environment injector?', 'Pencarian dependensi menelusuri ElementInjector pada host element leluhur lebih dulu, lalu lanjut ke EnvironmentInjector dari provider route sampai root. Menaruh service di @Component({ providers }) memberi satu instance per instance component, sedangkan @Service() berbagi satu singleton di root.'],
+    ['Apa perbedaan element provider dan environment injector?', 'Pencarian dependensi menelusuri ElementInjector pada host element parent lebih dulu, lalu lanjut ke EnvironmentInjector dari provider route sampai root. Menaruh service di @Component({ providers }) memberi satu instance per instance component, sedangkan @Service() berbagi satu singleton di root.'],
     ['Kapan memakai switchMap vs exhaustMap vs concatMap?', 'switchMap membatalkan inner observable yang sedang berjalan dan cuma mempertahankan yang terbaru, pas untuk kotak pencarian typeahead. exhaustMap mengabaikan pemicu baru selagi request masih jalan agar form tidak terkirim ganda. concatMap mengantrekan request berurutan untuk penulisan serial.'],
     ['Bagaimana change detection zoneless OnPush dengan Signal menentukan apa yang di-render ulang?', 'Signal hanya memberi tahu view template yang membacanya saat render. View parent dan sibling yang tidak terkait dilewati begitu saja tanpa Zone.js mencegat event atau menyapu dari root ke bawah.'],
     ['Bagaimana seharusnya client Angular menangani auth guard dan error server bersama ASP.NET Core?', 'Guard fungsional CanActivateFn dan CanMatchFn mengurus redirect UX lewat RedirectCommand, sementara API ASP.NET Core tetap wajib menegakkan policy otorisasi di tiap endpoint. Interceptor memasang token atau header XSRF di satu tempat lalu memetakan RFC 9457 ProblemDetails ke error per field.']
@@ -558,7 +558,7 @@ const rapid = [
     ['Bandingkan Cache-Aside vs Write-Through, dan bagaimana menghentikan cache stampede?', 'Cache-Aside memuat miss saat diminta agar cuma data panas masuk RAM. Write-Through menulis cache dan DB serentak demi bacaan segar dengan tulis lebih lambat. Gabungkan miss serentak lewat single-flight, beri jitter acak pada TTL, dan saring ID fiktif memakai Bloom filter serta negative cache singkat.'],
     ['Mengapa Fixed Window meloloskan lonjakan 2x, dan bagaimana rate limiter terdistribusi tetap atomik?', 'Mereset penghitung pada detik :00 membolehkan klien mengirim 100% kuota di :59 dan 100% di :01. Sliding Window Counter atau Token Bucket menutup celah batas dengan memori O(1). Jalankan cek-dan-kurangi dalam satu skrip Lua Redis (EVALSHA) supaya pod paralel tidak meloloskan kuota berlebih di antara GET dan INCR.'],
     ['Kapan PgBouncer Transaction Mode membantu Postgres, dan bagaimana melindungi read-your-own-writes dari lag replika?', 'PgBouncer Transaction Mode memultipleks ribuan socket aplikasi lewat puluhan backend Postgres dengan melepas koneksi seusai COMMIT. Ini menekan RAM dan antrean snapshot. Untuk bacaan segera setelah tulis, lacak commit LSN atau arahkan pengguna itu sebentar ke primer agar replika tak menyajikan data basi.'],
-    ['Mengapa cincin consistent hash memakai 100–200 virtual nodes per host, dan apa yang diselesaikan bounded load?', 'Modulo hash(k) % N memindahkan ~80% key saat resize, sementara consistent hashing menjaga perpindahan dekat 1/N. Memasang 100–200 virtual nodes meratakan sebaran dan membagi failover server mati ke host tersisa. Bounded loads (c ≈ 1.25) melimpahkan hot key searah jarum jam agar satu host tak kewalahan.'],
+    ['Mengapa ring consistent hash memakai 100–200 virtual nodes per host, dan apa yang diselesaikan bounded load?', 'Modulo hash(k) % N memindahkan ~80% key saat resize, sementara consistent hashing menjaga perpindahan dekat 1/N. Memasang 100–200 virtual nodes meratakan sebaran dan membagi failover server mati ke host tersisa. Bounded loads (c ≈ 1.25) melimpahkan hot key searah jarum jam agar satu host tak kewalahan.'],
     ['Bagaimana Transactional Outbox mengatasi dual-write, dan mengapa perlu DLQ?', 'Dual-write menghilangkan event kalau proses mati di antara COMMIT DB dan Publish() broker. Menyimpan data domain serta outbox_events dalam satu transaksi SQL membuatnya atomik. Kirim lewat worker SKIP LOCKED atau Debezium WAL CDC, dedup di konsumen lewat processed_events, dan parkir payload rusak ke DLQ.'],
     ['Jelaskan quorum W + R > N, retry Idempotency-Key, dan fencing token Kleppmann.', 'Dari N replika, memilih ack tulis W dan baca R agar W + R > N menjamin irisan satu salinan tulis terbaru. Retry POST non-idempoten menyimpan (Idempotency-Key, request_hash, response) atomik dan membalas 422 bila payload berubah. Storage memvalidasi fencing token monoton (token > lastSeen) agar holder lease zombie tak menimpa data baru.']
   ] }

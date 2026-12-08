@@ -32,7 +32,7 @@ export const trackId = {
     quiz: {
       '000-rps-db-slowdown': ["Pada 1.000 RPS, perlambatan DB menaikkan rata-rata waktu respons dari 20 ms menjadi 400 ms. Apa yang terjadi pada jumlah request aktif (`L = λW`)?", ["Tetap 20 karena RPS sama", "Turun dari 20 ke 1", "Melonjak dari 20 menjadi 400, berisiko menghabiskan thread atau koneksi", "Turun setengah menjadi 10"], "Menurut Hukum Little (`L = λW`), `1.000 * 0,4 s` menghasilkan `400` request aktif bersamaan, naik dari `20`."],
       'many-requests-per-second': ["Sekitar berapa RPS rata-rata untuk 8,6 juta event per hari?", ["10 RPS", "100 RPS", "1.000 RPS", "8.600 RPS"], "Membagi `8.640.000` dengan `86.400` detik menghasilkan `100 RPS` rata-rata (sekitar 12 RPS per 1 juta event harian)."],
-      'calling-10-independent-microserv': ["Mengapa memanggil 10 microservice terpisah secara paralel memperbesar tail latency?", ["Serialisasi menggandakan ukuran payload", "Parent request menunggu respons paling lambat dari 10 panggilan itu", "HTTP/1.1 menjatuhkan setiap paket kesepuluh", "Cache DNS kedaluwarsa tiap hop"], "Jika setiap layanan punya ekor lambat 1%, memanggil 10 secara paralel membuat ~`1 - 0,99^10 ≈ 9,6%` kunjungan terkena panggilan lambat."]
+      'calling-10-independent-microserv': ["Mengapa memanggil 10 microservice terpisah secara paralel memperbesar tail latency?", ["Serialisasi menggandakan ukuran payload", "Parent request menunggu respons paling lambat dari 10 panggilan itu", "HTTP/1.1 menjatuhkan setiap paket kesepuluh", "Cache DNS kedaluwarsa tiap hop"], "Jika setiap layanan punya tail latency 1%, memanggil 10 secara paralel membuat ~`1 - 0,99^10 ≈ 9,6%` kunjungan terkena panggilan lambat."]
     }
   },
 
@@ -55,7 +55,7 @@ export const trackId = {
     ],
     practice: "Bandingkan kedua blok konfigurasi dengan edge aplikasimu. Petakan terminasi TLS, matikan proxy buffering untuk stream, lalu tentukan `max_ejection_percent` agar kapasitas bertahan saat gangguan parsial.",
     teach: "Bandingkan L4 load balancer dengan L7 proxy seperti Envoy. Jelaskan mengapa kombinasi cek aktif `/readyz` dan Outlier Detection pasif lebih kuat daripada memakai satu jenis saja.",
-    analogy: "L4 balancer melambaikan truk masuk jalur lewat pelat nomor tanpa membuka muatan. L7 proxy memeriksa surat jalan untuk mengarahkan muatan prioritas, menahan truk mogok, dan membagikan brosur cached.",
+    analogy: "L4 balancer mengarahkan truk ke jalur cukup lewat pelat nomor tanpa membuka muatan. L7 proxy memeriksa surat jalan untuk mengarahkan muatan prioritas, menahan truk mogok, dan membagikan brosur cached.",
     pitfalls: [
       "Menyetel cek `/health` yang melewatkan dependensi inti, atau justru menggagalkan readiness saat dependensi opsional terganggu sehingga balancer menyingkirkan semua server sehat.",
       "Memakai Round Robin ketika waktu respons terbentang dari 2 ms sampai 4 detik, menumpuk request berat di satu server.",
@@ -104,26 +104,26 @@ export const trackId = {
     terms: [
       ['Cache-Aside (Lazy Loading)', 'Aplikasi memeriksa cache dulu. Saat miss, ia membaca database, mengisi cache, lalu mengembalikan data sehingga hanya key populer yang memakai RAM.'],
       ['Write-Through vs Write-Behind', 'Write-Through memperbarui cache dan DB serempak untuk bacaan segar walau tulis lebih lambat. Write-Behind menampung tulis di cache dan mem-flush asinkron demi tulis cepat, berisiko hilang saat crash.'],
-      ['Kebijakan eviksi (`LRU`, `LFU`)', 'LRU membuang key paling lama tidak tersentuh. LFU melacak frekuensi akses dengan penghitung logaritmik di Redis agar scan batch jarang tidak mengusir data populer.']
+      ['Kebijakan eviction (`LRU`, `LFU`)', 'LRU membuang key paling lama tidak tersentuh. LFU melacak frekuensi akses dengan penghitung logaritmik di Redis agar scan batch jarang tidak menggeser data populer.']
     ],
     title: 'Lapisan cache, strategi tulis, dan caching HTTP',
-    why: "Caching memangkas latency baca dari milidetik menjadi mikrodetik dan menyerap trafik baca dari database. Namun invalidasi atau eviksi yang salah menyajikan data basi, memenuhi RAM, atau memperlambat tulis.",
+    why: "Caching memangkas latency baca dari milidetik menjadi mikrodetik dan menyerap trafik baca dari database. Namun invalidasi atau eviction yang salah menyajikan data stale, memenuhi RAM, atau memperlambat tulis.",
     points: [
       "Susun lapisan cache sedekat mungkin ke pemanggil: HTTP cache browser, CDN edge (`s-maxage`), lalu L1 RAM lokal (HybridCache atau `ristretto`). Gunakan Redis atau Valkey sebagai RAM L2 terdistribusi.",
       "Pasang header HTTP RFC 9111 pada bacaan publik: `Cache-Control: public, max-age=60, s-maxage=300, stale-while-revalidate=30`, `ETag` (`304 Not Modified`), dan `Vary`. Jangan pernah menaruh `Cache-Control: public` pada respons pribadi berbasis auth atau cookie.",
       "Pilih strategi tulis sesuai toleransi konsistensi. Cache-Aside pas untuk aplikasi dominan baca, Write-Through menjaga kesegaran langsung, dan Write-Behind cocok untuk counter analitik tinggi yang masih aman kehilangan buffer terakhir saat crash.",
-      "Atur kebijakan eviksi Redis `maxmemory` dengan sadar: pakai `allkeys-lru` untuk cache umum, `allkeys-lfu` bila scan latar mengotori urutan baru, dan hindari `noeviction` pada cache.",
+      "Atur kebijakan eviction Redis `maxmemory` dengan sadar: pakai `allkeys-lru` untuk cache umum, `allkeys-lfu` bila scan latar mengotori urutan baru, dan hindari `noeviction` pada cache.",
       "Tentukan tiga hal untuk tiap kunci cache sejak awal: skema deterministik (`sku:42:v2`), TTL terbatas dengan jitter, dan jalur invalidasi."
     ],
     predict: {
       prompt: "Thread A membaca `sku:42` saat cache miss (DB berisi harga `100`). Sebelum Thread A menulis ke Redis, Thread B mengubah DB menjadi `120` lalu menghapus `sku:42` di Redis. Barulah Thread A menulis `100` ke Redis ber-TTL 10 menit. Apa yang dilihat pembaca selama 10 menit berikutnya?",
       options: [
         "120, karena Thread B menghapus kunci paling akhir",
-        "100 (nilai basi), karena Thread A menimpa kunci yang baru dihapus memakai data lama",
+        "100 (nilai stale), karena Thread A menimpa kunci yang baru dihapus memakai data lama",
         "Error transaksi Redis membatalkan Thread A",
         "Selalu cache miss hingga DB dimulai ulang"
       ],
-      explain: "Thread A membaca `100` sebelum Thread B menulis `120`, lalu menulis Redis belakangan. Race klasik Cache-Aside ini menyisakan data basi hingga TTL habis, sebab itulah kunci butuh TTL terbatas plus versioning atau invalidasi CDC."
+      explain: "Thread A membaca `100` sebelum Thread B menulis `120`, lalu menulis Redis belakangan. Race klasik Cache-Aside ini menyisakan data stale hingga TTL habis, sebab itulah kunci butuh TTL terbatas plus versioning atau invalidasi CDC."
     },
     practice: "Jalankan contoh Go dengan `go run .` lalu buka **lab strategi caching** di atas. Ubah policy dari `LRU` ke `LFU`, baca kunci `A` tiga kali serta `B`/`C`/`D` sekali, lalu cek kunci mana yang bertahan.",
     teach: "Bandingkan Cache-Aside, Write-Through, dan Write-Behind memakai contoh harga produk atau penghitung tayang. Jelaskan dampak saat Redis restart pada masing-masing pola.",
@@ -131,10 +131,10 @@ export const trackId = {
     pitfalls: [
       "Menaruh `Cache-Control: public` atau lupa `Vary: Authorization` pada respons pengguna, menyebabkan CDN menyajikan profil Pengguna A ke Pengguna B.",
       "Membiarkan `maxmemory-policy` Redis pada `noeviction` di cluster cache sehingga penulisan gagal begitu RAM penuh.",
-      "Hanya bergantung pada penghapusan manual tanpa TTL, menyisakan entri basi selamanya setelah satu delete gagal."
+      "Hanya bergantung pada penghapusan manual tanpa TTL, menyisakan entri stale selamanya setelah satu delete gagal."
     ],
     quiz: {
-      'allkeys-lfu-beat-allkeys': ["Mengapa `allkeys-lfu` bisa mengungguli `allkeys-lru` saat laporan malam memindai 50.000 item lama?", ["LFU mengompres kunci otomatis", "LFU mencatat frekuensi akses sehingga scan sekali jalan tidak menggusur key panas yang sering dipakai", "LRU memblokir bacaan saat eviksi", "LFU menjamin konsistensi kuat"], "Pemindaian batch memenuhi ujung baru daftar LRU, sedangkan LFU menjaga item yang sering diakses tetap bertahan."],
+      'allkeys-lfu-beat-allkeys': ["Mengapa `allkeys-lfu` bisa mengungguli `allkeys-lru` saat laporan malam memindai 50.000 item lama?", ["LFU mengompres kunci otomatis", "LFU mencatat frekuensi akses sehingga scan sekali jalan tidak menggeser key panas yang sering dipakai", "LRU memblokir bacaan saat eviction", "LFU menjamin konsistensi kuat"], "Pemindaian batch memenuhi ujung baru daftar LRU, sedangkan LFU menjaga item yang sering diakses tetap bertahan."],
       'rfc-9111-cache-control': ["Direktif RFC 9111 `Cache-Control` mana yang membolehkan CDN menyajikan data baru kedaluwarsa sambil memperbaruinya di latar belakang?", ["`no-store`", "`must-revalidate`", "`stale-while-revalidate`", "`private`"], "`stale-while-revalidate=N` menyembunyikan latency validasi origin dari pengunjung selama jendela tenggang."],
       'write-behind-caching-risky': ["Kapan Write-Behind caching menjadi pilihan berisiko?", ["Penghitung tayang dan analitik", "Thumbnail statis permanen", "Saldo rekening atau stok barang di mana hilangnya buffer cache saat crash menghilangkan update ter-commit", "Catatan DNS"], "Write-Behind mengakui penulisan sebelum menyalin ke disk persisten, sehingga crash cache menghapus perubahan yang masih tertampung."]
     }
@@ -161,7 +161,7 @@ export const trackId = {
       options: [
         "1 query, karena Redis mengunci key yang kosong",
         "Hingga 500 query identik selagi panggilan pertama masih berjalan",
-        "0 query, karena Cache-Aside otomatis menyajikan data basi",
+        "0 query, karena Cache-Aside otomatis menyajikan data stale",
         "Tepat 2 query (primer + replika)"
       ],
       explain: "Kelima ratus bacaan melihat cache kosong sebelum satu pun selesai mengisi Redis, mengirim kawanan thundering herd 500× langsung ke database."
@@ -176,7 +176,7 @@ export const trackId = {
     ],
     quiz: {
       'standard-bloom-filter-guarantee': ["Apa jaminan 100% pasti dari Bloom filter standar?", ["Key pasti ada di dalam DB", "Bila filter mengembalikan `false`, key tersebut dipastikan TIDAK ada", "Nol false positive", "Hapus key O(1)"], "Bloom filter tidak pernah menghasilkan false negative. Bila satu bit hash bernilai 0, key tersebut belum pernah dimasukkan."],
-      'technique-stops-one-flash': ["Teknik apa yang menghentikan satu SKU flash-sale memenuhi satu shard Redis meski hit rate sudah 99,9%?", ["Snapshot RDB Redis lebih lama", "Beralih ke batas Fixed Window", "Cache mikro L1 di RAM lokal (TTL 1s) atau salting kunci baca (`sku:42#0..N`)", "Mematikan eviksi"], "Satu hot key menghantam satu shard Redis setiap bacaan. Menyerap bacaan di L1 app RAM atau salting antar shard menyingkirkan bottleneck tersebut."],
+      'technique-stops-one-flash': ["Teknik apa yang menghentikan satu SKU flash-sale memenuhi satu shard Redis meski hit rate sudah 99,9%?", ["Snapshot RDB Redis lebih lama", "Beralih ke batas Fixed Window", "Cache mikro L1 di RAM lokal (TTL 1 dtk) atau salting kunci baca (`sku:42#0..N`)", "Mematikan eviction"], "Satu hot key menghantam satu shard Redis setiap bacaan. Menyerap bacaan di L1 app RAM atau salting antar shard menyingkirkan bottleneck tersebut."],
       'add-10-20-random': ["Mengapa menambah jitter acak 10% hingga 20% pada TTL cache saat warm-up massal?", ["Mencegah satu kelompok key kedaluwarsa bersamaan (cache avalanche)", "Menghemat RAM per key di Redis", "Memaksakan urutan LRU", "Melewati Origin Shield CDN"], "Jitter menyebar waktu kedaluwarsa sepanjang beberapa menit agar pembaruan latar stabil tanpa lonjakan serentak."]
     }
   },
@@ -205,9 +205,9 @@ export const trackId = {
         "101 request lolos sebelum backoff aktif",
         "0 request lolos karena selisih jam"
       ],
-      explain: "Fixed Window mereset penghitungnya pada `12:01:00`, sehingga klien bisa mengirim `2×` batas melewati sambungan menit. Sliding Window Counter, Token Bucket, atau GCRA menutup celah ini."
+      explain: "Fixed Window mereset penghitungnya pada `12:01:00`, sehingga klien bisa mengirim `2×` batas melewati pergantian menit. Sliding Window Counter, Token Bucket, atau GCRA menutup celah ini."
     },
-    practice: "Buka **lab rate limiting** di atas dan uji lonjakan tepi `:09` (`Lompat ke :09` -> `Burst ×4` -> `Maju +2d` -> `Burst ×4`). Amati Fixed Window meloloskan batas `2×`, sementara Sliding Window Counter, Token Bucket, dan Leaky Bucket menolaknya.",
+    practice: "Buka **lab rate limiting** di atas dan uji lonjakan tepi `:09` (`Lompat ke :09` -> `Burst ×4` -> `Maju +2 dtk` -> `Burst ×4`). Amati Fixed Window meloloskan batas `2×`, sementara Sliding Window Counter, Token Bucket, dan Leaky Bucket menolaknya.",
     teach: "Jelaskan mengapa rate limiter terdistribusi mengeksekusi cek-dan-kurangi dalam satu skrip Lua Redis atau perintah atomik. Bandingkan Token Bucket dengan Leaky Bucket.",
     analogy: "Token Bucket itu kartu kereta berisi hingga `b` tiket yang diisi tiap jam agar rombongan kecil bisa masuk bersama. Leaky Bucket itu palang mekanis yang berputar pada satu ketukan tetap.",
     pitfalls: [
@@ -216,9 +216,9 @@ export const trackId = {
       "Membatasi hanya lewat IP di balik NAT kantor atau proxy CGNAT seluler, ikut memblokir ribuan pengguna lain yang tidak bersalah."
     ],
     quiz: {
-      'rate-limiting-approach-prevents': ["Pendekatan rate limiting mana yang mencegah klien mengirim dua kali kuota melintasi `:59` dan `:01` sekaligus mempertahankan memori `O(1)` per pengguna?", ["Fixed Window Counter", "Sliding Window Counter", "Log Redis tanpa eviksi", "Caching ETag HTTP"], "Sliding Window Counter membobot hitungan jendela lalu menurut fraksi tumpang tindihnya hanya dengan dua angka per klien."],
+      'rate-limiting-approach-prevents': ["Pendekatan rate limiting mana yang mencegah klien mengirim dua kali kuota melintasi `:59` dan `:01` sekaligus mempertahankan memori `O(1)` per pengguna?", ["Fixed Window Counter", "Sliding Window Counter", "Log Redis tanpa eviction", "Caching ETag HTTP"], "Sliding Window Counter membobot hitungan jendela sebelumnya menurut fraksi tumpang tindihnya hanya dengan dua angka per klien."],
       'according-ietf-ratelimit-headers': ["Menurut draf header RateLimit IETF dan RFC 9111, bagaimana klien menyikapi header `RateLimit` pada respons dari cache perantara (`Age > 0`)?", ["Menggandakan sisa kuota", "Mengabaikan header `RateLimit` pada respons cache", "Memaksa retry dengan `Retry-After: 0`", "Menyimpannya di localStorage selamanya"], "Header cached mencatat kondisi origin saat disimpan, bukan sisa kuota aktif, jadi klien mengabaikannya ketika `Age > 0`."],
-      'distinguishes-rate-limiting-429': ["Apa beda rate limiting (`429`) dan load shedding (`503`)?", ["429 menegakkan kuota per klien, sedangkan 503 membuang kelebihan trafik total demi menjaga kesehatan server", "429 khusus TCP, 503 khusus UDP", "503 hanya berjalan di CDN", "429 otomatis di-retry browser"], "Rate limiting mengisolasi penyewa yang berisik. Load shedding menjaga kesehatan server secara menyeluruh saat kapasitas total penuh."]
+      'distinguishes-rate-limiting-429': ["Apa beda rate limiting (`429`) dan load shedding (`503`)?", ["429 menegakkan kuota per klien, sedangkan 503 membuang kelebihan trafik total demi menjaga kesehatan server", "429 khusus TCP, 503 khusus UDP", "503 hanya berjalan di CDN", "429 otomatis di-retry browser"], "Rate limiting mengisolasi noisy neighbor yang membebani antrean. Load shedding menjaga kesehatan server secara menyeluruh saat kapasitas total penuh."]
     }
   },
 
@@ -226,14 +226,14 @@ export const trackId = {
     splits: ['Mini LSM-Tree (MemTable + WAL)', 'Database Selection Matrix'],
     terms: [
       ['Mesin penyimpan B-Tree', 'Halaman berukuran tetap (misalnya 8 KB di Postgres dan SQL Server) yang diperbarui di tempat. Cepat untuk baca dan rentang, dengan page split pada tulis acak.'],
-      ['LSM-Tree (Log-Structured Merge)', 'Menulis berurutan ke WAL serta MemTable terurut di RAM, lalu mem-flush SSTable imutabel ke disk. Cepat saat tulis, sementara bacaan memeriksa MemTable plus Bloom filter dan SSTable.'],
+      ['LSM-Tree (Log-Structured Merge)', 'Menulis berurutan ke WAL serta MemTable terurut di RAM, lalu mem-flush SSTable immutable ke disk. Cepat saat tulis, sementara bacaan memeriksa MemTable plus Bloom filter dan SSTable.'],
       ['Write vs Read amplification', 'Write amplification menghitung byte yang ditulis ke disk per tulis logis (seperti kompaksi LSM). Read amplification menghitung berapa pencarian file yang dibutuhkan tiap pembacaan antar level SSTable.']
     ],
     title: 'Mesin penyimpanan dan pemilihan database: B-Tree vs LSM-Tree',
-    why: "Kekuatan database berakar dari mesin disk-nya. PostgreSQL unggul untuk transaksi campuran sedangkan Cassandra menyerap aliran tulis masif karena B-Tree mengubah halaman di tempat, sementara LSM-Tree menumpuk SSTable imutabel.",
+    why: "Kekuatan database berakar dari mesin disk-nya. PostgreSQL unggul untuk transaksi campuran sedangkan Cassandra menyerap aliran tulis masif karena B-Tree mengubah halaman di tempat, sementara LSM-Tree menumpuk SSTable immutable.",
     points: [
       "Mesin B-Tree (PostgreSQL, SQL Server, MySQL InnoDB) memberi pembacaan titik stabil dan scan rentang terurut lewat satu lintasan pohon. Tulis acak berat membayar biaya I/O acak dan pemecahan halaman.",
-      "Mesin LSM-Tree (RocksDB, Cassandra, ScyllaDB, Pebble) mengubah tulis acak menjadi append berurutan ke WAL dan MemTable. Mesin mem-flush SSTable imutabel yang nanti dikompaksi di latar belakang.",
+      "Mesin LSM-Tree (RocksDB, Cassandra, ScyllaDB, Pebble) mengubah tulis acak menjadi append berurutan ke WAL dan MemTable. Mesin mem-flush SSTable immutable yang nanti dikompaksi di latar belakang.",
       "Karena bacaan LSM memeriksa MemTable beserta beberapa level SSTable, tiap SSTable membawa Bloom filter untuk melewati file yang pasti tidak punya kunci tersebut.",
       "Pilih data store berdasar pola akses: OLTP relasional untuk join ACID, MongoDB untuk dokumen, atau Redis dan DynamoDB demi kecepatan kunci. Pakai ClickHouse untuk analitik dan S3 untuk media.",
       "Keluarkan biner besar seperti gambar dan PDF dari tabel SQL. Simpan metadata serta URI di SQL, lalu alirkan file langsung ke object storage seperti S3 atau MinIO."
@@ -248,7 +248,7 @@ export const trackId = {
     ],
     quiz: {
       'lsm-tree-handle-heavier': ["Mengapa LSM-Tree menahan beban tulis berkelanjutan jauh lebih besar dibanding B-Tree tradisional?", ["Ia meninggalkan WAL dan mengorbankan durabilitas", "Tulis masuk berurutan ke WAL dan MemTable, menghindari pemecahan halaman 8 KB acak di tempat", "Semua tabel disimpan di CSS", "Ia tidak pernah mengurutkan key"], "Append WAL berurutan plus flush MemTable menghindari I/O read-modify-write acak pada halaman B-Tree."],
-      'lsm-tree-delete-record': ["Bagaimana LSM-Tree menghapus baris pada SSTable imutabel?", ["Menimpa byte di tempat dengan angka nol", "Menambahkan penanda tombstone agar versi lama dibuang saat kompaksi", "Membangun ulang database secara sinkron", "Memakai trigger SQL"], "SSTable tidak berubah di disk. Operasi hapus menambah tombstone yang menutupi entri lama sampai kompaksi berjalan."],
+      'lsm-tree-delete-record': ["Bagaimana LSM-Tree menghapus baris pada SSTable immutable?", ["Menimpa byte di tempat dengan angka nol", "Menambahkan penanda tombstone agar versi lama dibuang saat kompaksi", "Membangun ulang database secara sinkron", "Memakai trigger SQL"], "SSTable tidak berubah di disk. Operasi hapus menambah tombstone yang menutupi entri lama sampai kompaksi berjalan."],
       'mb-user-uploaded-kyc': ["Di mana PDF KYC 2 MB unggahan pengguna harus disimpan dalam sistem pesanan atau pinjaman?", ["Di dalam kolom PostgreSQL BYTEA atau SQL Server VARBINARY(MAX)", "Di-encode Base64 di string Redis", "Di object storage S3 atau MinIO dengan presigned URL berbatas waktu dan metadata SQL", "Di dalam cookie browser"], "Object storage menangani biner besar dengan biaya murah lewat unggah langsung, menjaga backup SQL dan buffer pool RAM tetap ramping."]
     }
   },
@@ -261,12 +261,12 @@ export const trackId = {
       ['Geohash & Uber H3', 'Grid spasial yang mengubah `(lat, lon)` menjadi awalan string terurut (persegi Geohash) atau ID sel heksagon 64-bit (`H3` berjarak seragam).']
     ],
     title: 'Mesin pencari dan indeks spasial: inverted index, BM25, dan H3',
-    why: "Indeks B-Tree relasional kedodoran pada dua fitur umum: pencarian substring berperingkat (`LIKE '%espresso%'`) dan kueri radius cepat (`pengemudi dalam radius 2 km`). Keduanya butuh tata letak indeks khusus.",
+    why: "Indeks B-Tree relasional kedodoran pada dua fitur umum: pencarian substring berperingkat (`LIKE '%espresso%'`) dan query radius cepat (`pengemudi dalam radius 2 km`). Keduanya butuh tata letak indeks khusus.",
     points: [
       "B-Tree mengindeks awalan dari kiri ke kanan, sehingga `LIKE '%term%'` memindai seluruh tabel. Elasticsearch dan OpenSearch memecah teks menjadi inverted index (`term -> [docIDs]`).",
       "BM25 mengungguli TF-IDF lewat efek jenuh pengulangan kata (`k1`) dan normalisasi panjang (`b`) supaya deskripsi panjang penuh kata kunci tidak mengalahkan judul singkat.",
-      "Perlakukan mesin pencari sebagai indeks baca sekunder, bukan penyimpan utama. Sinkronkan pembaruan SQL lewat stream Outbox atau CDC lalu terapkan toleransi typo serta sinonim saat kueri.",
-      "Indeks B-Tree terpisah di `(lat)` dan `(lon)` memindai kotak terlalu besar untuk kueri radius. Petakan ruang 2D ke sel 1D memakai Geohash, Quadtree, PostGIS R-Tree (GiST), atau Uber H3.",
+      "Perlakukan mesin pencari sebagai indeks baca sekunder, bukan penyimpan utama. Sinkronkan pembaruan SQL lewat stream Outbox atau CDC lalu terapkan toleransi typo serta sinonim saat query.",
+      "Indeks B-Tree terpisah di `(lat)` dan `(lon)` memindai kotak terlalu besar untuk query radius. Petakan ruang 2D ke sel 1D memakai Geohash, Quadtree, PostGIS R-Tree (GiST), atau Uber H3.",
       "Waspadai sambungan tepi Geohash karena titik berdekatan di seberang garis grid bisa punya nol karakter awalan yang sama. Periksa sel target ditambah 8 tetangganya, atau gunakan heksagon Uber H3 yang keenam tetangganya berjarak seragam."
     ],
     practice: "Jalankan `go run .` dan lihat mengapa dokumen `3` (`\"keyboard keycaps\"`) mengungguli dokumen `2` di BM25 walau sama-sama memuat `'keyboard'` sekali. Bandingkan `(-0.001, 0.001)` dan `(0.001, -0.001)` di dekat `(0, 0)` untuk mengamati batas awalan Geohash.",
@@ -279,7 +279,7 @@ export const trackId = {
     ],
     quiz: {
       'bm25-match-inside-word': ["Di BM25, mengapa kecocokan di judul 2 kata mendapat skor lebih tinggi dibanding kecocokan di deskripsi 200 kata?", ["Normalisasi panjang field (`b`) memberi nilai lebih tinggi pada field singkat", "Inverted index melewati dokumen panjang", "BM25 mengurutkan sesuai abjad", "IDF menghapus kata yang sering muncul"], "Normalisasi panjang mencegah deskripsi panjang yang ramai mengungguli judul singkat."],
-      'geohash-queries-check-target': ["Mengapa kueri Geohash memeriksa sel target sekaligus 8 sel tetangganya?", ["Agar terurut sesuai abjad", "Koordinat berdekatan di seberang garis batas grid dapat memiliki nol karakter awalan Geohash yang sama", "Geohash hanya mengkodekan garis lintang", "SQL LIKE mewajibkan 9 pola"], "Dua titik berjarak 10 meter melintasi garis ekuator atau meridian utama mempunyai awalan yang sama sekali berbeda."],
+      'geohash-queries-check-target': ["Mengapa query Geohash memeriksa sel target sekaligus 8 sel tetangganya?", ["Agar terurut sesuai abjad", "Koordinat berdekatan di seberang garis batas grid dapat memiliki nol karakter awalan Geohash yang sama", "Geohash hanya mengkodekan garis lintang", "SQL LIKE mewajibkan 9 pola"], "Dua titik berjarak 10 meter melintasi garis ekuator atau meridian utama mempunyai awalan yang sama sekali berbeda."],
       'geometric-advantage-made-uber': ["Keunggulan geometri apa yang membuat Uber memilih bentuk heksagon untuk H3 dibanding persegi atau segitiga?", ["Heksagon butuh bit separuh lebih sedikit", "Keenam tetangga berjarak sama persis dari pusat sel tanpa distorsi diagonal", "Persegi tidak bisa menutupi permukaan bola", "PostGIS hanya mendukung heksagon"], "Grid persegi memiliki tetangga tepi dekat (`1×`) dan sudut jauh (`√2×`), sedangkan heksagon menyamakan jarak setiap langkah."]
     }
   },
@@ -289,7 +289,7 @@ export const trackId = {
     terms: [
       ['PgBouncer Transaction Mode', 'Mengembalikan koneksi backend DB ke pool tiap selesai `COMMIT` atau `ROLLBACK`. Ribuan socket aplikasi yang menganggur bisa berbagi puluhan backend Postgres.'],
       ['Replication lag (`LSN`)', 'Jeda waktu antara commit di primer sampai replika baca memutar catatan WAL-nya. Membawa commit LSN memungkinkan bacaan penting menunggu atau dialihkan ke primer demi read-your-own-writes.'],
-      ['Partitioning vs Sharding', 'Partitioning membagi satu tabel menjadi tabel anak fisik di satu host DB demi pruning kueri dan penghapusan `DROP TABLE` instan. Sharding menyebar data lintas server DB terpisah.']
+      ['Partitioning vs Sharding', 'Partitioning membagi satu tabel menjadi tabel anak fisik di satu host DB demi pruning query dan penghapusan `DROP TABLE` instan. Sharding menyebar data lintas server DB terpisah.']
     ],
     title: 'Scaling database: pooling, replika, partisi, dan sharding',
     why: "Membuka 5.000 koneksi Postgres untuk 500 pod menguras scheduler OS dan memakan gigabyte RAM. Scale SQL bertahap: rapikan indeks dan transaction pool dulu, lalu alihkan bacaan ke replika. Partisi tabel di satu host sebelum membagi shard lintas node.",
@@ -298,7 +298,7 @@ export const trackId = {
       "Pada Transaction Mode, hindari state level sesi (`SET TIME ZONE`, `PREPARE`, `LISTEN`, session advisory lock) kecuali kamu mengonfigurasi `max_prepared_statements` di PgBouncer.",
       "Replika asinkron tertinggal saat trafik tulis tinggi. Lindungi read-your-own-writes pasca checkout atau edit profil memakai cookie commit LSN atau mengarahkan bacaan pengguna ke primer beberapa detik.",
       "Partisi rentang deklaratif PostgreSQL (`PARTITION BY RANGE (created_at)`) memangkas pemindaian ke satu tabel bulanan dan mengganti vacuum `DELETE` berjam-jam menjadi `DROP TABLE` seketika.",
-      "Pilih shard key ber-kardinalitas tinggi (`tenant_id` atau `user_id`) yang cocok dengan pola kueri utama. Kueri tanpa shard key memicu scan scatter-gather ke setiap shard.",
+      "Pilih shard key ber-kardinalitas tinggi (`tenant_id` atau `user_id`) yang cocok dengan pola query utama. Query tanpa shard key memicu scan scatter-gather ke setiap shard.",
       "Join lintas shard dan `AUTO_INCREMENT` gagal pada shard terpisah. Buat ID 64-bit terurut waktu (Snowflake atau UUIDv7) lalu siapkan tampilan lintas shard di read model."
     ],
     predict: {
@@ -329,7 +329,7 @@ export const trackId = {
   hashing: {
     splits: ['Modulo Remapping Collapse', 'Hash Ring + Virtual Nodes', 'Bounded-Load Balancing'],
     terms: [
-      ['Cincin consistent hashing', 'Menaruh node dan key di satu ruang hash melingkar `[0, 2^32)` atau `2^64`. Setiap key jatuh ke node searah jarum jam berikutnya, jadi tambah atau hapus 1 node memindah ~`1/N` key.'],
+      ['Ring consistent hashing', 'Menaruh node dan key di satu ruang hash melingkar `[0, 2^32)` atau `2^64`. Setiap key jatuh ke node searah jarum jam berikutnya, jadi tambah atau hapus 1 node memindah ~`1/N` key.'],
       ['Virtual nodes (`vnodes`)', 'Beberapa titik cincin (`nodeA#0`, `nodeA#1`) per server. Memakai 100 hingga 200 vnodes menekan ketimpangan distribusi di bawah ±5% dan meratakan beban failover ke survivor.'],
       ['Bounded-load hashing', 'Membatasi beban tiap node pada `ceil(avgLoad * (1 + ε))` (misalnya `c = 1.25`) dan menggeser ke node searah jarum jam berikutnya bila penuh, meredam overload hot key.']
     ],
@@ -337,8 +337,8 @@ export const trackId = {
     why: "Shard Redis terpartisi dan cache Layer-7 stateful kehilangan hit rate bila scaling mengosongkan semua key. Consistent hashing dengan virtual nodes menjaga cache hangat saat topologi berubah, sedangkan bounded load melindungi host dari hot key viral.",
     points: [
       "Hashing modulo (`hash(k) % N`) pecah saat cluster berganti ukuran: mengubah `N` dari `4` ke `5` merutekan ulang ~80% (`4/5`) key seketika.",
-      "Pada cincin consistent hash berisi `N` node, menambah atau melepas satu node cuma memindahkan ~`1/N` key (antara node itu dan tetangganya berlawanan arah jarum jam).",
-      "Satu titik per server menciptakan busur timpang. Memberi tiap host 100 hingga 200 virtual nodes meratakan distribusi dan membuat server bermemori `2×` bisa menampung `2×` vnode.",
+      "Pada ring consistent hash berisi `N` node, menambah atau melepas satu node cuma memindahkan ~`1/N` key (antara node itu dan tetangganya berlawanan arah jarum jam).",
+      "Satu titik per server menciptakan segmen ring timpang. Memberi tiap host 100 hingga 200 virtual nodes meratakan distribusi dan membuat server bermemori `2×` bisa menampung `2×` vnode.",
       "Binary search (`slices.BinarySearchFunc`) atas slice terurut uint32/uint64 menuntaskan lookup dalam hitungan mikrodetik `O(log(N * V))` tanpa alokasi tambahan.",
       "Consistent hashing biasa tetap membebani satu node untuk satu key viral. Bounded-load hashing (`cap = ceil(loadRatio * c)`, `c ≈ 1.25`, dipakai HAProxy dan Maglev) melimpahkan trafik berlebih ke node berikutnya.",
       "Ketika `N` kurang dari 100 backend, Rendezvous (Highest Random Weight) hashing memilih `argmax node hash(key, node)` dengan perpindahan minimal `1/N` tanpa state cincin."
@@ -351,7 +351,7 @@ export const trackId = {
         "Tepat 2.500 key (25%)",
         "0 key sampai TTL lama habis"
       ],
-      explain: "Mengganti pembagi dari `4` ke `5` mengubah hasil `h % 4` vs `h % 5` untuk 16 dari 20 angka (`80%`). Cincin consistent hash hanya memindahkan ~`1/5` (`20%`)."
+      explain: "Mengganti pembagi dari `4` ke `5` mengubah hasil `h % 4` vs `h % 5` untuk 16 dari 20 angka (`80%`). Ring consistent hash hanya memindahkan ~`1/5` (`20%`)."
     },
     practice: "Buka **lab consistent hashing** di atas, klik `150 vnode`, dan amati sebaran key merata ke semua server. Klik `+ Tambah Node E (4 -> 5)` lalu bandingkan angka `Consistent Ring Churn` dengan Modulo Naif.",
     teach: "Jelaskan mengapa menambah virtual nodes memperbaiki pemerataan kunci di kondisi normal sekaligus pemulihan saat satu server cache jatuh.",
@@ -362,9 +362,9 @@ export const trackId = {
       "Mengira consistent hashing sendirian mengatasi hot key. Satu key viral tetap mengarah ke satu replika kecuali dipasangi cache L1 atau bounded load."
     ],
     quiz: {
-      'dynamodb-cassandra-redis-proxies': ["Mengapa DynamoDB, Cassandra, dan proxy Redis memberi 100 hingga 200 virtual nodes per mesin fisik?", ["Untuk mengompres payload hot key di semua replika", "Mengurangi ketimpangan partisi dan menyebar beban failover ke seluruh mesin yang bertahan", "Untuk melewati normalisasi key MurmurHash3", "Menjamin linearizability kuat antar-rak"], "Banyaknya vnode menyamakan ukuran busur acak dan mencegah tetangga searah jarum jam memikul 100% beban node mati."],
+      'dynamodb-cassandra-redis-proxies': ["Mengapa DynamoDB, Cassandra, dan proxy Redis memberi 100 hingga 200 virtual nodes per mesin fisik?", ["Untuk mengompres payload hot key di semua replika", "Mengurangi ketimpangan partisi dan menyebar beban failover ke seluruh mesin yang bertahan", "Untuk melewati normalisasi key MurmurHash3", "Menjamin linearizability kuat antar-rak"], "Banyaknya vnode menyamakan ukuran segmen acak dan mencegah tetangga searah jarum jam memikul 100% beban node mati."],
       'bounded-loads-capacity-factor': ["Apa yang diubah `bounded loads` (faktor kapasitas `c ≈ 1.25`) saat terjadi lonjakan hot key?", ["Mengunci partisi panas tersebut permanen ke leader", "Melimpahkan kelebihan request di atas `cap` ke server fisik berbeda berikutnya searah jarum jam", "Mengeluarkan entri yang cocok setiap kali ada tulis baru", "Menolak request langsung dengan HTTP 429"], "Bounded-load hashing membatasi tiap host di dekat `1.25×` rata-rata sambil menjaga lokalitas saat beban normal."],
-      '10-node-consistent-hash': ["Dalam cincin consistent hash 10 node ber-vnode seimbang, sekitar berapa persen key pindah bila 1 node baru bergabung?", ["~90%", "~50%", "~9–10% (`1 / 11`)", "0%"], "Hanya key di dalam segmen yang diambil alih node ke-11 yang berpindah (`1 / (N + 1)`)."]
+      '10-node-consistent-hash': ["Dalam ring consistent hash 10 node ber-vnode seimbang, sekitar berapa persen key pindah bila 1 node baru bergabung?", ["~90%", "~50%", "~9–10% (`1 / 11`)", "0%"], "Hanya key di dalam segmen yang diambil alih node ke-11 yang berpindah (`1 / (N + 1)`)."]
     }
   },
 
@@ -373,7 +373,7 @@ export const trackId = {
     terms: [
       ['Masalah Dual-write', 'Menulis ke PostgreSQL lalu mengirim ke Kafka atau RabbitMQ terpisah dalam satu request. Crash atau timeout di antara kedua panggilan membuat ledger dan event tidak sinkron.'],
       ['Transactional Outbox + CDC', 'Menyisipkan baris domain serta baris `outbox_events` dalam satu transaksi SQL. Worker `SKIP LOCKED` atau Debezium WAL CDC mengirim baris ke broker.'],
-      ['Dead-Letter Queue (DLQ)', 'Antrean samping yang menampung pesan beracun yang berulang kali gagal parsing atau retry sehingga partisi sehat terus melaju saat tim memeriksa kerusakannya.']
+      ['Dead-Letter Queue (DLQ)', 'Antrean samping yang menampung poison message yang berulang kali gagal parsing atau retry sehingga partisi sehat terus melaju saat tim memeriksa kerusakannya.']
     ],
     title: 'Pesan asinkron, transactional outbox, CDC, dan DLQ',
     why: "Layanan bisa crash persis di antara `COMMIT` SQL dan `Publish()` broker. Transactional Outbox bersama konsumen idempoten mengubah dual-write berisiko menjadi pengiriman at-least-once tanpa two-phase commit terdistribusi.",
@@ -405,7 +405,7 @@ export const trackId = {
     terms: [
       ['Full Jitter backoff', 'Rumus AWS Builders Library `sleep = rand[0, min(cap, base * 2^attempt)]`. Mengacak waktu jeda retry agar layanan yang baru pulih tidak langsung dihantam gelombang serentak.'],
       ['Circuit Breaker', 'Mesin state (`Closed -> Open -> Half-Open`) yang gagal cepat saat error melewati ambang batas, melindungi server hilir dan melepas thread pemanggil.'],
-      ['Pola Bulkhead', 'Semafor berbatas atau pool worker terpisah per dependensi supaya satu gateway SMS pihak ketiga yang lambat tidak menghabiskan slot milik jalur checkout.']
+      ['Pola Bulkhead', 'Semaphore berbatas atau pool worker terpisah per dependensi supaya satu gateway SMS pihak ketiga yang lambat tidak menghabiskan slot milik jalur checkout.']
     ],
     title: 'Ketahanan sistem: timeout, jittered backoff, circuit breaker, dan bulkhead',
     why: "Loop retry tanpa timeout, jitter, atau circuit breaker memperburuk perlambatan kecil menjadi badai retry berjam-jam. Klien keluar di produksi wajib punya timeout berbatas, backoff ber-jitter dengan anggaran retry, circuit breaker, dan sekat bulkhead.",
@@ -414,11 +414,11 @@ export const trackId = {
       "Hindari jeda tetap atau `2^attempt` murni di armada server. Pod yang gagal serempak di `t = 0` bangun bersama di `1s`, `2s`, dan `4s`, sedangkan Full Jitter menyebar waktu tunggu di `[0, window]`.",
       "Pasang anggaran retry (misalnya maksimal 20% RPS tambahan di atas baseline). Ketika 90% panggilan sudah gagal, mengulang `3×` per request membanjiri sistem 4× lipat saat kapasitas terlemah.",
       "Pasang Circuit Breaker: `Closed` berpindah ke `Open` (gagal cepat dalam `0 ms`) selama periode cooldown. Sesudahnya, `Half-Open` menguji probe canary sebelum menutup lagi.",
-      "Pisahkan upstream lambat memakai bulkhead berupa semafor berbatas atau pool HTTP terpisah agar kemacetan `/pdf-export` tak mengganggu `/checkout`.",
+      "Pisahkan upstream lambat memakai bulkhead berupa semaphore berbatas atau pool HTTP terpisah agar kemacetan `/pdf-export` tak mengganggu `/checkout`.",
       "Ulangi hanya operasi idempoten (`GET`, `HEAD`, `PUT`, `DELETE`, atau `POST` bersama `Idempotency-Key`) supaya timeout jaringan tak menimbulkan tagihan ganda."
     ],
     predict: {
-      prompt: "Payment gateway tumbang selama `3` detik selagi `1.000` request API berjalan. Setiap pemanggil mengulang hingga `5` kali memakai backoff deterministik (`1s`, `2s`, `4s`, `8s`, `16s`). Apa yang terjadi saat gateway menyala lagi pada `t = 3.1d`?",
+      prompt: "Payment gateway tumbang selama `3` detik selagi `1.000` request API berjalan. Setiap pemanggil mengulang hingga `5` kali memakai backoff deterministik (`1s`, `2s`, `4s`, `8s`, `16s`). Apa yang terjadi saat gateway menyala lagi pada `t = 3.1 dtk`?",
       options: [
         "Trafik pulih lancar pada QPS normal",
         "Gelombang retry serentak melonjak bersamaan dan membebani ulang gateway yang baru pulih",
@@ -427,7 +427,7 @@ export const trackId = {
       ],
       explain: "Backoff deterministik menyatukan ribuan pemanggil ke detik bangun yang sama persis dan melipatgandakan beban (`5×`). Full Jitter, anggaran retry, dan circuit breaker memutus gelombang serentak."
     },
-    practice: "Buka **lab circuit breaker** di atas, setel kesehatan downstream ke `Putus Total (100% gagal)`, lalu klik `Burst ×6` untuk memicu `OPEN`. Klik `Majukan Cooldown (+5d)` dua kali menuju `HALF_OPEN` dan bandingkan sebaran `Tanpa Jitter` vs `Full Jitter`.",
+    practice: "Buka **lab circuit breaker** di atas, setel kesehatan downstream ke `Putus Total (100% gagal)`, lalu klik `Burst ×6` untuk memicu `OPEN`. Klik `Majukan Cooldown (+5 dtk)` dua kali menuju `HALF_OPEN` dan bandingkan sebaran `Tanpa Jitter` vs `Full Jitter`.",
     teach: "Jelaskan mengapa mengulang tiap hop RPC pada pohon panggilan 4 lapis (`A -> B -> C -> D`, masing-masing retry `3×`) mengubah gangguan kecil menjadi trafik `81×`. Sebutkan di mana kebijakan retry harus dipasang.",
     analogy: "Kapal selam memisahkan kompartemen lambung dengan sekat kedap air agar kebocoran di satu ruang tidak menenggelamkan kapal. Circuit breaker memutus arus sebelum kabel panas membakar seisi gedung.",
     pitfalls: [
@@ -438,7 +438,7 @@ export const trackId = {
     quiz: {
       'aws-builders-library-recommend': ["Mengapa AWS Builders Library menyarankan Full Jitter dibanding exponential backoff deterministik?", ["Ia menggandakan throughput maksimum per koneksi", "Ia menyebar waktu tunggu retry merata di `[0, cap]`, memutus lonjakan gelombang serempak", "Menghapus kebutuhan request timeout", "Membatasi retry secara global per region"], "Tanpa faktor acak, klien yang gagal bersamaan akan bangun bersamaan dalam gelombang serentak."],
       'state-circuit-breaker-closed': ["Di Circuit Breaker 3-state (`Closed`, `Open`, `Half-Open`), apa yang berlangsung saat `Half-Open`?", ["Semua request melewati timeout sementara", "Permintaan uji terbatas dijalankan untuk mengetes apakah dependensi pulih sebelum pindah ke `Closed`", "Request lambat diantrekan tanpa batas sampai pulih", "Request disebar ke region cadangan"], "Half-Open melepas trafik uji kecil. Sukses menutup breaker lagi, sementara gagal langsung mengulang timer cooldown."],
-      'pattern-stops-slow-third': ["Pola apa yang menghentikan endpoint webhook pihak ketiga lambat menghabiskan seluruh thread API untuk `/login`?", ["Write-Back Cache", "Bulkhead (pool worker atau semafor konkurensi terpisah per dependensi)", "Geohashing", "Consistent Hashing"], "Memisahkan anggaran konkurensi per dependensi mencegah satu upstream macet menghabiskan jalur request sehat."]
+      'pattern-stops-slow-third': ["Pola apa yang menghentikan endpoint webhook pihak ketiga lambat menghabiskan seluruh thread API untuk `/login`?", ["Write-Back Cache", "Bulkhead (pool worker atau semaphore konkurensi terpisah per dependensi)", "Geohashing", "Consistent Hashing"], "Memisahkan anggaran konkurensi per dependensi mencegah satu upstream macet menghabiskan jalur request sehat."]
     }
   },
 
@@ -460,7 +460,7 @@ export const trackId = {
       "Jangan bergantung pada timer lease di sisi klien saja (peringatan Martin Kleppmann). Worker yang membeku di pause GC melebihi TTL bisa menimpa data baru kecuali storage memeriksa Fencing Token monoton."
     ],
     predict: {
-      prompt: "Worker A memegang lock Redis (`TTL = 5d`, `fencing_token = 10`) lalu membeku `8d` saat GC. Pada `t = 5.1d`, Redis melepas lock A dan memberi Worker B `fencing_token = 11` yang menulis `v2`. Pada `t = 8d`, Worker A bangun dan mengirim `v1` lama. Apa yang menghentikan Worker A?",
+      prompt: "Worker A memegang lock Redis (`TTL = 5 dtk`, `fencing_token = 10`) lalu membeku `8 dtk` saat GC. Pada `t = 5.1 dtk`, Redis melepas lock A dan memberi Worker B `fencing_token = 11` yang menulis `v2`. Pada `t = 8 dtk`, Worker A bangun dan mengirim `v1` lama. Apa yang menghentikan Worker A?",
       options: [
         "Mengharuskan Worker A mengecek `TTL` Redis tepat sebelum menulis",
         "Mengharuskan storage menolak tulis dengan `fencing_token <= lastSeenToken`",
@@ -497,7 +497,7 @@ export const trackId = {
       "Pakai metrik USE (Utilization, Saturation, Errors) untuk hardware dan pool (CPU, antrean NIC, disk IOPS, tunggu koneksi). Pakai RED (Rate, Errors, Duration histogram) di tiap endpoint layanan.",
       "Agregasikan latency dengan histogram (bucket `le` memakai `histogram_quantile`), jangan rata-ratakan gauge. Nilai `p99` tiap pod tak bisa dirata-rata menjadi `p99` cluster.",
       "Teruskan header W3C `traceparent` dari ingress proxy melewati API, broker, dan span SQL sehingga satu tampilan trace menyatukan log, query lambat, dan timeout.",
-      "Lakukan sampling cerdas: simpan 100% error dan ekor lambat (`status >= 500` atau `latency > 500ms`) lewat OTel `tail_sampling`. Ambil sampel 1% hingga 5% dari trafik `200 OK` normal.",
+      "Lakukan sampling cerdas: simpan 100% error dan tail latency tinggi (`status >= 500` atau `latency > 500ms`) lewat OTel `tail_sampling`. Ambil sampel 1% hingga 5% dari trafik `200 OK` normal.",
       "Pasang alert burn rate di jendela pendek dan panjang. Misalnya, `14.4×` membakar 2% SLO `99.9%` 30-hari dalam 1 jam (alarm + cek `5m`), sementara kebocoran `1×` membuka tiket jam kerja.",
       "Singkirkan `user_id`, alamat email, dan UUID mentah dari label Prometheus. Pakai template rute (`/v1/orders/{id}`) dan sensor PII di prosesor OpenTelemetry."
     ],
@@ -506,7 +506,7 @@ export const trackId = {
     analogy: "Memantau budget error bulanan lewat burn rate seperti mengawasi kebocoran tangki air. Tetesan kecil cukup dijadwalkan besok, sedangkan hilangnya 2% air bulanan dalam satu jam langsung membunyikan sirene hingga ditambal.",
     pitfalls: [
       "Menaruh `user_id` atau ID mentah pada path URL ke label Prometheus hingga membengkakkan RAM TSDB dengan jutaan time series.",
-      "Merata-ratakan nilai `p99` per instance di Grafana sehingga ekor akurasinya hilang. Agregasikan dulu counter bucket histogram mentah (`sum by (le)` lalu `histogram_quantile`).",
+      "Merata-ratakan nilai `p99` per instance di Grafana sehingga akurasi tail latency-nya hilang. Agregasikan dulu counter bucket histogram mentah (`sum by (le)` lalu `histogram_quantile`).",
       "Menulis log teks polos tanpa W3C `trace_id`, memaksa engineer mencari kecocokan timestamp manual lintas 12 layanan."
     ],
     quiz: {
@@ -561,7 +561,7 @@ export const trackId = {
       "Di bawah `20K–50K` ops/detik per region, PostgreSQL menangani join, JSONB, partial index, SKIP LOCKED, dan `pgvector`. Tunda Cassandra atau Spanner.",
       "Pilih wide-column seperti DynamoDB atau Cassandra bila SLA partition-key ratusan ribu QPS melewati kapasitas satu primer tulis. Hindari opsi ini jika butuh join lintas entitas.",
       "Gunakan Redis atau Valkey untuk cache sub-ms `LRU`/`LFU`, counter Lua rate limit, leaderboard sorted-set, dan pub/sub, jangan jadikan buku besar tahan lama satu-satunya.",
-      "Pilih RabbitMQ atau SQS untuk antrean tugas ber-routing dan retry tertunda. Pilih Kafka atau Redpanda untuk log terurut imutabel bagi konsumen terpisah seperti billing, pencarian, ML, dan ClickHouse.",
+      "Pilih RabbitMQ atau SQS untuk antrean tugas ber-routing dan retry tertunda. Pilih Kafka atau Redpanda untuk log terurut immutable bagi konsumen terpisah seperti billing, pencarian, ML, dan ClickHouse.",
       "Pakai OpenSearch, Elasticsearch, atau Meilisearch tersinkron lewat CDC untuk pencarian teks BM25 dan facet. Pakai PostGIS atau Uber H3 bersama Redis untuk pencocokan radius.",
       "Pasang NGINX, Envoy, atau ALB cloud di tepi untuk TLS, batas laju, dan routing L7. Tambah OpenTelemetry, Prometheus, dan Grafana untuk observabilitas, serta Temporal untuk saga panjang multi-langkah."
     ],

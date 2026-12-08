@@ -32,16 +32,16 @@ const dict = {
   'Teaching toolkit': 'Toolkit mengajar',
   'My study notes': 'Catatan belajarku',
   'Capstone projects': 'Capstone project',
-  'Your progress is saved only in this browser. Nothing is uploaded or shared.': 'Progress kamu hanya tersimpan di browser ini. Tidak ada yang di-upload atau dibagikan.',
+  'Your progress is saved only in this browser. Nothing is uploaded or shared.': 'Progres kamu hanya tersimpan di browser ini. Tidak ada yang di-upload atau dibagikan.',
   'Toggle theme': 'Ganti tema',
   'Export backup': 'Ekspor backup',
   'Import backup': 'Impor backup',
-  'Reset progress': 'Reset progress',
-  'Erase all progress, notes, flashcard history and interview prep data? This cannot be undone.': 'Hapus semua progress, catatan, riwayat flashcard, dan data persiapan interview? Tindakan ini tidak bisa dibatalkan.',
+  'Reset progress': 'Reset progres',
+  'Erase all progress, notes, flashcard history and interview prep data? This cannot be undone.': 'Hapus semua progres, catatan, riwayat flashcard, dan data persiapan interview? Tindakan ini tidak bisa dibatalkan.',
 
   // small components
   'Learn · Check · Teach': 'Pelajari · Uji · Ajarkan',
-  'Overall mastery': 'Penguasaan keseluruhan',
+  'Overall mastery': 'Progres keseluruhan',
   'mastery': 'dikuasai',
   'Correct.': 'Benar.',
   'Not quite.': 'Belum tepat.',
@@ -195,7 +195,7 @@ const dict = {
   'When should you not use it? ': 'Kapan sebaiknya tidak dipakai? ',
   'Expert: know the limits, cost, and better alternatives.': 'Expert: pahami batasan, biaya, dan alternatifnya.',
   'What each level of student needs': 'Yang dibutuhkan murid di tiap level',
-  '**Beginner** learners need a solid mental model and small wins. Hide complexity without lying by saying we’ll open that box later.': 'Murid **pemula** butuh gambaran besar yang pas dan banyak kemenangan kecil. Simpan dulu kerumitannya sambil bilang bagian itu akan dibahas nanti.',
+  '**Beginner** learners need a solid mental model and small wins. Hide complexity without lying by saying we’ll open that box later.': 'Murid **pemula** butuh gambaran besar yang kuat dan langkah kecil yang langsung berhasil. Simpan dulu kerumitannya sambil bilang bagian itu akan dibahas nanti.',
   '**Intermediate** learners need slightly oversized projects and reviews on their own code instead of more toy demos.': 'Murid **menengah** butuh project yang sedikit menantang serta feedback atas kode mereka sendiri, bukan sekadar tambahan demo.',
   '**Advanced** learners need real trade-offs. Give two valid designs and ask them to defend each one.': 'Murid **mahir** butuh bahasan trade-off nyata. Beri dua desain yang sama-sama valid lalu minta mereka mempertahankan pilihan masing-masing.',
   '**Expert** learners need internals, measurement, and judgement. Stop giving answers and ask for benchmarks, query plans, or traces.': 'Murid **expert** butuh pendalaman internal dan bukti ukur. Berhenti memberi jawaban instan dan mintalah benchmark, query plan, atau trace.',
@@ -212,13 +212,13 @@ const dict = {
   'Each student explains the idea back in one or two sentences.': 'Tiap murid menjelaskan ulang idenya dalam satu atau dua kalimat.',
   'Signs you are ready to teach a topic': 'Tanda kamu siap mengajarkan sebuah topik',
   'You can explain it three ways: an analogy, a diagram, and code.': 'Kamu bisa menjelaskannya dengan tiga cara: analogi, diagram, dan kode.',
-  'You can name the two mistakes almost every learner makes, before they make them.': 'Kamu bisa menyebutkan dua kesalahan yang hampir selalu dilakukan pelajar, sebelum mereka melakukannya.',
+  'You can name the two mistakes almost every learner makes, before they make them.': 'Kamu bisa menyebutkan dua kesalahan yang hampir selalu dilakukan pembelajar, sebelum mereka melakukannya.',
   'You can answer the follow-up to the follow-up question.': 'Kamu bisa menjawab pertanyaan lanjutan dari pertanyaan lanjutan.',
   'You can say what you deliberately left out, and why it is safe to leave out for now.': 'Kamu bisa menyebutkan apa yang sengaja tidak kamu bahas, dan kenapa aman untuk dilewati dulu.',
 
   // backup
   'not a Stack Mastery backup file': 'ini bukan file backup Stack Mastery',
-  'Replace the progress in this browser with the backup from {date}?': 'Ganti progress di browser ini dengan backup tertanggal {date}?',
+  'Replace the progress in this browser with the backup from {date}?': 'Ganti progres di browser ini dengan backup tertanggal {date}?',
   'Could not import: ': 'Gagal mengimpor: ',
 
   // search
@@ -248,7 +248,7 @@ const dict = {
   '8. A database': '8. Database',
   'The SQL and ASP.NET Core tracks use **SQL Server**. On Windows, install free **SQL Server Express**, where samples connect as `.\\SQLEXPRESS`. On macOS or Linux, run SQL Server in Docker with a `Shop` connection string. The SQL playground uses SQLite in your browser, so early SQL lessons work right away.': 'Track SQL dan ASP.NET Core memakai **SQL Server**. Di Windows, install **SQL Server Express** gratis agar sampel terhubung lewat `.\\SQLEXPRESS`. Di macOS atau Linux, jalankan SQL Server di Docker memakai connection string `Shop`. SQL playground berjalan dengan SQLite di browser sehingga materi awal bisa langsung dicoba.',
   '9. Put everything in Git from day one': '9. Masukkan semuanya ke Git sejak hari pertama',
-  'A commit history is both your safety net and, later, your portfolio. The first lesson of the CS Fundamentals track covers the workflow.': 'Riwayat commit adalah jaring pengamanmu sekaligus, nantinya, portofoliomu. Materi pertama di track CS Fundamentals membahas workflow-nya.',
+  'A commit history is both your safety net and, later, your portfolio. The first lesson of the CS Fundamentals track covers the workflow.': 'Riwayat commit menjadi jaring pengamanmu sekaligus portofoliomu nanti. Materi pertama di track CS Fundamentals membahas workflow-nya.',
   '10. A routine that works': '10. Rutinitas belajar yang bisa kamu ikuti',
   '10 minutes: ': '10 menit: ',
   'flashcard review. Do this first every day so concepts stick.': 'review flashcard. Kerjakan ini paling awal setiap hari supaya materi menempel.',
@@ -258,7 +258,7 @@ const dict = {
   'build. The lesson’s “Your turn” exercise, then the current capstone.': 'bangun sesuatu. Latihan “Giliranmu” dari materi tadi, lalu capstone yang sedang dikerjakan.',
   'Weekly: ': 'Mingguan: ',
   'one mock exam, and from the Intermediate level three coding problems.': 'satu simulasi ujian, dan mulai level Menengah tiga soal coding.',
-  'Progress is stored in this browser only. Use “Export backup” in the sidebar now and then, and before switching browser or computer.': 'Progress hanya tersimpan di browser ini. Sesekali pakai “Ekspor backup” di sidebar, juga sebelum pindah browser atau komputer.',
+  'Progress is stored in this browser only. Use “Export backup” in the sidebar now and then, and before switching browser or computer.': 'Progres hanya tersimpan di browser ini. Sesekali pakai “Ekspor backup” di sidebar, juga sebelum pindah browser atau komputer.',
   'Begin with C# lesson one →': 'Mulai dari materi C# pertama →',
   'Confirm': 'Konfirmasi',
   'Notice': 'Pemberitahuan',
@@ -290,7 +290,7 @@ const dict = {
 
   // static site shell, SEO and page fallbacks
   'Skip to content': 'Langsung ke konten',
-  'Stack Mastery — C#, ASP.NET Core, Go, SQL, CSS, TypeScript + React, Angular, Dart + Flutter, System Design': 'Stack Mastery — Belajar C#, ASP.NET Core, Go, SQL, CSS, TypeScript + React, Angular, Dart + Flutter, System Design',
+  'Stack Mastery — C#, ASP.NET Core, Go, SQL, CSS, TypeScript + React, Angular, Dart + Flutter, System Design': 'Stack Mastery · Belajar C#, ASP.NET Core, Go, SQL, CSS, TypeScript + React, Angular, Dart + Flutter, System Design',
   'Free, self-paced full-stack mastery in C#, ASP.NET Core, Go, SQL, CSS, React, Angular, Flutter, System Design, and CS fundamentals with interview prep.': 'Belajar full-stack gratis sesuai ritme kamu sendiri: C#, ASP.NET Core, Go, SQL, CSS, React, Angular, Flutter, System Design, dan CS fundamentals, lengkap dengan persiapan interview.',
   'This page needs JavaScript to run in your browser.': 'Halaman ini butuh JavaScript yang berjalan di browser kamu.',
 
@@ -311,8 +311,8 @@ const dict = {
   'Take a {min}-minute break in the Flower Meadow.': 'Ambil istirahat {min} menit di Padang Bunga.',
   'Open Break Room →': 'Buka Ruang Istirahat →',
   'Dismiss': 'Tutup',
-  'Break complete — ready for your next focus session.': 'Istirahat selesai — siap untuk sesi fokus berikutnya.',
-  'Focus block complete — start your {min}-minute break.': 'Sesi fokus selesai — mulai istirahat {min} menitmu.',
+  'Break complete — ready for your next focus session.': 'Istirahat selesai. Siap untuk sesi fokus berikutnya.',
+  'Focus block complete — start your {min}-minute break.': 'Sesi fokus selesai. Mulai istirahat {min} menitmu.',
   '{mastered} mastery blooms · {cycles} focus cycles today': '{mastered} bunga dikuasai · {cycles} siklus fokus hari ini',
   'Resume: {title} →': 'Lanjut: {title} →',
 
@@ -365,10 +365,10 @@ const dict = {
   'No notes match your filter.': 'Tidak ada catatan yang cocok dengan filtermu.',
   'Try clearing the search box or switching to All tracks.': 'Coba kosongkan kolom pencarian atau pilih Semua track.',
   'Rubric {done}/{total}': 'Rubrik {done}/{total}',
-  '0 words — aim for a short explanation in your own words': '0 kata — tulis penjelasan singkat dengan bahasamu sendiri',
-  '{n} word — add a short example or trade-off if helpful': '{n} kata — tambahkan contoh singkat atau trade-off jika perlu',
-  '{n} words — add a short example or trade-off if helpful': '{n} kata — tambahkan contoh singkat atau trade-off jika perlu',
-  '{n} words — ready for rubric': '{n} kata — siap dinilai dengan rubrik',
+  '0 words — aim for a short explanation in your own words': '0 kata · tulis penjelasan singkat dengan bahasamu sendiri',
+  '{n} word — add a short example or trade-off if helpful': '{n} kata · tambahkan contoh singkat atau trade-off jika perlu',
+  '{n} words — add a short example or trade-off if helpful': '{n} kata · tambahkan contoh singkat atau trade-off jika perlu',
+  '{n} words — ready for rubric': '{n} kata · siap dinilai dengan rubrik',
 };
 
 export default dict;

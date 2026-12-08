@@ -17,16 +17,16 @@ export const trackId = {
     },
     terms: [
       ['Sound null safety (`String` vs `String?`)', 'Tipe non-nullable menjamin nilainya ada. Tipe nullable (`String?`) mewajibkanmu menangani kasus `null` (`??`, `?.`) sebelum dipakai.'],
-      ['`final` vs `const`', '`final` diisi sekali saat run time, sedangkan `const` dikunci sejak compile time supaya Flutter bisa memakai ulang instance widget.'],
+      ['`final` vs `const`', '`final` diisi sekali saat runtime, sedangkan `const` dikunci sejak compile time supaya Flutter bisa memakai ulang instance widget.'],
       ['Named parameter (`{required String id}`)', 'Argumen konfigurasi di dalam `{}` agar pemanggilan constructor widget Flutter tetap jelas dibaca.']
     ],
     title: 'Dart esensial: tipe, null safety, dan function',
     why: "Aplikasi Flutter memakai bahasa Dart. Kalau kamu sudah terbiasa dengan C# atau TypeScript, sebagian besar sintaksnya pasti terasa akrab. Hal utama yang sering kamu temui di setiap file Flutter adalah sound null safety, named parameter, dan perbedaan `final` dengan `const`.",
     points: [
       "Dart memakai tipe statis dengan inference, jadi `var age = 30` selamanya bertipe `int`. Tipe intinya meliputi `int`, `double`, `num`, `bool`, `String`, `List`, `Map`, dan `Set`.",
-      "Isi `final` sekali saat run time, dan pakai `const` untuk nilai tetap sejak compile time. Biasakan pakai `final`; Flutter mengandalkan widget `const` untuk melewati rebuild yang tidak perlu.",
+      "Isi `final` sekali saat runtime, dan pakai `const` untuk nilai tetap sejak compile time. Biasakan pakai `final`; Flutter mengandalkan widget `const` untuk melewati rebuild yang tidak perlu.",
       "Dengan **sound null safety**, `String` tidak akan pernah null sedangkan `String?` bisa kosong. Compiler menolak pemakaian nilai nullable sampai kasus null-nya ditangani.",
-      "Operator null-aware meliputi `a ?? b` (nilai cadangan), `a?.length` (akses kalau tidak null), dan `a ??= b` (isi kalau null). Hindari `a!`, karena aplikasi langsung crash saat run time bila nilainya null.",
+      "Operator null-aware meliputi `a ?? b` (nilai cadangan), `a?.length` (akses kalau tidak null), dan `a ??= b` (isi kalau null). Hindari `a!`, karena aplikasi langsung crash saat runtime bila nilainya null.",
       "Function di Dart adalah nilai. **Named parameter** di dalam `{}` bersifat opsional kecuali diberi `required`, dan cara itulah tiap widget diatur, misalnya `Text('Hi', maxLines: 2)`.",
       "String interpolation memakai `$name` dan `${expression}`. Pembagian `/` selalu menghasilkan `double`, jadi gunakan `~/` untuk pembagian bilangan bulat."
     ],
@@ -41,7 +41,7 @@ export const trackId = {
     quiz: {
       'type-var': ["Apa tipe `x` pada `var x = 5;`?", ["`dynamic`", "`int`, disimpulkan lalu dikunci", "`num`", "`Object?`"], "Dart menyimpulkan `int` dari nilai awal, dan variabel itu tidak bisa menyimpan tipe lain lagi."],
       'name-guest-evaluate-name': ["Apa hasil `name ?? 'Guest'` jika `name` bernilai null?", ["null", "`'Guest'`", "Terjadi exception", "`name`"], "`??` menghasilkan sisi kanannya saat sisi kirinya null."],
-      'declaration-compile-time-constan': ["Deklarasi mana yang menjadi konstanta compile time?", ["`final a = DateTime.now();`", "`var a = 3;`", "`const a = 3;`", "`late int a;`"], "Nilai `const` harus diketahui saat compile time dan dikanonikalisasi."]
+      'declaration-compile-time-constan': ["Deklarasi mana yang menjadi konstanta compile time?", ["`final a = DateTime.now();`", "`var a = 3;`", "`const a = 3;`", "`late int a;`"], "Nilai `const` harus diketahui saat compile time dan di-canonicalize."]
     }
   },
   dartoop: {
@@ -53,7 +53,7 @@ export const trackId = {
         "Keduanya bernilai `false`",
       ],
       answer: 1,
-      explain: "Tanpa override `==`, Dart membandingkan identitas referensi. Dua panggilan non-`const` `Tag(\"a\")` membuat dua instance terpisah (`false`), sedangkan ekspresi `const` yang sama dikanonisasi menjadi satu instance tunggal (`true`).",
+      explain: "Tanpa override `==`, Dart membandingkan identitas referensi. Dua panggilan non-`const` `Tag(\"a\")` membuat dua instance terpisah (`false`), sedangkan ekspresi `const` yang sama di-canonicalize menjadi satu instance tunggal (`true`).",
     },
     terms: [
       ['Constructor initializer & `required`', 'Membentuk object yang valid dalam satu baris (`const Product({required this.id, required this.name})`).'],
@@ -110,7 +110,7 @@ export const trackId = {
     ],
     quiz: {
       'statelesswidget-build-method-ret': ["Apa yang dikembalikan method `build` milik `StatelessWidget`?", ["`RenderObject` yang menggambar dirinya sendiri", "Sebuah widget (deskripsi UI)", "Object `State`", "Sebuah `Element`"], "`build` mengembalikan widget tree untuk bagian layar ini, lalu Flutter membuat element serta render object-nya."],
-      'add-const-widget-constructor': ["Mengapa menambahkan `const` saat memanggil constructor widget?", ["Membuat widget jadi immutable", "Instance-nya di-kanonisasi sehingga Flutter melewati rebuild-nya", "Wajib untuk widget tanpa field", "Menjaga State saat hot reload"], "Widget `const` yang sama menunjuk ke satu object, jadi Flutter tahu tidak ada yang berubah."],
+      'add-const-widget-constructor': ["Mengapa menambahkan `const` saat memanggil constructor widget?", ["Membuat widget jadi immutable", "Instance-nya di-canonicalize sehingga Flutter melewati rebuild-nya", "Wajib untuk widget tanpa field", "Menjaga State saat hot reload"], "Widget `const` yang sama menunjuk ke satu object, jadi Flutter tahu tidak ada yang berubah."],
       'what-is-buildcontext': ["Apa fungsi `BuildContext`?", ["Global state aplikasi", "Penunjuk posisi widget di dalam tree", "Layar perangkat", "HTTP client"], "Melalui context, widget membaca ancestor seperti theme, media query, dan navigator."]
     }
   },
@@ -123,7 +123,7 @@ export const trackId = {
         "`ListView` mengecil ke `0px` diam-diam tanpa error",
       ],
       answer: 1,
-      explain: "`Column` mengirim batas tinggi tak terhingga (`∞`) ke child non-flex, sementara `ListView` ingin melebar setinggi mungkin—kombinasi yang mustahil. Membungkus `ListView` dengan `Expanded` memberinya batas tinggi yang pasti.",
+      explain: "`Column` mengirim batas tinggi tak terhingga (`∞`) ke child non-flex, sementara `ListView` ingin melebar setinggi mungkin, yang merupakan kombinasi yang mustahil. Membungkus `ListView` dengan `Expanded` memberinya batas tinggi yang pasti.",
     },
     terms: [
       ['Constraints go down, sizes go up', 'Parent menurunkan batas min/maks, child memilih ukuran yang pas di rentang itu, lalu parent menentukan koordinat x/y akhir child.'],
@@ -201,7 +201,7 @@ export const trackId = {
         "Layar yang sudah ditutup otomatis terbuka lagi dengan data baru",
       ],
       answer: 1,
-      explain: "Keluar dari layar menghancurkan object `State`, tapi `Future` yang sedang berjalan tetap selesai belakangan—memicu assertion di mode debug dan membuang kerja di build rilis. Selalu lindungi pemakaian `setState` dan `context` sesudah `await` dengan `if (!mounted) return;`.",
+      explain: "Keluar dari layar menghancurkan object `State`, tapi `Future` yang sedang berjalan tetap selesai belakangan, sehingga memicu assertion di mode debug dan membuang kerja di build rilis. Selalu lindungi pemakaian `setState` dan `context` sesudah `await` dengan `if (!mounted) return;`.",
     },
     terms: [
       ['Pemeriksaan `mounted`', 'Mencegah pemanggilan `setState()` sesudah widget meninggalkan layar saat `Future` baru selesai belakangan.'],

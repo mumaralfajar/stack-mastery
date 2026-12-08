@@ -2,10 +2,10 @@
 // Indonesian translations for the 7 visualizations in src/scripts/viz/vizplus.js.
 const dict = {
   'Concurrent transactions and deadlocks': 'Transaksi konkuren dan deadlock',
-  'Step two sessions line by line. Contrast opposite lock order (deadlock victim 1205), consistent lock order, and RCSI snapshots where readers never block writers.': 'Jalankan dua sesi baris demi baris. Bandingkan urutan lock berlawanan (deadlock victim 1205), urutan lock konsisten, dan snapshot RCSI saat pembaca tidak memblokir penulis.',
+  'Step two sessions line by line. Contrast opposite lock order (deadlock victim 1205), consistent lock order, and RCSI snapshots where readers never block writers.': 'Jalankan dua sesi baris demi baris. Bandingkan urutan lock berlawanan (deadlock victim 1205), urutan lock konsisten, dan snapshot RCSI saat reader tidak memblokir writer.',
   'Deadlock (opposite order)': 'Deadlock (urutan berlawanan)',
   'Fixed (same order)': 'Diperbaiki (urutan sama)',
-  'RCSI readers vs writers': 'RCSI pembaca vs penulis',
+  'RCSI readers vs writers': 'RCSI reader vs writer',
   'Lock timeline': 'Linimasa lock',
   'Session A': 'Sesi A',
   'Session B': 'Sesi B',
@@ -23,12 +23,12 @@ const dict = {
   'Under Read Committed Snapshot Isolation, B reads the last committed version (80) without waiting or seeing dirty data.': 'Dengan Read Committed Snapshot Isolation, B membaca versi ter-commit terakhir (80) tanpa menunggu dan tanpa dirty read.',
 
   'GROUP BY vs window functions': 'GROUP BY vs window function',
-  'Contrast GROUP BY (collapses rows per group) with OVER (PARTITION BY … ORDER BY …) to keep every row and attach a running total.': 'Bandingkan GROUP BY (menciutkan baris per grup) dengan OVER (PARTITION BY … ORDER BY …) yang menjaga semua baris beserta total berjalannya.',
-  'GROUP BY (collapses rows)': 'GROUP BY (menciutkan baris)',
+  'Contrast GROUP BY (collapses rows per group) with OVER (PARTITION BY … ORDER BY …) to keep every row and attach a running total.': 'Bandingkan GROUP BY (menggabungkan baris per grup) dengan OVER (PARTITION BY … ORDER BY …) yang menjaga semua baris beserta total berjalannya.',
+  'GROUP BY (collapses rows)': 'GROUP BY (menggabungkan baris)',
   'Window OVER() (keeps every row)': 'Window OVER() (menjaga setiap baris)',
   'GROUP BY result': 'Hasil GROUP BY',
   'Window function result': 'Hasil window function',
-  'GROUP BY collapsed 6 order rows into 3 category totals, so per-order columns like order id and date disappear.': 'GROUP BY menciutkan 6 baris order menjadi 3 total kategori, sehingga kolom detail seperti id order dan tanggal ikut hilang.',
+  'GROUP BY collapsed 6 order rows into 3 category totals, so per-order columns like order id and date disappear.': 'GROUP BY menggabungkan 6 baris order menjadi 3 total kategori, sehingga kolom detail seperti id order dan tanggal ikut hilang.',
   'OVER(PARTITION BY … ORDER BY …) keeps all 6 original order rows intact and adds the running sum and rank within each category.': 'OVER(PARTITION BY … ORDER BY …) tetap mempertahankan seluruh 6 baris asli sambil menambahkan jumlah berjalan dan peringkat di tiap kategori.',
 
   'RxJS flattening operators': 'Operator flattening RxJS',
@@ -77,7 +77,7 @@ const dict = {
 
   'Stacking context sandbox': 'Sandbox stacking context',
   'See how transform and opacity < 1 lock child z-index values inside a card, keeping z-index: 9999 behind a z-index: 10 header.': 'Lihat cara transform dan opacity < 1 mengurung z-index anak di dalam card sehingga z-index: 9999 kalah oleh header z-index: 10.',
-  'none (normal flow)': 'none (aliran normal)',
+  'none (normal flow)': 'none (normal flow)',
   'Card has {p}, creating a local stacking context with implicit root priority 0. Its child z-index: 9999 cannot escape to beat the Header (z-index: 10).': 'Card memiliki {p}, sehingga membentuk stacking context lokal dengan prioritas akar 0. Child z-index: 9999 miliknya tidak bisa keluar mengalahkan Header (z-index: 10).',
   'With no transform/opacity on Card, the Tooltip participates in the root stacking context and z-index: 9999 paints on top of Header (z-index: 10).': 'Tanpa transform/opacity pada Card, Tooltip ikut di stacking context root sehingga z-index: 9999 tampil di atas Header (z-index: 10).',
 

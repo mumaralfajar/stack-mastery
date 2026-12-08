@@ -13,7 +13,7 @@ export const trackId = {
     title: 'Tabel, baris, dan SELECT',
     why: "Hampir semua aplikasi berdiri di atas database, dan `SELECT` adalah cara mengambil datanya kembali. Karena struktur query mirip bahasa Inggris, kamu cepat akrab saat membaca data. Contoh di materi ini memakai SQL Server yang umum dipasangkan dengan ASP.NET Core.",
     points: [
-      "Database relasional menyimpan data dalam **tabel**. Tiap **baris** mewakili satu rekaman (seperti satu pelanggan), dan tiap **kolom** menyimpan satu bidang data (kotanya).",
+      "Database relasional menyimpan data dalam **tabel**. Tiap **baris** mewakili satu rekaman (seperti satu customer), dan tiap **kolom** menyimpan satu bidang data (kotanya).",
       "**Primary key** menandai tiap baris agar unik, umumnya berupa `id`.",
       "`SELECT` memilih kolom, `WHERE` menyaring baris, `ORDER BY` mengurutkan hasil, dan `TOP (n)` mengambil n baris pertama. `OFFSET … FETCH` dipakai untuk halaman berikutnya.",
       "SQL memakai gaya **deklaratif**, artinya kamu cukup menyebut hasil yang diminta lalu mesin database yang menentukan langkah mengambilnya.",
@@ -46,7 +46,7 @@ export const trackId = {
     ],
     title: 'Mengubah data, type, dan NULL',
     predict: {
-      prompt: "Sebelum `INSERT`, tabel berisi 6 pelanggan: Ana dan Dewi tinggal di Jakarta, sedangkan Eko punya `city = NULL`. Berapa baris yang dikembalikan `SELECT name FROM customers WHERE city <> 'Jakarta';`?",
+      prompt: "Sebelum `INSERT`, tabel berisi 6 customer: Ana dan Dewi tinggal di Jakarta, sedangkan Eko punya `city = NULL`. Berapa baris yang dikembalikan `SELECT name FROM customers WHERE city <> 'Jakarta';`?",
       options: ['`4`: Budi, Citra, Eko, dan Fitri', '`3`: Eko tidak ikut', '`0`: satu NULL di kolom membuat semua perbandingan jadi unknown'],
       answer: 1,
       explain: "SQL memakai logika tiga nilai. `NULL <> 'Jakarta'` bukan true melainkan *unknown*, dan `WHERE` hanya menyimpan baris yang kondisinya true, jadi Eko ikut hilang bersama Ana dan Dewi. Baris lain dibandingkan sendiri-sendiri, sehingga Budi, Citra, dan Fitri tetap muncul. Kalau kota yang tidak diketahui ingin ikut, tulis secara eksplisit: `WHERE city <> 'Jakarta' OR city IS NULL`."
@@ -157,12 +157,12 @@ export const trackId = {
     ],
     title: 'Subquery dan CTE',
     predict: {
-      prompt: "Kamu mencari pelanggan tanpa pesanan berstatus paid dengan `WHERE c.id NOT IN (SELECT o.customer_id FROM orders AS o WHERE o.status = 'paid')`. Lalu sebuah bug menyisipkan pesanan paid dengan `customer_id` bernilai NULL (anggap kolomnya mengizinkan). Berapa pelanggan yang dikembalikan query sekarang?",
-      options: ['Sama seperti sebelumnya: `IN` mengabaikan NULL', 'Tidak ada: `NOT IN` terhadap daftar yang berisi NULL tidak pernah true', 'Semua pelanggan: NULL tidak cocok dengan apa pun, jadi semuanya lolos'],
+      prompt: "Kamu mencari customer tanpa order berstatus paid dengan `WHERE c.id NOT IN (SELECT o.customer_id FROM orders AS o WHERE o.status = 'paid')`. Lalu sebuah bug menyisipkan order paid dengan `customer_id` bernilai NULL (anggap kolomnya mengizinkan). Berapa customer yang dikembalikan query sekarang?",
+      options: ['Sama seperti sebelumnya: `IN` mengabaikan NULL', 'Tidak ada: `NOT IN` terhadap daftar yang berisi NULL tidak pernah true', 'Semua customer: NULL tidak cocok dengan apa pun, jadi semuanya lolos'],
       answer: 1,
-      explain: '`x NOT IN (a, b, NULL)` dijabarkan menjadi `x <> a AND x <> b AND x <> NULL`. Perbandingan terakhir bernilai unknown, jadi seluruh `AND` tidak pernah bisa true dan semua baris tersaring. `NOT EXISTS` dengan `o.customer_id = c.id` tidak punya jebakan ini: `customer_id` yang NULL tidak akan pernah cocok dengan pelanggan mana pun.'
+      explain: '`x NOT IN (a, b, NULL)` dijabarkan menjadi `x <> a AND x <> b AND x <> NULL`. Perbandingan terakhir bernilai unknown, jadi seluruh `AND` tidak pernah bisa true dan semua baris tersaring. `NOT EXISTS` dengan `o.customer_id = c.id` tidak punya jebakan ini: `customer_id` yang NULL tidak akan pernah cocok dengan customer mana pun.'
     },
-    why: "Pertanyaan laporan sering bertingkat, seperti mencari pelanggan yang belanjanya di atas rata-rata lalu melihat barang pesanannya. Subquery dan CTE memecah proses rumit itu menjadi tahapan yang gampang dicek satu per satu.",
+    why: "Pertanyaan laporan sering bertingkat, seperti mencari customer yang belanjanya di atas rata-rata lalu melihat barang ordernya. Subquery dan CTE memecah proses rumit itu menjadi tahapan yang gampang dicek satu per satu.",
     points: [
       "**Subquery** adalah query di dalam query lain: di dalam `WHERE` (menyaring himpunan), `FROM` (tabel turunan), atau `SELECT` (nilai tunggal).",
       "**Correlated** subquery membaca kolom dari baris luar dan dievaluasi tiap baris, pasangan alami untuk `EXISTS`.",
@@ -207,7 +207,7 @@ export const trackId = {
       "**Kolom JSON** cocok buat setelan dinamis atau muatan mentah yang dibaca utuh. Validasi dengan `CHECK (ISJSON(col) = 1)`, ambil nilainya lewat `JSON_VALUE` atau `OPENJSON`, dan jadikan kolom biasa jika sering difilter atau di-join."
     ],
     practice: "Rancang skema perpustakaan berisi buku, banyak pengarang per buku, anggota, serta peminjaman. Tulis semua key dan constraint, lalu putuskan efek penghapusan anggota ke riwayat pinjamnya. Pilih satu fakta yang layak disimpan ganda atau jelaskan kenapa tak perlu.",
-    teach: "Jelaskan kenapa nama dan alamat customer tidak pantas disalin di setiap baris order, serta akibat buruknya.",
+    teach: "Jelaskan kenapa nama dan alamat customer tidak seharusnya disalin ke setiap baris order, serta dampak masalahnya.",
     analogy: "Normalisasi mirip menulis nomor telepon teman di satu buku kontak utama ketimbang di banyak sticky note keliling rumah. Saat nomornya berganti, kamu cukup mengubah satu buku agar tak berakhir punya dua versi nomor.",
     pitfalls: [
       "Menyimpan tag terpisah koma di satu kolom (`'red,blue'`), yang mematikan index, join, dan foreign key.",
@@ -234,7 +234,7 @@ export const trackId = {
       prompt: 'Hanya ada `ix_orders_customer_date` pada `(customer_id, order_date)`. Filter mana yang bisa memakai index **seek** pada index itu?',
       options: ["`WHERE order_date >= '2026-02-01'`", "`WHERE customer_id = 2 AND order_date >= '2026-02-01'`", 'Keduanya, karena index-nya memuat kedua kolom'],
       answer: 1,
-      explain: 'Composite index diurutkan berdasarkan `customer_id` dulu, dan `order_date` hanya diurutkan *di dalam* tiap pelanggan, mirip buku telepon yang diurutkan per nama keluarga lalu nama depan. Membatasi kolom terdepan membuat SQL Server bisa langsung melompat ke pelanggan 2 lalu menelusuri rentang tanggalnya. Filter yang hanya memakai `order_date` harus memindai seluruh index (atau tabel), karena tanggal yang cocok tersebar di semua pelanggan.'
+      explain: 'Composite index diurutkan berdasarkan `customer_id` dulu, dan `order_date` hanya diurutkan *di dalam* tiap customer, mirip buku telepon yang diurutkan per nama keluarga lalu nama depan. Membatasi kolom terdepan membuat SQL Server bisa langsung melompat ke customer 2 lalu menelusuri rentang tanggalnya. Filter yang hanya memakai `order_date` harus memindai seluruh index (atau tabel), karena tanggal yang cocok tersebar di semua customer.'
     },
     why: "Query yang persis sama bisa kelar dalam 5 ms atau macet 50 detik hanya gara-gara satu index yang kurang. Index selalu menjadi tempat pertama yang diperiksa saat halaman melambat seiring membesarnya tabel.",
     points: [

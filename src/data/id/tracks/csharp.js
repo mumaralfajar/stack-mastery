@@ -180,7 +180,7 @@ export const trackId = {
     points: [
       "`List<T>` rapi sesuai urutan, punya indeks, dan ukurannya fleksibel. Namun mencari isi di dalamnya butuh waktu O(n).",
       "`Dictionary<TKey, TValue>` memetakan key ke nilai dalam rata-rata O(1). Pakai `TryGetValue` untuk membaca agar tak butuh try/catch.",
-      "`HashSet<T>` menjamin item unik dengan pencarian `Contains` yang ngebut, sedangkan `Queue<T>` (antrean) dan `Stack<T>` (tumpukan) mengatur urutan keluar-masuk.",
+      "`HashSet<T>` menjamin item unik dengan pencarian `Contains` yang sangat cepat, sedangkan `Queue<T>` (antrean) dan `Stack<T>` (tumpukan) mengatur urutan keluar-masuk.",
       "**Generics** membuat satu kode bisa melayani banyak tipe dengan aman: `List<int>` menolak teks tanpa perlu cast manual.",
       "Constraint membatasi tipe `T` yang boleh masuk, misalnya `where T : IComparable<T>` atau `where T : class, new()`.",
       "Terima tipe parameter yang longgar seperti `IEnumerable<T>` atau `IReadOnlyList<T>`, lalu kembalikan hasil yang cukup spesifik."
